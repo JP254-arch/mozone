@@ -1,100 +1,408 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" data-theme="light" data-accent="blue">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dashboard — MediCore HMS</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" rel="stylesheet">
-<link rel="stylesheet" href="css/shared.css">
-<link rel="stylesheet" href="css/pages/dashboard.css">
-<script src="js/shared.js"></script>
-</head>
-<body>
-<div class="app">
-  <div id="mc-sidebar" data-active="dashboard"></div>
-  <div class="main">
-    <div class="topbar">
-      <h2>Dashboard Overview</h2>
-      <span class="topbar-date">Thursday, 7 May 2026</span>
-      <button class="tbtn"><i class="ti ti-bell"></i> Alerts <span style="background:#E24B4A;color:#fff;font-size:10px;padding:0 5px;border-radius:8px;margin-left:4px;">5</span></button>
-      <button class="tbtn"><i class="ti ti-download"></i> Export</button>
-      <div id="mc-topbar-controls"></div>
-    </div>
-    <div class="alert-bar">
-      <i class="ti ti-alert-triangle"></i>
-      <strong>Low stock alert:</strong>&nbsp;Paracetamol 500mg and Amoxicillin 250mg are below reorder level.
-      <a href="pharmacy.html">View details →</a>
-    </div>
-    <div class="content">
-      <div class="stat-grid">
-        <div class="stat-card">
-          <div class="ic" style="background:var(--accent-lt)"><i class="ti ti-users" style="color:var(--accent);font-size:16px"></i></div>
-          <div class="lb">Total Patients Today</div><div class="vl">284</div>
-          <div class="dl dl-up"><i class="ti ti-arrow-up" style="font-size:10px"></i> 12% vs yesterday</div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard — MediCore HMS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/shared.css" />
+    <link rel="stylesheet" href="css/pages/dashboard.css" />
+    <script src="js/shared.js"></script>
+  </head>
+  <body>
+    <div class="app">
+      <div id="mc-sidebar" data-active="dashboard"></div>
+      <div class="main">
+        <div class="topbar">
+          <h2>Dashboard Overview</h2>
+          <span class="topbar-date">Thursday, 7 May 2026</span>
+          <button class="tbtn">
+            <i class="ti ti-bell"></i> Alerts
+            <span
+              style="
+                background: #e24b4a;
+                color: #fff;
+                font-size: 10px;
+                padding: 0 5px;
+                border-radius: 8px;
+                margin-left: 4px;
+              "
+              >5</span
+            >
+          </button>
+          <button class="tbtn"><i class="ti ti-download"></i> Export</button>
+          <div id="mc-topbar-controls"></div>
         </div>
-        <div class="stat-card">
-          <div class="ic" style="background:var(--green-lt)"><i class="ti ti-bed" style="color:var(--green);font-size:16px"></i></div>
-          <div class="lb">Beds Occupied</div><div class="vl">187<span style="font-size:14px;color:var(--muted);font-weight:400;">/240</span></div>
-          <div class="dl dl-up"><i class="ti ti-arrow-up" style="font-size:10px"></i> 78% occupancy</div>
+        <div class="alert-bar">
+          <i class="ti ti-alert-triangle"></i>
+          <strong>Low stock alert:</strong>&nbsp;Paracetamol 500mg and
+          Amoxicillin 250mg are below reorder level.
+          <a href="pharmacy.html">View details →</a>
         </div>
-        <div class="stat-card">
-          <div class="ic" style="background:var(--amber-lt)"><i class="ti ti-calendar" style="color:var(--amber);font-size:16px"></i></div>
-          <div class="lb">Appointments Today</div><div class="vl">63</div>
-          <div class="dl dl-dn"><i class="ti ti-arrow-down" style="font-size:10px"></i> 4% vs yesterday</div>
-        </div>
-        <div class="stat-card">
-          <div class="ic" style="background:var(--red-lt)"><i class="ti ti-heart-rate-monitor" style="color:var(--red);font-size:16px"></i></div>
-          <div class="lb">Emergency Cases</div><div class="vl">9</div>
-          <div class="dl dl-dn" style="color:var(--red)"><i class="ti ti-point" style="font-size:10px"></i> 3 critical</div>
+        <div class="content">
+          <div class="stat-grid">
+            <div class="stat-card">
+              <div class="ic" style="background: var(--accent-lt)">
+                <i
+                  class="ti ti-users"
+                  style="color: var(--accent); font-size: 16px"
+                ></i>
+              </div>
+              <div class="lb">Total Patients Today</div>
+              <div class="vl">284</div>
+              <div class="dl dl-up">
+                <i class="ti ti-arrow-up" style="font-size: 10px"></i> 12% vs
+                yesterday
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="ic" style="background: var(--green-lt)">
+                <i
+                  class="ti ti-bed"
+                  style="color: var(--green); font-size: 16px"
+                ></i>
+              </div>
+              <div class="lb">Beds Occupied</div>
+              <div class="vl">
+                187<span
+                  style="font-size: 14px; color: var(--muted); font-weight: 400"
+                  >/240</span
+                >
+              </div>
+              <div class="dl dl-up">
+                <i class="ti ti-arrow-up" style="font-size: 10px"></i> 78%
+                occupancy
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="ic" style="background: var(--amber-lt)">
+                <i
+                  class="ti ti-calendar"
+                  style="color: var(--amber); font-size: 16px"
+                ></i>
+              </div>
+              <div class="lb">Appointments Today</div>
+              <div class="vl">63</div>
+              <div class="dl dl-dn">
+                <i class="ti ti-arrow-down" style="font-size: 10px"></i> 4% vs
+                yesterday
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="ic" style="background: var(--red-lt)">
+                <i
+                  class="ti ti-heart-rate-monitor"
+                  style="color: var(--red); font-size: 16px"
+                ></i>
+              </div>
+              <div class="lb">Emergency Cases</div>
+              <div class="vl">9</div>
+              <div class="dl dl-dn" style="color: var(--red)">
+                <i class="ti ti-point" style="font-size: 10px"></i> 3 critical
+              </div>
+            </div>
+          </div>
+          <div class="mid-grid">
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Department Bed Occupancy</span
+                ><a href="wards.html" class="card-link">View all →</a>
+              </div>
+              <div class="dept-row">
+                <div class="dept-dot" style="background: #185fa5"></div>
+                <div class="dept-name">General Medicine</div>
+                <div class="dept-bar-wrap">
+                  <div
+                    class="dept-bar"
+                    style="width: 88%; background: #185fa5"
+                  ></div>
+                </div>
+                <div class="dept-pct">88%</div>
+              </div>
+              <div class="dept-row">
+                <div class="dept-dot" style="background: #e24b4a"></div>
+                <div class="dept-name">Emergency / ICU</div>
+                <div class="dept-bar-wrap">
+                  <div
+                    class="dept-bar"
+                    style="width: 95%; background: #e24b4a"
+                  ></div>
+                </div>
+                <div class="dept-pct">95%</div>
+              </div>
+              <div class="dept-row">
+                <div class="dept-dot" style="background: #1d9e75"></div>
+                <div class="dept-name">Paediatrics</div>
+                <div class="dept-bar-wrap">
+                  <div
+                    class="dept-bar"
+                    style="width: 62%; background: #1d9e75"
+                  ></div>
+                </div>
+                <div class="dept-pct">62%</div>
+              </div>
+              <div class="dept-row">
+                <div class="dept-dot" style="background: #ef9f27"></div>
+                <div class="dept-name">Maternity</div>
+                <div class="dept-bar-wrap">
+                  <div
+                    class="dept-bar"
+                    style="width: 74%; background: #ef9f27"
+                  ></div>
+                </div>
+                <div class="dept-pct">74%</div>
+              </div>
+              <div class="dept-row">
+                <div class="dept-dot" style="background: #7f77dd"></div>
+                <div class="dept-name">Orthopaedics</div>
+                <div class="dept-bar-wrap">
+                  <div
+                    class="dept-bar"
+                    style="width: 55%; background: #7f77dd"
+                  ></div>
+                </div>
+                <div class="dept-pct">55%</div>
+              </div>
+              <div class="dept-row">
+                <div class="dept-dot" style="background: #d4537e"></div>
+                <div class="dept-name">Cardiology</div>
+                <div class="dept-bar-wrap">
+                  <div
+                    class="dept-bar"
+                    style="width: 81%; background: #d4537e"
+                  ></div>
+                </div>
+                <div class="dept-pct">81%</div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Today's Appointments</span
+                ><a href="appointments.html" class="card-link">View all →</a>
+              </div>
+              <div class="appt-row">
+                <div
+                  class="appt-av"
+                  style="background: var(--accent-lt); color: var(--accent)"
+                >
+                  AK
+                </div>
+                <div>
+                  <div class="appt-name">Amira Khalil</div>
+                  <div class="appt-dept">Cardiology</div>
+                </div>
+                <span class="appt-time">09:00</span
+                ><span class="pill pill-green">Confirmed</span>
+              </div>
+              <div class="appt-row">
+                <div
+                  class="appt-av"
+                  style="background: var(--green-lt); color: var(--green)"
+                >
+                  JP
+                </div>
+                <div>
+                  <div class="appt-name">James Park</div>
+                  <div class="appt-dept">Orthopaedics</div>
+                </div>
+                <span class="appt-time">10:30</span
+                ><span class="pill pill-amber">Pending</span>
+              </div>
+              <div class="appt-row">
+                <div
+                  class="appt-av"
+                  style="background: #fbeaf0; color: #993556"
+                >
+                  LS
+                </div>
+                <div>
+                  <div class="appt-name">Lucia Santos</div>
+                  <div class="appt-dept">Maternity</div>
+                </div>
+                <span class="appt-time">11:15</span
+                ><span class="pill pill-green">Confirmed</span>
+              </div>
+              <div class="appt-row">
+                <div
+                  class="appt-av"
+                  style="background: var(--amber-lt); color: var(--amber)"
+                >
+                  OB
+                </div>
+                <div>
+                  <div class="appt-name">Omar Balogun</div>
+                  <div class="appt-dept">General Med.</div>
+                </div>
+                <span class="appt-time">13:00</span
+                ><span class="pill pill-blue">In Progress</span>
+              </div>
+              <div class="appt-row">
+                <div
+                  class="appt-av"
+                  style="background: var(--red-lt); color: var(--red)"
+                >
+                  RP
+                </div>
+                <div>
+                  <div class="appt-name">Riya Patel</div>
+                  <div class="appt-dept">Paediatrics</div>
+                </div>
+                <span class="appt-time">14:30</span
+                ><span class="pill pill-red">Cancelled</span>
+              </div>
+            </div>
+          </div>
+          <div class="bottom-grid">
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Recent Admissions</span
+                ><a href="patients.html" class="card-link">View all →</a>
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Patient ID</th>
+                    <th>Name</th>
+                    <th>Department</th>
+                    <th>Doctor</th>
+                    <th>Admitted</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="color: var(--muted); font-size: 11px">
+                      #P-10041
+                    </td>
+                    <td>Chen Wei</td>
+                    <td>Cardiology</td>
+                    <td>Dr. Mensah</td>
+                    <td>07 May</td>
+                    <td><span class="pill pill-blue">Admitted</span></td>
+                  </tr>
+                  <tr>
+                    <td style="color: var(--muted); font-size: 11px">
+                      #P-10040
+                    </td>
+                    <td>Fatima Al-Rashid</td>
+                    <td>ICU</td>
+                    <td>Dr. Okafor</td>
+                    <td>07 May</td>
+                    <td><span class="pill pill-red">Critical</span></td>
+                  </tr>
+                  <tr>
+                    <td style="color: var(--muted); font-size: 11px">
+                      #P-10039
+                    </td>
+                    <td>Tom Hargreaves</td>
+                    <td>Orthopaedics</td>
+                    <td>Dr. Nair</td>
+                    <td>06 May</td>
+                    <td><span class="pill pill-amber">Observation</span></td>
+                  </tr>
+                  <tr>
+                    <td style="color: var(--muted); font-size: 11px">
+                      #P-10038
+                    </td>
+                    <td>Sofia Andersson</td>
+                    <td>Maternity</td>
+                    <td>Dr. Kowalski</td>
+                    <td>06 May</td>
+                    <td><span class="pill pill-green">Stable</span></td>
+                  </tr>
+                  <tr>
+                    <td style="color: var(--muted); font-size: 11px">
+                      #P-10037
+                    </td>
+                    <td>Kwame Asante</td>
+                    <td>General Med.</td>
+                    <td>Dr. Pham</td>
+                    <td>05 May</td>
+                    <td><span class="pill pill-green">Discharge</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">System Alerts</span
+                ><span class="card-link" style="cursor: pointer"
+                  >Mark all read</span
+                >
+              </div>
+              <div class="alert-item">
+                <div class="alert-icon" style="background: var(--red-lt)">
+                  <i
+                    class="ti ti-alert-circle"
+                    style="color: var(--red); font-size: 14px"
+                  ></i>
+                </div>
+                <div>
+                  <div class="alert-text">ICU at 95% capacity</div>
+                  <div class="alert-sub">2 mins ago · Emergency</div>
+                </div>
+              </div>
+              <div class="alert-item">
+                <div class="alert-icon" style="background: var(--amber-lt)">
+                  <i
+                    class="ti ti-pill"
+                    style="color: var(--amber); font-size: 14px"
+                  ></i>
+                </div>
+                <div>
+                  <div class="alert-text">Paracetamol below reorder level</div>
+                  <div class="alert-sub">18 mins ago · Pharmacy</div>
+                </div>
+              </div>
+              <div class="alert-item">
+                <div class="alert-icon" style="background: var(--green-lt)">
+                  <i
+                    class="ti ti-microscope"
+                    style="color: var(--green); font-size: 14px"
+                  ></i>
+                </div>
+                <div>
+                  <div class="alert-text">14 lab results ready</div>
+                  <div class="alert-sub">34 mins ago · Laboratory</div>
+                </div>
+              </div>
+              <div class="alert-item">
+                <div class="alert-icon" style="background: var(--accent-lt)">
+                  <i
+                    class="ti ti-receipt"
+                    style="color: var(--accent); font-size: 14px"
+                  ></i>
+                </div>
+                <div>
+                  <div class="alert-text">6 invoices awaiting approval</div>
+                  <div class="alert-sub">1 hr ago · Billing</div>
+                </div>
+              </div>
+              <div class="alert-item">
+                <div class="alert-icon" style="background: #eeedfe">
+                  <i
+                    class="ti ti-user-plus"
+                    style="color: #534ab7; font-size: 14px"
+                  ></i>
+                </div>
+                <div>
+                  <div class="alert-text">New staff onboarding pending</div>
+                  <div class="alert-sub">2 hrs ago · HR</div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="mid-grid">
-        <div class="card">
-          <div class="card-header"><span class="card-title">Department Bed Occupancy</span><a href="wards.html" class="card-link">View all →</a></div>
-          <div class="dept-row"><div class="dept-dot" style="background:#185FA5"></div><div class="dept-name">General Medicine</div><div class="dept-bar-wrap"><div class="dept-bar" style="width:88%;background:#185FA5"></div></div><div class="dept-pct">88%</div></div>
-          <div class="dept-row"><div class="dept-dot" style="background:#E24B4A"></div><div class="dept-name">Emergency / ICU</div><div class="dept-bar-wrap"><div class="dept-bar" style="width:95%;background:#E24B4A"></div></div><div class="dept-pct">95%</div></div>
-          <div class="dept-row"><div class="dept-dot" style="background:#1D9E75"></div><div class="dept-name">Paediatrics</div><div class="dept-bar-wrap"><div class="dept-bar" style="width:62%;background:#1D9E75"></div></div><div class="dept-pct">62%</div></div>
-          <div class="dept-row"><div class="dept-dot" style="background:#EF9F27"></div><div class="dept-name">Maternity</div><div class="dept-bar-wrap"><div class="dept-bar" style="width:74%;background:#EF9F27"></div></div><div class="dept-pct">74%</div></div>
-          <div class="dept-row"><div class="dept-dot" style="background:#7F77DD"></div><div class="dept-name">Orthopaedics</div><div class="dept-bar-wrap"><div class="dept-bar" style="width:55%;background:#7F77DD"></div></div><div class="dept-pct">55%</div></div>
-          <div class="dept-row"><div class="dept-dot" style="background:#D4537E"></div><div class="dept-name">Cardiology</div><div class="dept-bar-wrap"><div class="dept-bar" style="width:81%;background:#D4537E"></div></div><div class="dept-pct">81%</div></div>
-        </div>
-        <div class="card">
-          <div class="card-header"><span class="card-title">Today's Appointments</span><a href="appointments.html" class="card-link">View all →</a></div>
-          <div class="appt-row"><div class="appt-av" style="background:var(--accent-lt);color:var(--accent)">AK</div><div><div class="appt-name">Amira Khalil</div><div class="appt-dept">Cardiology</div></div><span class="appt-time">09:00</span><span class="pill pill-green">Confirmed</span></div>
-          <div class="appt-row"><div class="appt-av" style="background:var(--green-lt);color:var(--green)">JP</div><div><div class="appt-name">James Park</div><div class="appt-dept">Orthopaedics</div></div><span class="appt-time">10:30</span><span class="pill pill-amber">Pending</span></div>
-          <div class="appt-row"><div class="appt-av" style="background:#FBEAF0;color:#993556">LS</div><div><div class="appt-name">Lucia Santos</div><div class="appt-dept">Maternity</div></div><span class="appt-time">11:15</span><span class="pill pill-green">Confirmed</span></div>
-          <div class="appt-row"><div class="appt-av" style="background:var(--amber-lt);color:var(--amber)">OB</div><div><div class="appt-name">Omar Balogun</div><div class="appt-dept">General Med.</div></div><span class="appt-time">13:00</span><span class="pill pill-blue">In Progress</span></div>
-          <div class="appt-row"><div class="appt-av" style="background:var(--red-lt);color:var(--red)">RP</div><div><div class="appt-name">Riya Patel</div><div class="appt-dept">Paediatrics</div></div><span class="appt-time">14:30</span><span class="pill pill-red">Cancelled</span></div>
-        </div>
-      </div>
-      <div class="bottom-grid">
-        <div class="card">
-          <div class="card-header"><span class="card-title">Recent Admissions</span><a href="patients.html" class="card-link">View all →</a></div>
-          <table>
-            <thead><tr><th>Patient ID</th><th>Name</th><th>Department</th><th>Doctor</th><th>Admitted</th><th>Status</th></tr></thead>
-            <tbody>
-              <tr><td style="color:var(--muted);font-size:11px">#P-10041</td><td>Chen Wei</td><td>Cardiology</td><td>Dr. Mensah</td><td>07 May</td><td><span class="pill pill-blue">Admitted</span></td></tr>
-              <tr><td style="color:var(--muted);font-size:11px">#P-10040</td><td>Fatima Al-Rashid</td><td>ICU</td><td>Dr. Okafor</td><td>07 May</td><td><span class="pill pill-red">Critical</span></td></tr>
-              <tr><td style="color:var(--muted);font-size:11px">#P-10039</td><td>Tom Hargreaves</td><td>Orthopaedics</td><td>Dr. Nair</td><td>06 May</td><td><span class="pill pill-amber">Observation</span></td></tr>
-              <tr><td style="color:var(--muted);font-size:11px">#P-10038</td><td>Sofia Andersson</td><td>Maternity</td><td>Dr. Kowalski</td><td>06 May</td><td><span class="pill pill-green">Stable</span></td></tr>
-              <tr><td style="color:var(--muted);font-size:11px">#P-10037</td><td>Kwame Asante</td><td>General Med.</td><td>Dr. Pham</td><td>05 May</td><td><span class="pill pill-green">Discharge</span></td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="card">
-          <div class="card-header"><span class="card-title">System Alerts</span><span class="card-link" style="cursor:pointer">Mark all read</span></div>
-          <div class="alert-item"><div class="alert-icon" style="background:var(--red-lt)"><i class="ti ti-alert-circle" style="color:var(--red);font-size:14px"></i></div><div><div class="alert-text">ICU at 95% capacity</div><div class="alert-sub">2 mins ago · Emergency</div></div></div>
-          <div class="alert-item"><div class="alert-icon" style="background:var(--amber-lt)"><i class="ti ti-pill" style="color:var(--amber);font-size:14px"></i></div><div><div class="alert-text">Paracetamol below reorder level</div><div class="alert-sub">18 mins ago · Pharmacy</div></div></div>
-          <div class="alert-item"><div class="alert-icon" style="background:var(--green-lt)"><i class="ti ti-microscope" style="color:var(--green);font-size:14px"></i></div><div><div class="alert-text">14 lab results ready</div><div class="alert-sub">34 mins ago · Laboratory</div></div></div>
-          <div class="alert-item"><div class="alert-icon" style="background:var(--accent-lt)"><i class="ti ti-receipt" style="color:var(--accent);font-size:14px"></i></div><div><div class="alert-text">6 invoices awaiting approval</div><div class="alert-sub">1 hr ago · Billing</div></div></div>
-          <div class="alert-item"><div class="alert-icon" style="background:#EEEDFE"><i class="ti ti-user-plus" style="color:#534AB7;font-size:14px"></i></div><div><div class="alert-text">New staff onboarding pending</div><div class="alert-sub">2 hrs ago · HR</div></div></div>
-        </div>
-      </div>
     </div>
-  </div>
-</div>
-<script src="js/pages/dashboard.js"></script>
-</body>
+    <script src="js/pages/dashboard.js"></script>
+  </body>
 </html>

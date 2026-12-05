@@ -1,356 +1,1767 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" data-theme="light" data-accent="blue">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Settings — MediCore HMS</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" rel="stylesheet">
-<link rel="stylesheet" href="css/shared.css">
-<link rel="stylesheet" href="css/pages/settings.css">
-<script src="js/shared.js"></script>
-</head>
-<body>
-<div class="app">
-  <div id="mc-sidebar" data-active="settings"></div>
-  <div class="main">
-    <div class="topbar">
-      <div class="topbar-left">
-        <h2>Settings</h2>
-        <p>Manage your profile, system preferences, security & more</p>
-      </div>
-      <button class="btn"><i class="ti ti-refresh"></i> Reset defaults</button>
-      <button class="btn primary" onclick="saveAll(this)"><i class="ti ti-device-floppy"></i> Save changes</button>
-      <div id="mc-topbar-controls"></div>
-    </div>
-    <div class="layout">
-      <!-- Settings sidenav -->
-      <nav class="settings-nav">
-        <h3>Account</h3>
-        <div class="sni on" id="sni-profile" onclick="showPanel('profile')"><i class="ti ti-user-circle"></i> My profile</div>
-        <div class="sni" id="sni-security" onclick="showPanel('security')"><i class="ti ti-shield-lock"></i> Security <span class="dot"></span></div>
-        <div class="sni" id="sni-notifications" onclick="showPanel('notifications')"><i class="ti ti-bell"></i> Notifications</div>
-        <h3 style="margin-top:16px">Appearance</h3>
-        <div class="sni" id="sni-appearance" onclick="showPanel('appearance')"><i class="ti ti-palette"></i> Theme & display</div>
-        <div class="sni" id="sni-accessibility" onclick="showPanel('accessibility')"><i class="ti ti-accessible"></i> Accessibility</div>
-        <div class="sni" id="sni-language" onclick="showPanel('language')"><i class="ti ti-language"></i> Language & region</div>
-        <h3 style="margin-top:16px">Hospital</h3>
-        <div class="sni" id="sni-hospital" onclick="showPanel('hospital')"><i class="ti ti-building-hospital"></i> Hospital profile</div>
-        <div class="sni" id="sni-departments" onclick="showPanel('departments')"><i class="ti ti-building"></i> Departments</div>
-        <div class="sni" id="sni-roles" onclick="showPanel('roles')"><i class="ti ti-users-group"></i> Roles & permissions</div>
-        <h3 style="margin-top:16px">System</h3>
-        <div class="sni" id="sni-integrations" onclick="showPanel('integrations')"><i class="ti ti-plug"></i> Integrations</div>
-        <div class="sni" id="sni-backup" onclick="showPanel('backup')"><i class="ti ti-database"></i> Backup & data</div>
-        <div class="sni" id="sni-audit" onclick="showPanel('audit')"><i class="ti ti-list-check"></i> Audit log</div>
-        <div class="sni" id="sni-advanced" onclick="showPanel('advanced')"><i class="ti ti-adjustments"></i> Advanced</div>
-      </nav>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Settings — MediCore HMS</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/shared.css" />
+    <link rel="stylesheet" href="css/pages/settings.css" />
+    <script src="js/shared.js"></script>
+  </head>
+  <body>
+    <div class="app">
+      <div id="mc-sidebar" data-active="settings"></div>
+      <div class="main">
+        <div class="topbar">
+          <div class="topbar-left">
+            <h2>Settings</h2>
+            <p>Manage your profile, system preferences, security & more</p>
+          </div>
+          <button class="btn">
+            <i class="ti ti-refresh"></i> Reset defaults
+          </button>
+          <button class="btn primary" onclick="saveAll(this)">
+            <i class="ti ti-device-floppy"></i> Save changes
+          </button>
+          <div id="mc-topbar-controls"></div>
+        </div>
+        <div class="layout">
+          <!-- Settings sidenav -->
+          <nav class="settings-nav">
+            <h3>Account</h3>
+            <div class="sni on" id="sni-profile" onclick="showPanel('profile')">
+              <i class="ti ti-user-circle"></i> My profile
+            </div>
+            <div class="sni" id="sni-security" onclick="showPanel('security')">
+              <i class="ti ti-shield-lock"></i> Security
+              <span class="dot"></span>
+            </div>
+            <div
+              class="sni"
+              id="sni-notifications"
+              onclick="showPanel('notifications')"
+            >
+              <i class="ti ti-bell"></i> Notifications
+            </div>
+            <h3 style="margin-top: 16px">Appearance</h3>
+            <div
+              class="sni"
+              id="sni-appearance"
+              onclick="showPanel('appearance')"
+            >
+              <i class="ti ti-palette"></i> Theme & display
+            </div>
+            <div
+              class="sni"
+              id="sni-accessibility"
+              onclick="showPanel('accessibility')"
+            >
+              <i class="ti ti-accessible"></i> Accessibility
+            </div>
+            <div class="sni" id="sni-language" onclick="showPanel('language')">
+              <i class="ti ti-language"></i> Language & region
+            </div>
+            <h3 style="margin-top: 16px">Hospital</h3>
+            <div class="sni" id="sni-hospital" onclick="showPanel('hospital')">
+              <i class="ti ti-building-hospital"></i> Hospital profile
+            </div>
+            <div
+              class="sni"
+              id="sni-departments"
+              onclick="showPanel('departments')"
+            >
+              <i class="ti ti-building"></i> Departments
+            </div>
+            <div class="sni" id="sni-roles" onclick="showPanel('roles')">
+              <i class="ti ti-users-group"></i> Roles & permissions
+            </div>
+            <h3 style="margin-top: 16px">System</h3>
+            <div
+              class="sni"
+              id="sni-integrations"
+              onclick="showPanel('integrations')"
+            >
+              <i class="ti ti-plug"></i> Integrations
+            </div>
+            <div class="sni" id="sni-backup" onclick="showPanel('backup')">
+              <i class="ti ti-database"></i> Backup & data
+            </div>
+            <div class="sni" id="sni-audit" onclick="showPanel('audit')">
+              <i class="ti ti-list-check"></i> Audit log
+            </div>
+            <div class="sni" id="sni-advanced" onclick="showPanel('advanced')">
+              <i class="ti ti-adjustments"></i> Advanced
+            </div>
+          </nav>
 
-      <div class="settings-content">
-
-        <!-- PROFILE -->
-        <div class="panel on" id="panel-profile">
-          <div class="card">
-            <div class="card-hd"><div class="card-hd-left"><h3>Personal information</h3><p>Update your name, contact details and professional info.</p></div></div>
-            <div class="avatar-section">
-              <div class="avatar-big">AD<div class="avatar-edit"><i class="ti ti-camera"></i></div></div>
-              <div>
-                <div style="font-size:14px;font-weight:600;">Dr. Admin User</div>
-                <div style="font-size:12px;color:var(--muted);margin-top:3px;">System Administrator · MediCore HMS</div>
-                <div style="margin-top:8px;display:flex;gap:8px;">
-                  <button class="btn" style="font-size:11px;padding:5px 10px"><i class="ti ti-upload"></i> Upload photo</button>
-                  <button class="btn danger" style="font-size:11px;padding:5px 10px"><i class="ti ti-trash"></i> Remove</button>
+          <div class="settings-content">
+            <!-- PROFILE -->
+            <div class="panel on" id="panel-profile">
+              <div class="card">
+                <div class="card-hd">
+                  <div class="card-hd-left">
+                    <h3>Personal information</h3>
+                    <p>
+                      Update your name, contact details and professional info.
+                    </p>
+                  </div>
+                </div>
+                <div class="avatar-section">
+                  <div class="avatar-big">
+                    AD
+                    <div class="avatar-edit"><i class="ti ti-camera"></i></div>
+                  </div>
+                  <div>
+                    <div style="font-size: 14px; font-weight: 600">
+                      Dr. Admin User
+                    </div>
+                    <div
+                      style="
+                        font-size: 12px;
+                        color: var(--muted);
+                        margin-top: 3px;
+                      "
+                    >
+                      System Administrator · MediCore HMS
+                    </div>
+                    <div style="margin-top: 8px; display: flex; gap: 8px">
+                      <button
+                        class="btn"
+                        style="font-size: 11px; padding: 5px 10px"
+                      >
+                        <i class="ti ti-upload"></i> Upload photo
+                      </button>
+                      <button
+                        class="btn danger"
+                        style="font-size: 11px; padding: 5px 10px"
+                      >
+                        <i class="ti ti-trash"></i> Remove
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="fg">
+                    <label>First name</label><input type="text" value="Admin" />
+                  </div>
+                  <div class="fg">
+                    <label>Last name</label><input type="text" value="User" />
+                  </div>
+                  <div class="fg">
+                    <label>Email address</label
+                    ><input type="email" value="admin@medicorehms.nl" />
+                  </div>
+                  <div class="fg">
+                    <label>Phone number</label
+                    ><input type="tel" value="+31 10 123 4567" />
+                  </div>
+                  <div class="fg">
+                    <label>Job title</label
+                    ><input type="text" value="System Administrator" />
+                  </div>
+                  <div class="fg">
+                    <label>Department</label
+                    ><select>
+                      <option selected>Administration</option>
+                      <option>Cardiology</option>
+                      <option>General Medicine</option>
+                      <option>ICU</option>
+                    </select>
+                  </div>
+                  <div class="fg">
+                    <label>Registration number</label
+                    ><input type="text" value="NL-MED-ADMIN-001" />
+                  </div>
+                  <div class="fg">
+                    <label>Date of birth</label
+                    ><input type="date" value="1985-04-12" />
+                  </div>
+                </div>
+                <div class="form-row one">
+                  <div class="fg">
+                    <label>Bio / About</label
+                    ><textarea>
+Senior physician and system administrator at MediCore HMS Rotterdam. Specialising in hospital operations and digital health transformation.</textarea
+                    >
+                  </div>
+                </div>
+                <div class="action-row">
+                  <button class="btn primary" onclick="saveAll(this)">
+                    <i class="ti ti-check"></i> Save profile
+                  </button>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-hd">
+                  <div class="card-hd-left">
+                    <h3>Change password</h3>
+                    <p>Use a strong, unique password for your account.</p>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="fg">
+                    <label>Current password</label
+                    ><input type="password" placeholder="••••••••••" />
+                  </div>
+                  <div class="fg"></div>
+                  <div class="fg">
+                    <label>New password</label
+                    ><input
+                      type="password"
+                      placeholder="••••••••••"
+                      id="newPwd"
+                      oninput="checkPwd(this.value)"
+                    />
+                  </div>
+                  <div class="fg">
+                    <label>Confirm new password</label
+                    ><input type="password" placeholder="••••••••••" />
+                  </div>
+                </div>
+                <div style="margin-bottom: 14px">
+                  <div
+                    style="
+                      display: flex;
+                      justify-content: space-between;
+                      font-size: 11px;
+                      color: var(--muted);
+                      margin-bottom: 4px;
+                    "
+                  >
+                    <span>Password strength</span><span id="pwdLabel">—</span>
+                  </div>
+                  <div class="progress-wrap">
+                    <div
+                      class="progress-bar"
+                      id="pwdBar"
+                      style="width: 0%; background: var(--red)"
+                    ></div>
+                  </div>
+                  <div
+                    style="font-size: 11px; color: var(--hint); margin-top: 5px"
+                  >
+                    Min 8 characters, 1 uppercase, 1 number, 1 special
+                    character.
+                  </div>
+                </div>
+                <div class="action-row">
+                  <button class="btn primary">
+                    <i class="ti ti-lock"></i> Update password
+                  </button>
                 </div>
               </div>
             </div>
-            <div class="form-row">
-              <div class="fg"><label>First name</label><input type="text" value="Admin"></div>
-              <div class="fg"><label>Last name</label><input type="text" value="User"></div>
-              <div class="fg"><label>Email address</label><input type="email" value="admin@medicorehms.nl"></div>
-              <div class="fg"><label>Phone number</label><input type="tel" value="+31 10 123 4567"></div>
-              <div class="fg"><label>Job title</label><input type="text" value="System Administrator"></div>
-              <div class="fg"><label>Department</label><select><option selected>Administration</option><option>Cardiology</option><option>General Medicine</option><option>ICU</option></select></div>
-              <div class="fg"><label>Registration number</label><input type="text" value="NL-MED-ADMIN-001"></div>
-              <div class="fg"><label>Date of birth</label><input type="date" value="1985-04-12"></div>
-            </div>
-            <div class="form-row one"><div class="fg"><label>Bio / About</label><textarea>Senior physician and system administrator at MediCore HMS Rotterdam. Specialising in hospital operations and digital health transformation.</textarea></div></div>
-            <div class="action-row"><button class="btn primary" onclick="saveAll(this)"><i class="ti ti-check"></i> Save profile</button></div>
-          </div>
-          <div class="card">
-            <div class="card-hd"><div class="card-hd-left"><h3>Change password</h3><p>Use a strong, unique password for your account.</p></div></div>
-            <div class="form-row">
-              <div class="fg"><label>Current password</label><input type="password" placeholder="••••••••••"></div>
-              <div class="fg"></div>
-              <div class="fg"><label>New password</label><input type="password" placeholder="••••••••••" id="newPwd" oninput="checkPwd(this.value)"></div>
-              <div class="fg"><label>Confirm new password</label><input type="password" placeholder="••••••••••"></div>
-            </div>
-            <div style="margin-bottom:14px">
-              <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:4px"><span>Password strength</span><span id="pwdLabel">—</span></div>
-              <div class="progress-wrap"><div class="progress-bar" id="pwdBar" style="width:0%;background:var(--red)"></div></div>
-              <div style="font-size:11px;color:var(--hint);margin-top:5px">Min 8 characters, 1 uppercase, 1 number, 1 special character.</div>
-            </div>
-            <div class="action-row"><button class="btn primary"><i class="ti ti-lock"></i> Update password</button></div>
-          </div>
-        </div>
 
-        <!-- SECURITY -->
-        <div class="panel" id="panel-security">
-          <div class="card">
-            <div class="card-hd"><div class="card-hd-left"><h3>Security settings</h3><p>Protect your account and manage active sessions.</p></div></div>
-            <div class="sec-item"><div class="sec-icon" style="background:var(--green-lt)"><i class="ti ti-shield-check" style="color:var(--green);font-size:17px"></i></div><div class="sec-info"><h4>Two-factor authentication (2FA)</h4><p>Currently enabled via authenticator app. Last verified 2 hrs ago.</p></div><div class="sec-action"><span class="pill pill-green">Enabled</span></div></div>
-            <div class="sec-item"><div class="sec-icon" style="background:var(--accent-lt)"><i class="ti ti-device-mobile" style="color:var(--accent);font-size:17px"></i></div><div class="sec-info"><h4>SMS verification backup</h4><p>+31 6 ••• •• 78 registered as backup method.</p></div><div class="sec-action"><button class="btn" style="font-size:11px;padding:5px 10px">Change</button></div></div>
-            <div class="sec-item"><div class="sec-icon" style="background:var(--amber-lt)"><i class="ti ti-clock" style="color:var(--amber);font-size:17px"></i></div><div class="sec-info"><h4>Session timeout</h4><p>Auto-lock after inactivity period.</p></div><div class="sec-action"><select style="font-size:12px;padding:6px 10px;border:1.5px solid var(--border);border-radius:var(--r);background:var(--card2);color:var(--text);font-family:'DM Sans',sans-serif;"><option>15 minutes</option><option selected>30 minutes</option><option>1 hour</option><option>Never</option></select></div></div>
-            <div class="sec-item"><div class="sec-icon" style="background:var(--red-lt)"><i class="ti ti-devices" style="color:var(--red);font-size:17px"></i></div><div class="sec-info"><h4>Active sessions</h4><p>3 devices currently logged in. Last: Chrome · Rotterdam · 5 mins ago.</p></div><div class="sec-action"><button class="btn danger" style="font-size:11px;padding:5px 10px"><i class="ti ti-logout"></i> Sign out all</button></div></div>
-            <div class="sec-item"><div class="sec-icon" style="background:var(--card2)"><i class="ti ti-key" style="color:var(--muted);font-size:17px"></i></div><div class="sec-info"><h4>API access keys</h4><p>2 active keys. Last used: 07 May 2026.</p></div><div class="sec-action"><button class="btn" style="font-size:11px;padding:5px 10px"><i class="ti ti-settings"></i> Manage keys</button></div></div>
-          </div>
-        </div>
-
-        <!-- NOTIFICATIONS -->
-        <div class="panel" id="panel-notifications">
-          <div class="card">
-            <div class="card-hd"><div class="card-hd-left"><h3>Notification preferences</h3><p>Choose how and when you receive alerts from the system.</p></div></div>
-            <div style="font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--border);">Critical alerts</div>
-            <div class="toggle-row"><div class="toggle-info"><h4>ICU / Emergency capacity alerts</h4><p>Notify when ICU or emergency ward exceeds 90% capacity.</p></div><label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
-            <div class="toggle-row"><div class="toggle-info"><h4>Critical lab results</h4><p>Immediate alert for flagged critical lab values.</p></div><label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
-            <div class="toggle-row"><div class="toggle-info"><h4>Medicine low stock / out of stock</h4><p>Alert when pharmacy items fall below reorder level.</p></div><label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
-            <div style="font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin:16px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--border);">Appointments & schedules</div>
-            <div class="toggle-row"><div class="toggle-info"><h4>New appointment bookings</h4><p>Notify when a new appointment is scheduled.</p></div><label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
-            <div class="toggle-row"><div class="toggle-info"><h4>Appointment cancellations</h4><p>Alert when patients or doctors cancel appointments.</p></div><label class="toggle"><input type="checkbox"><span class="toggle-slider"></span></label></div>
-            <div class="toggle-row"><div class="toggle-info"><h4>Daily schedule summary</h4><p>Morning digest of the day's appointments at 07:00.</p></div><label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
-            <div style="font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin:16px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--border);">Delivery channels</div>
-            <div class="toggle-row"><div class="toggle-info"><h4>In-app notifications</h4><p>Show notification bell alerts inside the HMS.</p></div><label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
-            <div class="toggle-row"><div class="toggle-info"><h4>Email notifications</h4><p>Send digest and critical alerts to admin@medicorehms.nl</p></div><label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
-            <div class="toggle-row"><div class="toggle-info"><h4>SMS alerts (critical only)</h4><p>Text message for emergency-level alerts only.</p></div><label class="toggle"><input type="checkbox"><span class="toggle-slider"></span></label></div>
-            <div class="toggle-row"><div class="toggle-info"><h4>Desktop push notifications</h4><p>Browser-level push when the tab is in background.</p></div><label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
-            <div class="action-row"><button class="btn primary" onclick="saveAll(this)"><i class="ti ti-check"></i> Save notification settings</button></div>
-          </div>
-        </div>
-
-        <!-- APPEARANCE -->
-        <div class="panel" id="panel-appearance">
-          <div class="card">
-            <div class="card-hd"><div class="card-hd-left"><h3>Theme</h3><p>Choose the visual theme for the entire HMS interface.</p></div></div>
-            <div class="theme-grid">
-              <div class="theme-option theme-light on" id="t-light" onclick="setThemeUI('light','t-light')">
-                <div class="theme-preview"><div class="tp-sidebar"></div><div class="tp-main"></div></div>
-                <div class="theme-label">Light</div><div class="theme-sub">Clean & bright</div>
-              </div>
-              <div class="theme-option theme-dark" id="t-dark" onclick="setThemeUI('dark','t-dark')">
-                <div class="theme-preview"><div class="tp-sidebar"></div><div class="tp-main"></div></div>
-                <div class="theme-label">Dark</div><div class="theme-sub">Easy on the eyes</div>
-              </div>
-              <div class="theme-option theme-hc" id="t-hc" onclick="setThemeUI('high-contrast','t-hc')">
-                <div class="theme-preview"><div class="tp-sidebar"></div><div class="tp-main"></div></div>
-                <div class="theme-label">High contrast</div><div class="theme-sub">Maximum readability</div>
-              </div>
-            </div>
-            <div style="margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid var(--border)">
-              <div style="font-size:13px;font-weight:600;margin-bottom:3px">Auto-switch by time</div>
-              <div style="font-size:12px;color:var(--muted);margin-bottom:10px">Switch between light and dark based on time of day.</div>
-              <div style="display:flex;align-items:center;gap:10px">
-                <label class="toggle"><input type="checkbox"><span class="toggle-slider"></span></label>
-                <span style="font-size:12px;color:var(--muted)">Light 07:00–19:00 · Dark 19:00–07:00</span>
-              </div>
-            </div>
-            <div>
-              <div style="font-size:13px;font-weight:600;margin-bottom:3px">Accent colour</div>
-              <div style="font-size:12px;color:var(--muted);margin-bottom:4px">Choose the primary accent colour used across buttons and highlights.</div>
-              <div class="accent-grid-full" id="accentSwatchesFull"></div>
-            </div>
-          </div>
-          <div class="card">
-            <div class="card-hd"><div class="card-hd-left"><h3>Layout & density</h3><p>Control information density and table row spacing.</p></div></div>
-            <div style="display:flex;gap:12px;margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid var(--border)">
-              <div style="flex:1;padding:13px;border:2px solid var(--accent);border-radius:var(--r);cursor:pointer;text-align:center"><i class="ti ti-layout-list" style="font-size:20px;color:var(--accent)"></i><div style="font-size:12px;font-weight:600;margin-top:5px">Comfortable</div><div style="font-size:11px;color:var(--muted)">Default</div></div>
-              <div style="flex:1;padding:13px;border:1.5px solid var(--border);border-radius:var(--r);cursor:pointer;text-align:center"><i class="ti ti-layout-rows" style="font-size:20px;color:var(--muted)"></i><div style="font-size:12px;font-weight:600;margin-top:5px">Compact</div><div style="font-size:11px;color:var(--muted)">More data</div></div>
-              <div style="flex:1;padding:13px;border:1.5px solid var(--border);border-radius:var(--r);cursor:pointer;text-align:center"><i class="ti ti-layout-grid" style="font-size:20px;color:var(--muted)"></i><div style="font-size:12px;font-weight:600;margin-top:5px">Spacious</div><div style="font-size:11px;color:var(--muted)">Relaxed</div></div>
-            </div>
-            <div class="toggle-row"><div class="toggle-info"><h4>Animations & transitions</h4><p>Enable UI motion effects and page transitions.</p></div><label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
-            <div class="toggle-row"><div class="toggle-info"><h4>Sticky table headers</h4><p>Keep column headers visible while scrolling long tables.</p></div><label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
-          </div>
-        </div>
-
-        <!-- ACCESSIBILITY -->
-        <div class="panel" id="panel-accessibility">
-          <div class="card">
-            <div class="card-hd"><div class="card-hd-left"><h3>Accessibility</h3><p>Adjust the interface to meet your visual and motor needs.</p></div></div>
-            <div style="margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid var(--border)">
-              <div style="font-size:13px;font-weight:600;margin-bottom:3px">Font size</div>
-              <div style="font-size:12px;color:var(--muted);margin-bottom:10px">Adjust the base text size across the application.</div>
-              <div class="slider-wrap">
-                <span style="font-size:11px;color:var(--muted)">A</span>
-                <input type="range" min="12" max="20" value="14" id="fontSlider" oninput="document.getElementById('fontVal').textContent=this.value+'px'">
-                <span style="font-size:17px;color:var(--muted);font-weight:600">A</span>
-                <span style="font-size:13px;font-weight:600;color:var(--accent);min-width:30px;text-align:right" id="fontVal">14px</span>
-              </div>
-            </div>
-            <div class="toggle-row"><div class="toggle-info"><h4>Reduce motion</h4><p>Minimise animations for users sensitive to movement.</p></div><label class="toggle"><input type="checkbox"><span class="toggle-slider"></span></label></div>
-            <div class="toggle-row"><div class="toggle-info"><h4>Screen reader optimised</h4><p>Add extra ARIA labels for screen readers.</p></div><label class="toggle"><input type="checkbox"><span class="toggle-slider"></span></label></div>
-            <div class="toggle-row"><div class="toggle-info"><h4>Keyboard navigation highlights</h4><p>Show visible focus rings when navigating with keyboard.</p></div><label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
-            <div class="toggle-row"><div class="toggle-info"><h4>Colour-blind friendly mode</h4><p>Use patterns and shapes in addition to colour to convey status.</p></div><label class="toggle"><input type="checkbox"><span class="toggle-slider"></span></label></div>
-            <div class="action-row"><button class="btn primary" onclick="saveAll(this)"><i class="ti ti-check"></i> Save accessibility settings</button></div>
-          </div>
-        </div>
-
-        <!-- LANGUAGE -->
-        <div class="panel" id="panel-language">
-          <div class="card">
-            <div class="card-hd"><div class="card-hd-left"><h3>Language & region</h3><p>Set your display language, date format, and timezone.</p></div></div>
-            <div style="margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid var(--border)">
-              <div style="font-size:13px;font-weight:600;margin-bottom:10px">Interface language</div>
-              <div class="lang-grid">
-                <div class="lang-option on"><div class="lang-name">English</div><div class="lang-native">English</div></div>
-                <div class="lang-option"><div class="lang-name">Dutch</div><div class="lang-native">Nederlands</div></div>
-                <div class="lang-option"><div class="lang-name">French</div><div class="lang-native">Français</div></div>
-                <div class="lang-option"><div class="lang-name">German</div><div class="lang-native">Deutsch</div></div>
-                <div class="lang-option"><div class="lang-name">Spanish</div><div class="lang-native">Español</div></div>
-                <div class="lang-option"><div class="lang-name">Arabic</div><div class="lang-native">العربية</div></div>
+            <!-- SECURITY -->
+            <div class="panel" id="panel-security">
+              <div class="card">
+                <div class="card-hd">
+                  <div class="card-hd-left">
+                    <h3>Security settings</h3>
+                    <p>Protect your account and manage active sessions.</p>
+                  </div>
+                </div>
+                <div class="sec-item">
+                  <div class="sec-icon" style="background: var(--green-lt)">
+                    <i
+                      class="ti ti-shield-check"
+                      style="color: var(--green); font-size: 17px"
+                    ></i>
+                  </div>
+                  <div class="sec-info">
+                    <h4>Two-factor authentication (2FA)</h4>
+                    <p>
+                      Currently enabled via authenticator app. Last verified 2
+                      hrs ago.
+                    </p>
+                  </div>
+                  <div class="sec-action">
+                    <span class="pill pill-green">Enabled</span>
+                  </div>
+                </div>
+                <div class="sec-item">
+                  <div class="sec-icon" style="background: var(--accent-lt)">
+                    <i
+                      class="ti ti-device-mobile"
+                      style="color: var(--accent); font-size: 17px"
+                    ></i>
+                  </div>
+                  <div class="sec-info">
+                    <h4>SMS verification backup</h4>
+                    <p>+31 6 ••• •• 78 registered as backup method.</p>
+                  </div>
+                  <div class="sec-action">
+                    <button
+                      class="btn"
+                      style="font-size: 11px; padding: 5px 10px"
+                    >
+                      Change
+                    </button>
+                  </div>
+                </div>
+                <div class="sec-item">
+                  <div class="sec-icon" style="background: var(--amber-lt)">
+                    <i
+                      class="ti ti-clock"
+                      style="color: var(--amber); font-size: 17px"
+                    ></i>
+                  </div>
+                  <div class="sec-info">
+                    <h4>Session timeout</h4>
+                    <p>Auto-lock after inactivity period.</p>
+                  </div>
+                  <div class="sec-action">
+                    <select
+                      style="
+                        font-size: 12px;
+                        padding: 6px 10px;
+                        border: 1.5px solid var(--border);
+                        border-radius: var(--r);
+                        background: var(--card2);
+                        color: var(--text);
+                        font-family: &quot;DM Sans&quot;, sans-serif;
+                      "
+                    >
+                      <option>15 minutes</option>
+                      <option selected>30 minutes</option>
+                      <option>1 hour</option>
+                      <option>Never</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="sec-item">
+                  <div class="sec-icon" style="background: var(--red-lt)">
+                    <i
+                      class="ti ti-devices"
+                      style="color: var(--red); font-size: 17px"
+                    ></i>
+                  </div>
+                  <div class="sec-info">
+                    <h4>Active sessions</h4>
+                    <p>
+                      3 devices currently logged in. Last: Chrome · Rotterdam ·
+                      5 mins ago.
+                    </p>
+                  </div>
+                  <div class="sec-action">
+                    <button
+                      class="btn danger"
+                      style="font-size: 11px; padding: 5px 10px"
+                    >
+                      <i class="ti ti-logout"></i> Sign out all
+                    </button>
+                  </div>
+                </div>
+                <div class="sec-item">
+                  <div class="sec-icon" style="background: var(--card2)">
+                    <i
+                      class="ti ti-key"
+                      style="color: var(--muted); font-size: 17px"
+                    ></i>
+                  </div>
+                  <div class="sec-info">
+                    <h4>API access keys</h4>
+                    <p>2 active keys. Last used: 07 May 2026.</p>
+                  </div>
+                  <div class="sec-action">
+                    <button
+                      class="btn"
+                      style="font-size: 11px; padding: 5px 10px"
+                    >
+                      <i class="ti ti-settings"></i> Manage keys
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
-            <div class="form-row">
-              <div class="fg"><label>Timezone</label><select><option selected>Europe/Amsterdam (UTC+2)</option><option>UTC</option><option>Europe/London (UTC+1)</option><option>America/New_York (UTC-4)</option></select></div>
-              <div class="fg"><label>Date format</label><select><option selected>DD MMM YYYY (07 May 2026)</option><option>DD/MM/YYYY</option><option>MM/DD/YYYY</option><option>YYYY-MM-DD (ISO)</option></select></div>
-              <div class="fg"><label>Time format</label><select><option selected>24-hour (14:30)</option><option>12-hour (2:30 PM)</option></select></div>
-              <div class="fg"><label>Currency</label><select><option selected>EUR — Euro (€)</option><option>USD — Dollar ($)</option><option>GBP — Pound (£)</option></select></div>
-              <div class="fg"><label>First day of week</label><select><option selected>Monday</option><option>Sunday</option></select></div>
-              <div class="fg"><label>Number format</label><select><option selected>1.000,00 (European)</option><option>1,000.00 (US)</option></select></div>
-            </div>
-            <div class="action-row"><button class="btn primary" onclick="saveAll(this)"><i class="ti ti-check"></i> Save region settings</button></div>
-          </div>
-        </div>
 
-        <!-- HOSPITAL -->
-        <div class="panel" id="panel-hospital">
-          <div class="card">
-            <div class="card-hd"><div class="card-hd-left"><h3>Hospital information</h3><p>Update the hospital's official name, contact, and branding.</p></div></div>
-            <div class="form-row">
-              <div class="fg"><label>Hospital name *</label><input type="text" value="MediCore General Hospital"></div>
-              <div class="fg"><label>Registration number</label><input type="text" value="NL-HOSP-44821-ROT"></div>
-              <div class="fg"><label>Phone number</label><input type="tel" value="+31 10 123 4567"></div>
-              <div class="fg"><label>Emergency line</label><input type="tel" value="+31 10 123 4500"></div>
-              <div class="fg"><label>Email</label><input type="email" value="info@medicorehms.nl"></div>
-              <div class="fg"><label>Website</label><input type="url" value="https://www.medicorehms.nl"></div>
-            </div>
-            <div class="form-row one"><div class="fg"><label>Address</label><input type="text" value="Westersingel 80, 3015 LB Rotterdam, Netherlands"></div></div>
-            <div class="form-row">
-              <div class="fg"><label>Total bed capacity</label><input type="number" value="240"></div>
-              <div class="fg"><label>Number of departments</label><input type="number" value="8"></div>
-              <div class="fg"><label>Founded year</label><input type="number" value="1978"></div>
-              <div class="fg"><label>Accreditation body</label><input type="text" value="NIAZ / JCI"></div>
-            </div>
-            <div class="form-row one"><div class="fg"><label>Mission statement</label><textarea>Providing compassionate, high-quality healthcare to every patient in Rotterdam and beyond, driven by innovation and human dignity.</textarea></div></div>
-            <div class="action-row"><button class="btn primary" onclick="saveAll(this)"><i class="ti ti-check"></i> Save hospital profile</button></div>
-          </div>
-        </div>
-
-        <!-- DEPARTMENTS -->
-        <div class="panel" id="panel-departments">
-          <div class="card">
-            <div class="card-hd"><div class="card-hd-left"><h3>Departments</h3><p>Manage hospital departments, heads, and bed allocations.</p></div><div><button class="btn primary" style="font-size:12px"><i class="ti ti-plus"></i> Add department</button></div></div>
-            <div class="tbl-wrap">
-              <table><thead><tr><th>Department</th><th>Head of dept.</th><th>Beds</th><th>Occupied</th><th>Staff</th><th>Status</th><th>Actions</th></tr></thead>
-              <tbody id="deptTable"></tbody></table>
-            </div>
-          </div>
-        </div>
-
-        <!-- ROLES -->
-        <div class="panel" id="panel-roles">
-          <div class="card">
-            <div class="card-hd"><div class="card-hd-left"><h3>Roles & permissions</h3><p>Define what each role can access and modify in the system.</p></div><div><button class="btn primary" style="font-size:12px"><i class="ti ti-plus"></i> New role</button></div></div>
-            <div class="tbl-wrap" style="margin-bottom:14px">
-              <table><thead><tr><th>Role</th><th>Users</th><th>Patients</th><th>Lab</th><th>Pharmacy</th><th>Billing</th><th>Reports</th><th>Settings</th><th>Actions</th></tr></thead>
-              <tbody id="rolesTable"></tbody></table>
-            </div>
-          </div>
-          <div class="card">
-            <div class="card-hd"><div class="card-hd-left"><h3>System users</h3><p>All staff accounts with access to the HMS.</p></div><div><button class="btn primary" style="font-size:12px"><i class="ti ti-plus"></i> Invite user</button></div></div>
-            <div class="tbl-wrap">
-              <table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Department</th><th>Last login</th><th>Status</th><th>Actions</th></tr></thead>
-              <tbody id="usersTable"></tbody></table>
-            </div>
-          </div>
-        </div>
-
-        <!-- INTEGRATIONS -->
-        <div class="panel" id="panel-integrations">
-          <div class="card">
-            <div class="card-hd"><div class="card-hd-left"><h3>Integrations & connected services</h3><p>Manage third-party systems, APIs and data connections.</p></div></div>
-            <div class="int-card"><div class="int-icon" style="background:#e8f4fd"><i class="ti ti-stethoscope" style="color:#0077cc"></i></div><div class="int-info"><h4>HL7 FHIR — Electronic Health Records</h4><p>Bidirectional EHR sync. Last synced 3 mins ago.</p></div><div class="int-action"><span class="pill pill-green">Connected</span><button class="btn" style="font-size:11px;padding:5px 10px">Configure</button></div></div>
-            <div class="int-card"><div class="int-icon" style="background:var(--amber-lt)"><i class="ti ti-credit-card" style="color:var(--amber)"></i></div><div class="int-info"><h4>Mollie — Payment gateway</h4><p>Online invoice payment for patients. Active for 6 months.</p></div><div class="int-action"><span class="pill pill-green">Connected</span><button class="btn" style="font-size:11px;padding:5px 10px">Configure</button></div></div>
-            <div class="int-card"><div class="int-icon" style="background:var(--green-lt)"><i class="ti ti-shield" style="color:var(--green)"></i></div><div class="int-info"><h4>Vektis — Dutch insurance portal</h4><p>Automated insurance claim submission and verification.</p></div><div class="int-action"><span class="pill pill-green">Connected</span><button class="btn" style="font-size:11px;padding:5px 10px">Configure</button></div></div>
-            <div class="int-card"><div class="int-icon" style="background:var(--red-lt)"><i class="ti ti-mail" style="color:var(--red)"></i></div><div class="int-info"><h4>SendGrid — Email service</h4><p>Transactional emails: invoices, confirmations, alerts.</p></div><div class="int-action"><span class="pill pill-green">Connected</span><button class="btn" style="font-size:11px;padding:5px 10px">Configure</button></div></div>
-            <div class="int-card"><div class="int-icon" style="background:#f3f0ff"><i class="ti ti-message" style="color:#7c3aed"></i></div><div class="int-info"><h4>Twilio — SMS notifications</h4><p>Patient appointment reminders and critical alerts via SMS.</p></div><div class="int-action"><span class="pill pill-amber">Disconnected</span><button class="btn primary" style="font-size:11px;padding:5px 10px">Connect</button></div></div>
-            <div class="int-card"><div class="int-icon" style="background:var(--accent-lt)"><i class="ti ti-brand-google" style="color:var(--accent)"></i></div><div class="int-info"><h4>Google Calendar — Appointment sync</h4><p>Sync doctor schedules to Google Calendar.</p></div><div class="int-action"><span class="pill pill-amber">Disconnected</span><button class="btn primary" style="font-size:11px;padding:5px 10px">Connect</button></div></div>
-          </div>
-        </div>
-
-        <!-- BACKUP -->
-        <div class="panel" id="panel-backup">
-          <div class="card">
-            <div class="card-hd"><div class="card-hd-left"><h3>Backup & data management</h3><p>Manage automated backups, data exports and storage.</p></div></div>
-            <div class="toggle-row"><div class="toggle-info"><h4>Automated daily backups</h4><p>MongoDB snapshot taken every day at 02:00 AM.</p></div><label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
-            <div class="toggle-row"><div class="toggle-info"><h4>Offsite cloud backup</h4><p>Mirror backups to AWS S3 bucket (eu-west-1).</p></div><label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
-            <div class="toggle-row"><div class="toggle-info"><h4>Backup encryption (AES-256)</h4><p>All backup files are encrypted at rest.</p></div><label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
-            <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border)">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-                <div style="font-size:13px;font-weight:600">Recent backups</div>
-                <button class="btn primary" style="font-size:11px;padding:5px 10px" onclick="alert('Manual backup started...')"><i class="ti ti-database-export"></i> Back up now</button>
+            <!-- NOTIFICATIONS -->
+            <div class="panel" id="panel-notifications">
+              <div class="card">
+                <div class="card-hd">
+                  <div class="card-hd-left">
+                    <h3>Notification preferences</h3>
+                    <p>
+                      Choose how and when you receive alerts from the system.
+                    </p>
+                  </div>
+                </div>
+                <div
+                  style="
+                    font-size: 11px;
+                    font-weight: 700;
+                    color: var(--accent);
+                    text-transform: uppercase;
+                    letter-spacing: 0.1em;
+                    margin-bottom: 10px;
+                    padding-bottom: 6px;
+                    border-bottom: 1px solid var(--border);
+                  "
+                >
+                  Critical alerts
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-info">
+                    <h4>ICU / Emergency capacity alerts</h4>
+                    <p>
+                      Notify when ICU or emergency ward exceeds 90% capacity.
+                    </p>
+                  </div>
+                  <label class="toggle"
+                    ><input type="checkbox" checked /><span
+                      class="toggle-slider"
+                    ></span
+                  ></label>
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-info">
+                    <h4>Critical lab results</h4>
+                    <p>Immediate alert for flagged critical lab values.</p>
+                  </div>
+                  <label class="toggle"
+                    ><input type="checkbox" checked /><span
+                      class="toggle-slider"
+                    ></span
+                  ></label>
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-info">
+                    <h4>Medicine low stock / out of stock</h4>
+                    <p>Alert when pharmacy items fall below reorder level.</p>
+                  </div>
+                  <label class="toggle"
+                    ><input type="checkbox" checked /><span
+                      class="toggle-slider"
+                    ></span
+                  ></label>
+                </div>
+                <div
+                  style="
+                    font-size: 11px;
+                    font-weight: 700;
+                    color: var(--accent);
+                    text-transform: uppercase;
+                    letter-spacing: 0.1em;
+                    margin: 16px 0 10px;
+                    padding-bottom: 6px;
+                    border-bottom: 1px solid var(--border);
+                  "
+                >
+                  Appointments & schedules
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-info">
+                    <h4>New appointment bookings</h4>
+                    <p>Notify when a new appointment is scheduled.</p>
+                  </div>
+                  <label class="toggle"
+                    ><input type="checkbox" checked /><span
+                      class="toggle-slider"
+                    ></span
+                  ></label>
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-info">
+                    <h4>Appointment cancellations</h4>
+                    <p>Alert when patients or doctors cancel appointments.</p>
+                  </div>
+                  <label class="toggle"
+                    ><input type="checkbox" /><span class="toggle-slider"></span
+                  ></label>
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-info">
+                    <h4>Daily schedule summary</h4>
+                    <p>Morning digest of the day's appointments at 07:00.</p>
+                  </div>
+                  <label class="toggle"
+                    ><input type="checkbox" checked /><span
+                      class="toggle-slider"
+                    ></span
+                  ></label>
+                </div>
+                <div
+                  style="
+                    font-size: 11px;
+                    font-weight: 700;
+                    color: var(--accent);
+                    text-transform: uppercase;
+                    letter-spacing: 0.1em;
+                    margin: 16px 0 10px;
+                    padding-bottom: 6px;
+                    border-bottom: 1px solid var(--border);
+                  "
+                >
+                  Delivery channels
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-info">
+                    <h4>In-app notifications</h4>
+                    <p>Show notification bell alerts inside the HMS.</p>
+                  </div>
+                  <label class="toggle"
+                    ><input type="checkbox" checked /><span
+                      class="toggle-slider"
+                    ></span
+                  ></label>
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-info">
+                    <h4>Email notifications</h4>
+                    <p>
+                      Send digest and critical alerts to admin@medicorehms.nl
+                    </p>
+                  </div>
+                  <label class="toggle"
+                    ><input type="checkbox" checked /><span
+                      class="toggle-slider"
+                    ></span
+                  ></label>
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-info">
+                    <h4>SMS alerts (critical only)</h4>
+                    <p>Text message for emergency-level alerts only.</p>
+                  </div>
+                  <label class="toggle"
+                    ><input type="checkbox" /><span class="toggle-slider"></span
+                  ></label>
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-info">
+                    <h4>Desktop push notifications</h4>
+                    <p>Browser-level push when the tab is in background.</p>
+                  </div>
+                  <label class="toggle"
+                    ><input type="checkbox" checked /><span
+                      class="toggle-slider"
+                    ></span
+                  ></label>
+                </div>
+                <div class="action-row">
+                  <button class="btn primary" onclick="saveAll(this)">
+                    <i class="ti ti-check"></i> Save notification settings
+                  </button>
+                </div>
               </div>
-              <div class="backup-item"><i class="ti ti-database" style="font-size:18px;color:var(--green)"></i><div class="backup-info"><h4>Full backup — 07 May 2026, 02:00</h4><p>4.2 GB · MongoDB + files · Encrypted · ✓ Verified</p></div><button class="btn success" style="font-size:11px;padding:4px 8px"><i class="ti ti-download"></i></button><button class="btn" style="font-size:11px;padding:4px 8px"><i class="ti ti-refresh"></i></button></div>
-              <div class="backup-item"><i class="ti ti-database" style="font-size:18px;color:var(--green)"></i><div class="backup-info"><h4>Full backup — 06 May 2026, 02:00</h4><p>4.1 GB · MongoDB + files · Encrypted · ✓ Verified</p></div><button class="btn success" style="font-size:11px;padding:4px 8px"><i class="ti ti-download"></i></button><button class="btn" style="font-size:11px;padding:4px 8px"><i class="ti ti-refresh"></i></button></div>
-              <div class="backup-item"><i class="ti ti-database" style="font-size:18px;color:var(--green)"></i><div class="backup-info"><h4>Full backup — 05 May 2026, 02:00</h4><p>4.0 GB · MongoDB + files · Encrypted · ✓ Verified</p></div><button class="btn success" style="font-size:11px;padding:4px 8px"><i class="ti ti-download"></i></button><button class="btn" style="font-size:11px;padding:4px 8px"><i class="ti ti-refresh"></i></button></div>
             </div>
-            <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border)">
-              <div style="font-size:13px;font-weight:600;margin-bottom:3px">Storage usage</div>
-              <div style="font-size:12px;color:var(--muted);margin-bottom:7px">12.4 GB used of 50 GB</div>
-              <div class="progress-wrap" style="height:8px"><div class="progress-bar" style="width:25%;background:var(--accent)"></div></div>
-            </div>
-          </div>
-        </div>
 
-        <!-- AUDIT -->
-        <div class="panel" id="panel-audit">
-          <div class="card">
-            <div class="card-hd"><div class="card-hd-left"><h3>Audit log</h3><p>Complete record of all system actions and changes.</p></div><div><button class="btn" style="font-size:12px"><i class="ti ti-download"></i> Export log</button></div></div>
-            <div style="display:flex;gap:10px;margin-bottom:14px">
-              <input type="text" placeholder="Search actions, users, modules..." style="flex:1;font-size:13px;padding:8px 11px;border:1.5px solid var(--border);border-radius:var(--r);background:var(--card2);color:var(--text);font-family:'DM Sans',sans-serif;outline:none;">
-              <select style="font-size:12px;padding:8px 10px;border:1.5px solid var(--border);border-radius:var(--r);background:var(--card2);color:var(--text);font-family:'DM Sans',sans-serif;"><option>All modules</option><option>Patients</option><option>Billing</option><option>Pharmacy</option><option>Users</option><option>Settings</option></select>
-              <input type="date" value="2026-05-07" style="font-size:12px;padding:8px;border:1.5px solid var(--border);border-radius:var(--r);background:var(--card2);color:var(--text);font-family:'DM Sans',sans-serif;outline:none;">
+            <!-- APPEARANCE -->
+            <div class="panel" id="panel-appearance">
+              <div class="card">
+                <div class="card-hd">
+                  <div class="card-hd-left">
+                    <h3>Theme</h3>
+                    <p>Choose the visual theme for the entire HMS interface.</p>
+                  </div>
+                </div>
+                <div class="theme-grid">
+                  <div
+                    class="theme-option theme-light on"
+                    id="t-light"
+                    onclick="setThemeUI('light', 't-light')"
+                  >
+                    <div class="theme-preview">
+                      <div class="tp-sidebar"></div>
+                      <div class="tp-main"></div>
+                    </div>
+                    <div class="theme-label">Light</div>
+                    <div class="theme-sub">Clean & bright</div>
+                  </div>
+                  <div
+                    class="theme-option theme-dark"
+                    id="t-dark"
+                    onclick="setThemeUI('dark', 't-dark')"
+                  >
+                    <div class="theme-preview">
+                      <div class="tp-sidebar"></div>
+                      <div class="tp-main"></div>
+                    </div>
+                    <div class="theme-label">Dark</div>
+                    <div class="theme-sub">Easy on the eyes</div>
+                  </div>
+                  <div
+                    class="theme-option theme-hc"
+                    id="t-hc"
+                    onclick="setThemeUI('high-contrast', 't-hc')"
+                  >
+                    <div class="theme-preview">
+                      <div class="tp-sidebar"></div>
+                      <div class="tp-main"></div>
+                    </div>
+                    <div class="theme-label">High contrast</div>
+                    <div class="theme-sub">Maximum readability</div>
+                  </div>
+                </div>
+                <div
+                  style="
+                    margin-bottom: 18px;
+                    padding-bottom: 18px;
+                    border-bottom: 1px solid var(--border);
+                  "
+                >
+                  <div
+                    style="
+                      font-size: 13px;
+                      font-weight: 600;
+                      margin-bottom: 3px;
+                    "
+                  >
+                    Auto-switch by time
+                  </div>
+                  <div
+                    style="
+                      font-size: 12px;
+                      color: var(--muted);
+                      margin-bottom: 10px;
+                    "
+                  >
+                    Switch between light and dark based on time of day.
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 10px">
+                    <label class="toggle"
+                      ><input type="checkbox" /><span
+                        class="toggle-slider"
+                      ></span
+                    ></label>
+                    <span style="font-size: 12px; color: var(--muted)"
+                      >Light 07:00–19:00 · Dark 19:00–07:00</span
+                    >
+                  </div>
+                </div>
+                <div>
+                  <div
+                    style="
+                      font-size: 13px;
+                      font-weight: 600;
+                      margin-bottom: 3px;
+                    "
+                  >
+                    Accent colour
+                  </div>
+                  <div
+                    style="
+                      font-size: 12px;
+                      color: var(--muted);
+                      margin-bottom: 4px;
+                    "
+                  >
+                    Choose the primary accent colour used across buttons and
+                    highlights.
+                  </div>
+                  <div class="accent-grid-full" id="accentSwatchesFull"></div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-hd">
+                  <div class="card-hd-left">
+                    <h3>Layout & density</h3>
+                    <p>Control information density and table row spacing.</p>
+                  </div>
+                </div>
+                <div
+                  style="
+                    display: flex;
+                    gap: 12px;
+                    margin-bottom: 18px;
+                    padding-bottom: 18px;
+                    border-bottom: 1px solid var(--border);
+                  "
+                >
+                  <div
+                    style="
+                      flex: 1;
+                      padding: 13px;
+                      border: 2px solid var(--accent);
+                      border-radius: var(--r);
+                      cursor: pointer;
+                      text-align: center;
+                    "
+                  >
+                    <i
+                      class="ti ti-layout-list"
+                      style="font-size: 20px; color: var(--accent)"
+                    ></i>
+                    <div
+                      style="font-size: 12px; font-weight: 600; margin-top: 5px"
+                    >
+                      Comfortable
+                    </div>
+                    <div style="font-size: 11px; color: var(--muted)">
+                      Default
+                    </div>
+                  </div>
+                  <div
+                    style="
+                      flex: 1;
+                      padding: 13px;
+                      border: 1.5px solid var(--border);
+                      border-radius: var(--r);
+                      cursor: pointer;
+                      text-align: center;
+                    "
+                  >
+                    <i
+                      class="ti ti-layout-rows"
+                      style="font-size: 20px; color: var(--muted)"
+                    ></i>
+                    <div
+                      style="font-size: 12px; font-weight: 600; margin-top: 5px"
+                    >
+                      Compact
+                    </div>
+                    <div style="font-size: 11px; color: var(--muted)">
+                      More data
+                    </div>
+                  </div>
+                  <div
+                    style="
+                      flex: 1;
+                      padding: 13px;
+                      border: 1.5px solid var(--border);
+                      border-radius: var(--r);
+                      cursor: pointer;
+                      text-align: center;
+                    "
+                  >
+                    <i
+                      class="ti ti-layout-grid"
+                      style="font-size: 20px; color: var(--muted)"
+                    ></i>
+                    <div
+                      style="font-size: 12px; font-weight: 600; margin-top: 5px"
+                    >
+                      Spacious
+                    </div>
+                    <div style="font-size: 11px; color: var(--muted)">
+                      Relaxed
+                    </div>
+                  </div>
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-info">
+                    <h4>Animations & transitions</h4>
+                    <p>Enable UI motion effects and page transitions.</p>
+                  </div>
+                  <label class="toggle"
+                    ><input type="checkbox" checked /><span
+                      class="toggle-slider"
+                    ></span
+                  ></label>
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-info">
+                    <h4>Sticky table headers</h4>
+                    <p>
+                      Keep column headers visible while scrolling long tables.
+                    </p>
+                  </div>
+                  <label class="toggle"
+                    ><input type="checkbox" checked /><span
+                      class="toggle-slider"
+                    ></span
+                  ></label>
+                </div>
+              </div>
             </div>
-            <div id="auditLog"></div>
-          </div>
-        </div>
 
-        <!-- ADVANCED -->
-        <div class="panel" id="panel-advanced">
-          <div class="card">
-            <div class="card-hd"><div class="card-hd-left"><h3>Advanced system settings</h3><p>Configure core system behaviour and performance options.</p></div></div>
-            <div class="toggle-row"><div class="toggle-info"><h4>Maintenance mode</h4><p>Temporarily take the system offline for all non-admin users.</p></div><label class="toggle"><input type="checkbox"><span class="toggle-slider"></span></label></div>
-            <div class="toggle-row"><div class="toggle-info"><h4>Debug / verbose logging</h4><p>Log all API calls and DB queries for troubleshooting.</p></div><label class="toggle"><input type="checkbox"><span class="toggle-slider"></span></label></div>
-            <div class="toggle-row"><div class="toggle-info"><h4>Patient ID auto-increment</h4><p>Automatically assign sequential patient IDs on registration.</p></div><label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
-            <div class="toggle-row"><div class="toggle-info"><h4>Invoice auto-numbering</h4><p>Auto-assign invoice numbers in INV-YYYY-XXXX format.</p></div><label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
-            <div class="toggle-row"><div class="toggle-info"><h4>Soft delete (recycle bin)</h4><p>Deleted records are moved to recycle bin for 30 days.</p></div><label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
-            <div class="form-row" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);">
-              <div class="fg"><label>Patient ID prefix</label><input type="text" value="P-"></div>
-              <div class="fg"><label>Next patient number</label><input type="number" value="10042"></div>
-              <div class="fg"><label>Data retention period</label><select><option>5 years</option><option selected>10 years</option><option>15 years</option><option>Indefinite</option></select></div>
-              <div class="fg"><label>Max file upload size</label><select><option>5 MB</option><option selected>10 MB</option><option>25 MB</option><option>50 MB</option></select></div>
+            <!-- ACCESSIBILITY -->
+            <div class="panel" id="panel-accessibility">
+              <div class="card">
+                <div class="card-hd">
+                  <div class="card-hd-left">
+                    <h3>Accessibility</h3>
+                    <p>
+                      Adjust the interface to meet your visual and motor needs.
+                    </p>
+                  </div>
+                </div>
+                <div
+                  style="
+                    margin-bottom: 18px;
+                    padding-bottom: 18px;
+                    border-bottom: 1px solid var(--border);
+                  "
+                >
+                  <div
+                    style="
+                      font-size: 13px;
+                      font-weight: 600;
+                      margin-bottom: 3px;
+                    "
+                  >
+                    Font size
+                  </div>
+                  <div
+                    style="
+                      font-size: 12px;
+                      color: var(--muted);
+                      margin-bottom: 10px;
+                    "
+                  >
+                    Adjust the base text size across the application.
+                  </div>
+                  <div class="slider-wrap">
+                    <span style="font-size: 11px; color: var(--muted)">A</span>
+                    <input
+                      type="range"
+                      min="12"
+                      max="20"
+                      value="14"
+                      id="fontSlider"
+                      oninput="
+                        document.getElementById('fontVal').textContent =
+                          this.value + 'px'
+                      "
+                    />
+                    <span
+                      style="
+                        font-size: 17px;
+                        color: var(--muted);
+                        font-weight: 600;
+                      "
+                      >A</span
+                    >
+                    <span
+                      style="
+                        font-size: 13px;
+                        font-weight: 600;
+                        color: var(--accent);
+                        min-width: 30px;
+                        text-align: right;
+                      "
+                      id="fontVal"
+                      >14px</span
+                    >
+                  </div>
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-info">
+                    <h4>Reduce motion</h4>
+                    <p>Minimise animations for users sensitive to movement.</p>
+                  </div>
+                  <label class="toggle"
+                    ><input type="checkbox" /><span class="toggle-slider"></span
+                  ></label>
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-info">
+                    <h4>Screen reader optimised</h4>
+                    <p>Add extra ARIA labels for screen readers.</p>
+                  </div>
+                  <label class="toggle"
+                    ><input type="checkbox" /><span class="toggle-slider"></span
+                  ></label>
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-info">
+                    <h4>Keyboard navigation highlights</h4>
+                    <p>
+                      Show visible focus rings when navigating with keyboard.
+                    </p>
+                  </div>
+                  <label class="toggle"
+                    ><input type="checkbox" checked /><span
+                      class="toggle-slider"
+                    ></span
+                  ></label>
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-info">
+                    <h4>Colour-blind friendly mode</h4>
+                    <p>
+                      Use patterns and shapes in addition to colour to convey
+                      status.
+                    </p>
+                  </div>
+                  <label class="toggle"
+                    ><input type="checkbox" /><span class="toggle-slider"></span
+                  ></label>
+                </div>
+                <div class="action-row">
+                  <button class="btn primary" onclick="saveAll(this)">
+                    <i class="ti ti-check"></i> Save accessibility settings
+                  </button>
+                </div>
+              </div>
             </div>
-          </div>
-          <div class="danger-zone">
-            <h4><i class="ti ti-alert-triangle" style="margin-right:6px"></i>Danger zone</h4>
-            <p>These actions are permanent and cannot be undone. Proceed with extreme caution.</p>
-            <div style="display:flex;flex-direction:column;gap:10px">
-              <div style="display:flex;align-items:center;justify-content:space-between;padding:12px;background:var(--card2);border-radius:var(--r)"><div><div style="font-size:13px;font-weight:600">Clear test data</div><div style="font-size:12px;color:var(--muted)">Remove all mock/test patient records and transactions.</div></div><button class="btn warn" style="font-size:11px" onclick="confirm('Delete all test data?')">Clear test data</button></div>
-              <div style="display:flex;align-items:center;justify-content:space-between;padding:12px;background:var(--card2);border-radius:var(--r)"><div><div style="font-size:13px;font-weight:600">Reset all settings</div><div style="font-size:12px;color:var(--muted)">Restore all system settings to factory defaults.</div></div><button class="btn danger" style="font-size:11px" onclick="confirm('Reset ALL settings? Cannot be undone.')">Reset settings</button></div>
-              <div style="display:flex;align-items:center;justify-content:space-between;padding:12px;background:var(--card2);border-radius:var(--r)"><div><div style="font-size:13px;font-weight:600;color:var(--red)">Wipe all hospital data</div><div style="font-size:12px;color:var(--muted)">Permanently delete ALL patients, records, and data.</div></div><button class="btn danger" style="font-size:11px" onclick="confirm('⚠️ Delete ALL data permanently?')"><i class="ti ti-trash"></i> Delete all data</button></div>
-            </div>
-          </div>
-        </div>
 
-      </div><!-- end settings-content -->
-    </div><!-- end layout -->
-  </div>
-</div>
-<script src="js/pages/settings.js"></script>
-</body>
+            <!-- LANGUAGE -->
+            <div class="panel" id="panel-language">
+              <div class="card">
+                <div class="card-hd">
+                  <div class="card-hd-left">
+                    <h3>Language & region</h3>
+                    <p>Set your display language, date format, and timezone.</p>
+                  </div>
+                </div>
+                <div
+                  style="
+                    margin-bottom: 18px;
+                    padding-bottom: 18px;
+                    border-bottom: 1px solid var(--border);
+                  "
+                >
+                  <div
+                    style="
+                      font-size: 13px;
+                      font-weight: 600;
+                      margin-bottom: 10px;
+                    "
+                  >
+                    Interface language
+                  </div>
+                  <div class="lang-grid">
+                    <div class="lang-option on">
+                      <div class="lang-name">English</div>
+                      <div class="lang-native">English</div>
+                    </div>
+                    <div class="lang-option">
+                      <div class="lang-name">Dutch</div>
+                      <div class="lang-native">Nederlands</div>
+                    </div>
+                    <div class="lang-option">
+                      <div class="lang-name">French</div>
+                      <div class="lang-native">Français</div>
+                    </div>
+                    <div class="lang-option">
+                      <div class="lang-name">German</div>
+                      <div class="lang-native">Deutsch</div>
+                    </div>
+                    <div class="lang-option">
+                      <div class="lang-name">Spanish</div>
+                      <div class="lang-native">Español</div>
+                    </div>
+                    <div class="lang-option">
+                      <div class="lang-name">Arabic</div>
+                      <div class="lang-native">العربية</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="fg">
+                    <label>Timezone</label
+                    ><select>
+                      <option selected>Europe/Amsterdam (UTC+2)</option>
+                      <option>UTC</option>
+                      <option>Europe/London (UTC+1)</option>
+                      <option>America/New_York (UTC-4)</option>
+                    </select>
+                  </div>
+                  <div class="fg">
+                    <label>Date format</label
+                    ><select>
+                      <option selected>DD MMM YYYY (07 May 2026)</option>
+                      <option>DD/MM/YYYY</option>
+                      <option>MM/DD/YYYY</option>
+                      <option>YYYY-MM-DD (ISO)</option>
+                    </select>
+                  </div>
+                  <div class="fg">
+                    <label>Time format</label
+                    ><select>
+                      <option selected>24-hour (14:30)</option>
+                      <option>12-hour (2:30 PM)</option>
+                    </select>
+                  </div>
+                  <div class="fg">
+                    <label>Currency</label
+                    ><select>
+                      <option selected>EUR — Euro (€)</option>
+                      <option>USD — Dollar ($)</option>
+                      <option>GBP — Pound (£)</option>
+                    </select>
+                  </div>
+                  <div class="fg">
+                    <label>First day of week</label
+                    ><select>
+                      <option selected>Monday</option>
+                      <option>Sunday</option>
+                    </select>
+                  </div>
+                  <div class="fg">
+                    <label>Number format</label
+                    ><select>
+                      <option selected>1.000,00 (European)</option>
+                      <option>1,000.00 (US)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="action-row">
+                  <button class="btn primary" onclick="saveAll(this)">
+                    <i class="ti ti-check"></i> Save region settings
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- HOSPITAL -->
+            <div class="panel" id="panel-hospital">
+              <div class="card">
+                <div class="card-hd">
+                  <div class="card-hd-left">
+                    <h3>Hospital information</h3>
+                    <p>
+                      Update the hospital's official name, contact, and
+                      branding.
+                    </p>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="fg">
+                    <label>Hospital name *</label
+                    ><input type="text" value="MediCore General Hospital" />
+                  </div>
+                  <div class="fg">
+                    <label>Registration number</label
+                    ><input type="text" value="NL-HOSP-44821-ROT" />
+                  </div>
+                  <div class="fg">
+                    <label>Phone number</label
+                    ><input type="tel" value="+31 10 123 4567" />
+                  </div>
+                  <div class="fg">
+                    <label>Emergency line</label
+                    ><input type="tel" value="+31 10 123 4500" />
+                  </div>
+                  <div class="fg">
+                    <label>Email</label
+                    ><input type="email" value="info@medicorehms.nl" />
+                  </div>
+                  <div class="fg">
+                    <label>Website</label
+                    ><input type="url" value="https://www.medicorehms.nl" />
+                  </div>
+                </div>
+                <div class="form-row one">
+                  <div class="fg">
+                    <label>Address</label
+                    ><input
+                      type="text"
+                      value="Westersingel 80, 3015 LB Rotterdam, Netherlands"
+                    />
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="fg">
+                    <label>Total bed capacity</label
+                    ><input type="number" value="240" />
+                  </div>
+                  <div class="fg">
+                    <label>Number of departments</label
+                    ><input type="number" value="8" />
+                  </div>
+                  <div class="fg">
+                    <label>Founded year</label
+                    ><input type="number" value="1978" />
+                  </div>
+                  <div class="fg">
+                    <label>Accreditation body</label
+                    ><input type="text" value="NIAZ / JCI" />
+                  </div>
+                </div>
+                <div class="form-row one">
+                  <div class="fg">
+                    <label>Mission statement</label
+                    ><textarea>
+Providing compassionate, high-quality healthcare to every patient in Rotterdam and beyond, driven by innovation and human dignity.</textarea
+                    >
+                  </div>
+                </div>
+                <div class="action-row">
+                  <button class="btn primary" onclick="saveAll(this)">
+                    <i class="ti ti-check"></i> Save hospital profile
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- DEPARTMENTS -->
+            <div class="panel" id="panel-departments">
+              <div class="card">
+                <div class="card-hd">
+                  <div class="card-hd-left">
+                    <h3>Departments</h3>
+                    <p>
+                      Manage hospital departments, heads, and bed allocations.
+                    </p>
+                  </div>
+                  <div>
+                    <button class="btn primary" style="font-size: 12px">
+                      <i class="ti ti-plus"></i> Add department
+                    </button>
+                  </div>
+                </div>
+                <div class="tbl-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Department</th>
+                        <th>Head of dept.</th>
+                        <th>Beds</th>
+                        <th>Occupied</th>
+                        <th>Staff</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="deptTable"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- ROLES -->
+            <div class="panel" id="panel-roles">
+              <div class="card">
+                <div class="card-hd">
+                  <div class="card-hd-left">
+                    <h3>Roles & permissions</h3>
+                    <p>
+                      Define what each role can access and modify in the system.
+                    </p>
+                  </div>
+                  <div>
+                    <button class="btn primary" style="font-size: 12px">
+                      <i class="ti ti-plus"></i> New role
+                    </button>
+                  </div>
+                </div>
+                <div class="tbl-wrap" style="margin-bottom: 14px">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Role</th>
+                        <th>Users</th>
+                        <th>Patients</th>
+                        <th>Lab</th>
+                        <th>Pharmacy</th>
+                        <th>Billing</th>
+                        <th>Reports</th>
+                        <th>Settings</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="rolesTable"></tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-hd">
+                  <div class="card-hd-left">
+                    <h3>System users</h3>
+                    <p>All staff accounts with access to the HMS.</p>
+                  </div>
+                  <div>
+                    <button class="btn primary" style="font-size: 12px">
+                      <i class="ti ti-plus"></i> Invite user
+                    </button>
+                  </div>
+                </div>
+                <div class="tbl-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Department</th>
+                        <th>Last login</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="usersTable"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- INTEGRATIONS -->
+            <div class="panel" id="panel-integrations">
+              <div class="card">
+                <div class="card-hd">
+                  <div class="card-hd-left">
+                    <h3>Integrations & connected services</h3>
+                    <p>
+                      Manage third-party systems, APIs and data connections.
+                    </p>
+                  </div>
+                </div>
+                <div class="int-card">
+                  <div class="int-icon" style="background: #e8f4fd">
+                    <i class="ti ti-stethoscope" style="color: #0077cc"></i>
+                  </div>
+                  <div class="int-info">
+                    <h4>HL7 FHIR — Electronic Health Records</h4>
+                    <p>Bidirectional EHR sync. Last synced 3 mins ago.</p>
+                  </div>
+                  <div class="int-action">
+                    <span class="pill pill-green">Connected</span
+                    ><button
+                      class="btn"
+                      style="font-size: 11px; padding: 5px 10px"
+                    >
+                      Configure
+                    </button>
+                  </div>
+                </div>
+                <div class="int-card">
+                  <div class="int-icon" style="background: var(--amber-lt)">
+                    <i
+                      class="ti ti-credit-card"
+                      style="color: var(--amber)"
+                    ></i>
+                  </div>
+                  <div class="int-info">
+                    <h4>Mollie — Payment gateway</h4>
+                    <p>
+                      Online invoice payment for patients. Active for 6 months.
+                    </p>
+                  </div>
+                  <div class="int-action">
+                    <span class="pill pill-green">Connected</span
+                    ><button
+                      class="btn"
+                      style="font-size: 11px; padding: 5px 10px"
+                    >
+                      Configure
+                    </button>
+                  </div>
+                </div>
+                <div class="int-card">
+                  <div class="int-icon" style="background: var(--green-lt)">
+                    <i class="ti ti-shield" style="color: var(--green)"></i>
+                  </div>
+                  <div class="int-info">
+                    <h4>Vektis — Dutch insurance portal</h4>
+                    <p>
+                      Automated insurance claim submission and verification.
+                    </p>
+                  </div>
+                  <div class="int-action">
+                    <span class="pill pill-green">Connected</span
+                    ><button
+                      class="btn"
+                      style="font-size: 11px; padding: 5px 10px"
+                    >
+                      Configure
+                    </button>
+                  </div>
+                </div>
+                <div class="int-card">
+                  <div class="int-icon" style="background: var(--red-lt)">
+                    <i class="ti ti-mail" style="color: var(--red)"></i>
+                  </div>
+                  <div class="int-info">
+                    <h4>SendGrid — Email service</h4>
+                    <p>
+                      Transactional emails: invoices, confirmations, alerts.
+                    </p>
+                  </div>
+                  <div class="int-action">
+                    <span class="pill pill-green">Connected</span
+                    ><button
+                      class="btn"
+                      style="font-size: 11px; padding: 5px 10px"
+                    >
+                      Configure
+                    </button>
+                  </div>
+                </div>
+                <div class="int-card">
+                  <div class="int-icon" style="background: #f3f0ff">
+                    <i class="ti ti-message" style="color: #7c3aed"></i>
+                  </div>
+                  <div class="int-info">
+                    <h4>Twilio — SMS notifications</h4>
+                    <p>
+                      Patient appointment reminders and critical alerts via SMS.
+                    </p>
+                  </div>
+                  <div class="int-action">
+                    <span class="pill pill-amber">Disconnected</span
+                    ><button
+                      class="btn primary"
+                      style="font-size: 11px; padding: 5px 10px"
+                    >
+                      Connect
+                    </button>
+                  </div>
+                </div>
+                <div class="int-card">
+                  <div class="int-icon" style="background: var(--accent-lt)">
+                    <i
+                      class="ti ti-brand-google"
+                      style="color: var(--accent)"
+                    ></i>
+                  </div>
+                  <div class="int-info">
+                    <h4>Google Calendar — Appointment sync</h4>
+                    <p>Sync doctor schedules to Google Calendar.</p>
+                  </div>
+                  <div class="int-action">
+                    <span class="pill pill-amber">Disconnected</span
+                    ><button
+                      class="btn primary"
+                      style="font-size: 11px; padding: 5px 10px"
+                    >
+                      Connect
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- BACKUP -->
+            <div class="panel" id="panel-backup">
+              <div class="card">
+                <div class="card-hd">
+                  <div class="card-hd-left">
+                    <h3>Backup & data management</h3>
+                    <p>Manage automated backups, data exports and storage.</p>
+                  </div>
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-info">
+                    <h4>Automated daily backups</h4>
+                    <p>MongoDB snapshot taken every day at 02:00 AM.</p>
+                  </div>
+                  <label class="toggle"
+                    ><input type="checkbox" checked /><span
+                      class="toggle-slider"
+                    ></span
+                  ></label>
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-info">
+                    <h4>Offsite cloud backup</h4>
+                    <p>Mirror backups to AWS S3 bucket (eu-west-1).</p>
+                  </div>
+                  <label class="toggle"
+                    ><input type="checkbox" checked /><span
+                      class="toggle-slider"
+                    ></span
+                  ></label>
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-info">
+                    <h4>Backup encryption (AES-256)</h4>
+                    <p>All backup files are encrypted at rest.</p>
+                  </div>
+                  <label class="toggle"
+                    ><input type="checkbox" checked /><span
+                      class="toggle-slider"
+                    ></span
+                  ></label>
+                </div>
+                <div
+                  style="
+                    margin-top: 14px;
+                    padding-top: 14px;
+                    border-top: 1px solid var(--border);
+                  "
+                >
+                  <div
+                    style="
+                      display: flex;
+                      justify-content: space-between;
+                      align-items: center;
+                      margin-bottom: 12px;
+                    "
+                  >
+                    <div style="font-size: 13px; font-weight: 600">
+                      Recent backups
+                    </div>
+                    <button
+                      class="btn primary"
+                      style="font-size: 11px; padding: 5px 10px"
+                      onclick="alert('Manual backup started...')"
+                    >
+                      <i class="ti ti-database-export"></i> Back up now
+                    </button>
+                  </div>
+                  <div class="backup-item">
+                    <i
+                      class="ti ti-database"
+                      style="font-size: 18px; color: var(--green)"
+                    ></i>
+                    <div class="backup-info">
+                      <h4>Full backup — 07 May 2026, 02:00</h4>
+                      <p>4.2 GB · MongoDB + files · Encrypted · ✓ Verified</p>
+                    </div>
+                    <button
+                      class="btn success"
+                      style="font-size: 11px; padding: 4px 8px"
+                    >
+                      <i class="ti ti-download"></i></button
+                    ><button
+                      class="btn"
+                      style="font-size: 11px; padding: 4px 8px"
+                    >
+                      <i class="ti ti-refresh"></i>
+                    </button>
+                  </div>
+                  <div class="backup-item">
+                    <i
+                      class="ti ti-database"
+                      style="font-size: 18px; color: var(--green)"
+                    ></i>
+                    <div class="backup-info">
+                      <h4>Full backup — 06 May 2026, 02:00</h4>
+                      <p>4.1 GB · MongoDB + files · Encrypted · ✓ Verified</p>
+                    </div>
+                    <button
+                      class="btn success"
+                      style="font-size: 11px; padding: 4px 8px"
+                    >
+                      <i class="ti ti-download"></i></button
+                    ><button
+                      class="btn"
+                      style="font-size: 11px; padding: 4px 8px"
+                    >
+                      <i class="ti ti-refresh"></i>
+                    </button>
+                  </div>
+                  <div class="backup-item">
+                    <i
+                      class="ti ti-database"
+                      style="font-size: 18px; color: var(--green)"
+                    ></i>
+                    <div class="backup-info">
+                      <h4>Full backup — 05 May 2026, 02:00</h4>
+                      <p>4.0 GB · MongoDB + files · Encrypted · ✓ Verified</p>
+                    </div>
+                    <button
+                      class="btn success"
+                      style="font-size: 11px; padding: 4px 8px"
+                    >
+                      <i class="ti ti-download"></i></button
+                    ><button
+                      class="btn"
+                      style="font-size: 11px; padding: 4px 8px"
+                    >
+                      <i class="ti ti-refresh"></i>
+                    </button>
+                  </div>
+                </div>
+                <div
+                  style="
+                    margin-top: 14px;
+                    padding-top: 14px;
+                    border-top: 1px solid var(--border);
+                  "
+                >
+                  <div
+                    style="
+                      font-size: 13px;
+                      font-weight: 600;
+                      margin-bottom: 3px;
+                    "
+                  >
+                    Storage usage
+                  </div>
+                  <div
+                    style="
+                      font-size: 12px;
+                      color: var(--muted);
+                      margin-bottom: 7px;
+                    "
+                  >
+                    12.4 GB used of 50 GB
+                  </div>
+                  <div class="progress-wrap" style="height: 8px">
+                    <div
+                      class="progress-bar"
+                      style="width: 25%; background: var(--accent)"
+                    ></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- AUDIT -->
+            <div class="panel" id="panel-audit">
+              <div class="card">
+                <div class="card-hd">
+                  <div class="card-hd-left">
+                    <h3>Audit log</h3>
+                    <p>Complete record of all system actions and changes.</p>
+                  </div>
+                  <div>
+                    <button class="btn" style="font-size: 12px">
+                      <i class="ti ti-download"></i> Export log
+                    </button>
+                  </div>
+                </div>
+                <div style="display: flex; gap: 10px; margin-bottom: 14px">
+                  <input
+                    type="text"
+                    placeholder="Search actions, users, modules..."
+                    style="
+                      flex: 1;
+                      font-size: 13px;
+                      padding: 8px 11px;
+                      border: 1.5px solid var(--border);
+                      border-radius: var(--r);
+                      background: var(--card2);
+                      color: var(--text);
+                      font-family: &quot;DM Sans&quot;, sans-serif;
+                      outline: none;
+                    "
+                  />
+                  <select
+                    style="
+                      font-size: 12px;
+                      padding: 8px 10px;
+                      border: 1.5px solid var(--border);
+                      border-radius: var(--r);
+                      background: var(--card2);
+                      color: var(--text);
+                      font-family: &quot;DM Sans&quot;, sans-serif;
+                    "
+                  >
+                    <option>All modules</option>
+                    <option>Patients</option>
+                    <option>Billing</option>
+                    <option>Pharmacy</option>
+                    <option>Users</option>
+                    <option>Settings</option>
+                  </select>
+                  <input
+                    type="date"
+                    value="2026-05-07"
+                    style="
+                      font-size: 12px;
+                      padding: 8px;
+                      border: 1.5px solid var(--border);
+                      border-radius: var(--r);
+                      background: var(--card2);
+                      color: var(--text);
+                      font-family: &quot;DM Sans&quot;, sans-serif;
+                      outline: none;
+                    "
+                  />
+                </div>
+                <div id="auditLog"></div>
+              </div>
+            </div>
+
+            <!-- ADVANCED -->
+            <div class="panel" id="panel-advanced">
+              <div class="card">
+                <div class="card-hd">
+                  <div class="card-hd-left">
+                    <h3>Advanced system settings</h3>
+                    <p>
+                      Configure core system behaviour and performance options.
+                    </p>
+                  </div>
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-info">
+                    <h4>Maintenance mode</h4>
+                    <p>
+                      Temporarily take the system offline for all non-admin
+                      users.
+                    </p>
+                  </div>
+                  <label class="toggle"
+                    ><input type="checkbox" /><span class="toggle-slider"></span
+                  ></label>
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-info">
+                    <h4>Debug / verbose logging</h4>
+                    <p>Log all API calls and DB queries for troubleshooting.</p>
+                  </div>
+                  <label class="toggle"
+                    ><input type="checkbox" /><span class="toggle-slider"></span
+                  ></label>
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-info">
+                    <h4>Patient ID auto-increment</h4>
+                    <p>
+                      Automatically assign sequential patient IDs on
+                      registration.
+                    </p>
+                  </div>
+                  <label class="toggle"
+                    ><input type="checkbox" checked /><span
+                      class="toggle-slider"
+                    ></span
+                  ></label>
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-info">
+                    <h4>Invoice auto-numbering</h4>
+                    <p>Auto-assign invoice numbers in INV-YYYY-XXXX format.</p>
+                  </div>
+                  <label class="toggle"
+                    ><input type="checkbox" checked /><span
+                      class="toggle-slider"
+                    ></span
+                  ></label>
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-info">
+                    <h4>Soft delete (recycle bin)</h4>
+                    <p>Deleted records are moved to recycle bin for 30 days.</p>
+                  </div>
+                  <label class="toggle"
+                    ><input type="checkbox" checked /><span
+                      class="toggle-slider"
+                    ></span
+                  ></label>
+                </div>
+                <div
+                  class="form-row"
+                  style="
+                    margin-top: 16px;
+                    padding-top: 14px;
+                    border-top: 1px solid var(--border);
+                  "
+                >
+                  <div class="fg">
+                    <label>Patient ID prefix</label
+                    ><input type="text" value="P-" />
+                  </div>
+                  <div class="fg">
+                    <label>Next patient number</label
+                    ><input type="number" value="10042" />
+                  </div>
+                  <div class="fg">
+                    <label>Data retention period</label
+                    ><select>
+                      <option>5 years</option>
+                      <option selected>10 years</option>
+                      <option>15 years</option>
+                      <option>Indefinite</option>
+                    </select>
+                  </div>
+                  <div class="fg">
+                    <label>Max file upload size</label
+                    ><select>
+                      <option>5 MB</option>
+                      <option selected>10 MB</option>
+                      <option>25 MB</option>
+                      <option>50 MB</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <div class="danger-zone">
+                <h4>
+                  <i class="ti ti-alert-triangle" style="margin-right: 6px"></i
+                  >Danger zone
+                </h4>
+                <p>
+                  These actions are permanent and cannot be undone. Proceed with
+                  extreme caution.
+                </p>
+                <div style="display: flex; flex-direction: column; gap: 10px">
+                  <div
+                    style="
+                      display: flex;
+                      align-items: center;
+                      justify-content: space-between;
+                      padding: 12px;
+                      background: var(--card2);
+                      border-radius: var(--r);
+                    "
+                  >
+                    <div>
+                      <div style="font-size: 13px; font-weight: 600">
+                        Clear test data
+                      </div>
+                      <div style="font-size: 12px; color: var(--muted)">
+                        Remove all mock/test patient records and transactions.
+                      </div>
+                    </div>
+                    <button
+                      class="btn warn"
+                      style="font-size: 11px"
+                      onclick="confirm('Delete all test data?')"
+                    >
+                      Clear test data
+                    </button>
+                  </div>
+                  <div
+                    style="
+                      display: flex;
+                      align-items: center;
+                      justify-content: space-between;
+                      padding: 12px;
+                      background: var(--card2);
+                      border-radius: var(--r);
+                    "
+                  >
+                    <div>
+                      <div style="font-size: 13px; font-weight: 600">
+                        Reset all settings
+                      </div>
+                      <div style="font-size: 12px; color: var(--muted)">
+                        Restore all system settings to factory defaults.
+                      </div>
+                    </div>
+                    <button
+                      class="btn danger"
+                      style="font-size: 11px"
+                      onclick="confirm('Reset ALL settings? Cannot be undone.')"
+                    >
+                      Reset settings
+                    </button>
+                  </div>
+                  <div
+                    style="
+                      display: flex;
+                      align-items: center;
+                      justify-content: space-between;
+                      padding: 12px;
+                      background: var(--card2);
+                      border-radius: var(--r);
+                    "
+                  >
+                    <div>
+                      <div
+                        style="
+                          font-size: 13px;
+                          font-weight: 600;
+                          color: var(--red);
+                        "
+                      >
+                        Wipe all hospital data
+                      </div>
+                      <div style="font-size: 12px; color: var(--muted)">
+                        Permanently delete ALL patients, records, and data.
+                      </div>
+                    </div>
+                    <button
+                      class="btn danger"
+                      style="font-size: 11px"
+                      onclick="confirm('⚠️ Delete ALL data permanently?')"
+                    >
+                      <i class="ti ti-trash"></i> Delete all data
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- end settings-content -->
+        </div>
+        <!-- end layout -->
+      </div>
+    </div>
+    <script src="js/pages/settings.js"></script>
+  </body>
 </html>

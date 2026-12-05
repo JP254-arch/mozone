@@ -1,205 +1,824 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" data-theme="light" data-accent="blue">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Billing — MediCore HMS</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" rel="stylesheet">
-<link rel="stylesheet" href="css/shared.css">
-<link rel="stylesheet" href="css/pages/billing.css">
-<script src="js/shared.js"></script>
-</head>
-<body>
-<div class="app">
-  <div id="mc-sidebar" data-active="billing"></div>
-  <div class="main">
-    <div class="topbar">
-      <h2>Billing & Payments</h2>
-      <button class="btn" onclick="switchTab('invoices')"><i class="ti ti-receipt"></i> Invoices</button>
-      <button class="btn" onclick="switchTab('insurance')"><i class="ti ti-shield"></i> Insurance</button>
-      <button class="btn primary" onclick="switchTab('create')"><i class="ti ti-plus"></i> New Invoice</button>
-      <div id="mc-topbar-controls"></div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Billing — MediCore HMS</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/shared.css" />
+    <link rel="stylesheet" href="css/pages/billing.css" />
+    <script src="js/shared.js"></script>
+  </head>
+  <body>
+    <div class="app">
+      <div id="mc-sidebar" data-active="billing"></div>
+      <div class="main">
+        <div class="topbar">
+          <h2>Billing & Payments</h2>
+          <button class="btn" onclick="switchTab('invoices')">
+            <i class="ti ti-receipt"></i> Invoices
+          </button>
+          <button class="btn" onclick="switchTab('insurance')">
+            <i class="ti ti-shield"></i> Insurance
+          </button>
+          <button class="btn primary" onclick="switchTab('create')">
+            <i class="ti ti-plus"></i> New Invoice
+          </button>
+          <div id="mc-topbar-controls"></div>
+        </div>
+        <div class="content">
+          <div class="stats">
+            <div class="sc">
+              <div class="accent-line" style="background: var(--accent)"></div>
+              <div class="ic" style="background: var(--accent-lt)">
+                <i
+                  class="ti ti-currency-euro"
+                  style="color: var(--accent); font-size: 16px"
+                ></i>
+              </div>
+              <div class="lb">Revenue today</div>
+              <div class="vl">€14,820</div>
+              <div class="dl" style="color: var(--green)">
+                ↑ 8% vs yesterday
+              </div>
+            </div>
+            <div class="sc">
+              <div class="accent-line" style="background: var(--green)"></div>
+              <div class="ic" style="background: var(--green-lt)">
+                <i
+                  class="ti ti-check"
+                  style="color: var(--green); font-size: 16px"
+                ></i>
+              </div>
+              <div class="lb">Paid invoices</div>
+              <div class="vl">41</div>
+              <div class="dl">This week</div>
+            </div>
+            <div class="sc">
+              <div class="accent-line" style="background: var(--amber)"></div>
+              <div class="ic" style="background: var(--amber-lt)">
+                <i
+                  class="ti ti-clock"
+                  style="color: var(--amber); font-size: 16px"
+                ></i>
+              </div>
+              <div class="lb">Pending payment</div>
+              <div class="vl">€8,430</div>
+              <div class="dl">6 invoices</div>
+            </div>
+            <div class="sc">
+              <div class="accent-line" style="background: var(--red)"></div>
+              <div class="ic" style="background: var(--red-lt)">
+                <i
+                  class="ti ti-alert-circle"
+                  style="color: var(--red); font-size: 16px"
+                ></i>
+              </div>
+              <div class="lb">Overdue</div>
+              <div class="vl">€2,150</div>
+              <div class="dl" style="color: var(--red)">
+                3 invoices &gt;30 days
+              </div>
+            </div>
+          </div>
+
+          <div class="tabs">
+            <div
+              class="tab on"
+              id="tab-invoices"
+              onclick="switchTab('invoices')"
+            >
+              All invoices
+            </div>
+            <div class="tab" id="tab-payments" onclick="switchTab('payments')">
+              Payments
+            </div>
+            <div
+              class="tab"
+              id="tab-insurance"
+              onclick="switchTab('insurance')"
+            >
+              Insurance claims
+            </div>
+            <div class="tab" id="tab-create" onclick="switchTab('create')">
+              Create invoice
+            </div>
+            <div class="tab" id="tab-preview" onclick="switchTab('preview')">
+              Invoice preview
+            </div>
+          </div>
+
+          <!-- INVOICES -->
+          <div class="section on" id="sec-invoices">
+            <div class="toolbar">
+              <div class="srch">
+                <i class="ti ti-search"></i
+                ><input
+                  type="text"
+                  placeholder="Search patient, invoice ID..."
+                  id="invSearch"
+                  oninput="filterInvoices()"
+                />
+              </div>
+              <select class="filter" id="invStatus" onchange="filterInvoices()">
+                <option value="">All statuses</option>
+                <option>Paid</option>
+                <option>Pending</option>
+                <option>Overdue</option>
+                <option>Cancelled</option>
+                <option>Partial</option>
+              </select>
+              <select class="filter" id="invType" onchange="filterInvoices()">
+                <option value="">All types</option>
+                <option>Consultation</option>
+                <option>Admission</option>
+                <option>Lab</option>
+                <option>Pharmacy</option>
+                <option>Surgery</option>
+              </select>
+              <input
+                type="date"
+                value="2026-05-07"
+                style="
+                  font-size: 12px;
+                  padding: 7px 10px;
+                  border: 1px solid var(--border);
+                  border-radius: var(--r);
+                  background: var(--card);
+                  font-family: &quot;DM Sans&quot;, sans-serif;
+                  color: var(--text);
+                "
+              />
+            </div>
+            <div class="tbl-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Invoice #</th>
+                    <th>Patient</th>
+                    <th>Service type</th>
+                    <th>Doctor</th>
+                    <th>Issue date</th>
+                    <th>Due date</th>
+                    <th>Amount</th>
+                    <th>Insurance</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="invTable"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- PAYMENTS -->
+          <div class="section" id="sec-payments">
+            <div class="toolbar">
+              <div class="srch">
+                <i class="ti ti-search"></i
+                ><input
+                  type="text"
+                  placeholder="Search payment reference, patient..."
+                />
+              </div>
+              <select class="filter">
+                <option>All methods</option>
+                <option>Cash</option>
+                <option>Card</option>
+                <option>Bank transfer</option>
+                <option>Insurance</option>
+                <option>Mobile payment</option>
+              </select>
+            </div>
+            <div class="tbl-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Payment ref</th>
+                    <th>Invoice #</th>
+                    <th>Patient</th>
+                    <th>Amount</th>
+                    <th>Method</th>
+                    <th>Date & time</th>
+                    <th>Received by</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="payTable"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- INSURANCE -->
+          <div class="section" id="sec-insurance">
+            <div class="toolbar">
+              <div class="srch">
+                <i class="ti ti-search"></i
+                ><input
+                  type="text"
+                  placeholder="Search patient, insurer, claim ID..."
+                />
+              </div>
+              <select class="filter">
+                <option>All insurers</option>
+                <option>Zilveren Kruis</option>
+                <option>CZ Groep</option>
+                <option>VGZ</option>
+                <option>Menzis</option>
+                <option>ONVZ</option>
+              </select>
+              <select class="filter">
+                <option>All statuses</option>
+                <option>Submitted</option>
+                <option>Approved</option>
+                <option>Rejected</option>
+                <option>Pending</option>
+              </select>
+            </div>
+            <div class="tbl-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Claim ID</th>
+                    <th>Patient</th>
+                    <th>Insurer</th>
+                    <th>Policy #</th>
+                    <th>Claimed</th>
+                    <th>Approved</th>
+                    <th>Submitted</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="insTable"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- CREATE INVOICE -->
+          <div class="section" id="sec-create">
+            <div class="form-card">
+              <h3>Patient & service information</h3>
+              <div class="form-grid" style="margin-bottom: 12px">
+                <div class="fg">
+                  <label>Patient *</label
+                  ><select>
+                    <option>Select patient</option>
+                    <option>Amira Khalil — #P-10041</option>
+                    <option>Chen Wei — #P-10040</option>
+                    <option>Tom Hargreaves — #P-10039</option>
+                    <option>Sofia Andersson — #P-10038</option>
+                    <option>Omar Balogun — #P-10033</option>
+                  </select>
+                </div>
+                <div class="fg">
+                  <label>Service type *</label
+                  ><select>
+                    <option>Consultation</option>
+                    <option>Admission / Inpatient</option>
+                    <option>Laboratory</option>
+                    <option>Pharmacy</option>
+                    <option>Surgery</option>
+                    <option>Radiology</option>
+                  </select>
+                </div>
+                <div class="fg">
+                  <label>Doctor *</label
+                  ><select>
+                    <option>Dr. Mensah</option>
+                    <option>Dr. Okafor</option>
+                    <option>Dr. Nair</option>
+                    <option>Dr. Kowalski</option>
+                    <option>Dr. Pham</option>
+                    <option>Dr. Adeyemi</option>
+                  </select>
+                </div>
+                <div class="fg">
+                  <label>Invoice date *</label
+                  ><input type="date" value="2026-05-07" />
+                </div>
+                <div class="fg">
+                  <label>Due date *</label
+                  ><input type="date" value="2026-06-07" />
+                </div>
+                <div class="fg">
+                  <label>Payment method</label
+                  ><select>
+                    <option>Cash</option>
+                    <option>Card</option>
+                    <option>Bank transfer</option>
+                    <option>Insurance</option>
+                    <option>Mobile payment</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div class="form-card">
+              <h3>Line items</h3>
+              <table
+                style="
+                  width: 100%;
+                  border-collapse: collapse;
+                  margin-bottom: 10px;
+                  font-size: 13px;
+                "
+              >
+                <thead>
+                  <tr>
+                    <th
+                      style="
+                        text-align: left;
+                        padding: 7px;
+                        font-size: 10px;
+                        color: var(--muted);
+                        font-weight: 600;
+                        text-transform: uppercase;
+                        border-bottom: 1px solid var(--border);
+                      "
+                    >
+                      Description
+                    </th>
+                    <th
+                      style="
+                        text-align: left;
+                        padding: 7px;
+                        font-size: 10px;
+                        color: var(--muted);
+                        font-weight: 600;
+                        text-transform: uppercase;
+                        border-bottom: 1px solid var(--border);
+                      "
+                    >
+                      Qty
+                    </th>
+                    <th
+                      style="
+                        text-align: left;
+                        padding: 7px;
+                        font-size: 10px;
+                        color: var(--muted);
+                        font-weight: 600;
+                        text-transform: uppercase;
+                        border-bottom: 1px solid var(--border);
+                      "
+                    >
+                      Unit price (€)
+                    </th>
+                    <th
+                      style="
+                        text-align: left;
+                        padding: 7px;
+                        font-size: 10px;
+                        color: var(--muted);
+                        font-weight: 600;
+                        text-transform: uppercase;
+                        border-bottom: 1px solid var(--border);
+                      "
+                    >
+                      Total (€)
+                    </th>
+                    <th
+                      style="
+                        padding: 7px;
+                        border-bottom: 1px solid var(--border);
+                      "
+                    ></th>
+                  </tr>
+                </thead>
+                <tbody id="lineItems">
+                  <tr>
+                    <td>
+                      <input
+                        type="text"
+                        value="Cardiology consultation"
+                        style="
+                          width: 100%;
+                          font-size: 12px;
+                          padding: 6px 8px;
+                          border: 1px solid var(--border);
+                          border-radius: var(--r);
+                          background: var(--card2);
+                          color: var(--text);
+                          font-family: &quot;DM Sans&quot;, sans-serif;
+                          outline: none;
+                        "
+                      />
+                    </td>
+                    <td>
+                      <input
+                        type="number"
+                        value="1"
+                        style="
+                          width: 55px;
+                          font-size: 12px;
+                          padding: 6px 8px;
+                          border: 1px solid var(--border);
+                          border-radius: var(--r);
+                          background: var(--card2);
+                          color: var(--text);
+                          font-family: &quot;DM Sans&quot;, sans-serif;
+                          outline: none;
+                        "
+                      />
+                    </td>
+                    <td>
+                      <input
+                        type="number"
+                        value="120.00"
+                        step="0.01"
+                        style="
+                          width: 90px;
+                          font-size: 12px;
+                          padding: 6px 8px;
+                          border: 1px solid var(--border);
+                          border-radius: var(--r);
+                          background: var(--card2);
+                          color: var(--text);
+                          font-family: &quot;DM Sans&quot;, sans-serif;
+                          outline: none;
+                        "
+                      />
+                    </td>
+                    <td
+                      style="
+                        font-weight: 600;
+                        font-family: &quot;DM Mono&quot;, monospace;
+                      "
+                    >
+                      €120.00
+                    </td>
+                    <td>
+                      <button
+                        class="btn danger"
+                        style="padding: 4px 8px; font-size: 11px"
+                      >
+                        ✕
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <input
+                        type="text"
+                        value="ECG test"
+                        style="
+                          width: 100%;
+                          font-size: 12px;
+                          padding: 6px 8px;
+                          border: 1px solid var(--border);
+                          border-radius: var(--r);
+                          background: var(--card2);
+                          color: var(--text);
+                          font-family: &quot;DM Sans&quot;, sans-serif;
+                          outline: none;
+                        "
+                      />
+                    </td>
+                    <td>
+                      <input
+                        type="number"
+                        value="1"
+                        style="
+                          width: 55px;
+                          font-size: 12px;
+                          padding: 6px 8px;
+                          border: 1px solid var(--border);
+                          border-radius: var(--r);
+                          background: var(--card2);
+                          color: var(--text);
+                          font-family: &quot;DM Sans&quot;, sans-serif;
+                          outline: none;
+                        "
+                      />
+                    </td>
+                    <td>
+                      <input
+                        type="number"
+                        value="65.00"
+                        step="0.01"
+                        style="
+                          width: 90px;
+                          font-size: 12px;
+                          padding: 6px 8px;
+                          border: 1px solid var(--border);
+                          border-radius: var(--r);
+                          background: var(--card2);
+                          color: var(--text);
+                          font-family: &quot;DM Sans&quot;, sans-serif;
+                          outline: none;
+                        "
+                      />
+                    </td>
+                    <td
+                      style="
+                        font-weight: 600;
+                        font-family: &quot;DM Mono&quot;, monospace;
+                      "
+                    >
+                      €65.00
+                    </td>
+                    <td>
+                      <button
+                        class="btn danger"
+                        style="padding: 4px 8px; font-size: 11px"
+                      >
+                        ✕
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <button class="btn" onclick="addLine()" style="font-size: 12px">
+                <i class="ti ti-plus"></i> Add line item
+              </button>
+              <div
+                style="
+                  display: flex;
+                  justify-content: flex-end;
+                  margin-top: 16px;
+                "
+              >
+                <div style="width: 220px">
+                  <div
+                    style="
+                      display: flex;
+                      justify-content: space-between;
+                      padding: 5px 0;
+                      font-size: 13px;
+                      color: var(--muted);
+                    "
+                  >
+                    <span>Subtotal</span><span>€185.00</span>
+                  </div>
+                  <div
+                    style="
+                      display: flex;
+                      justify-content: space-between;
+                      padding: 5px 0;
+                      font-size: 13px;
+                      color: var(--muted);
+                    "
+                  >
+                    <span>Tax (21% VAT)</span><span>€38.85</span>
+                  </div>
+                  <div
+                    style="
+                      display: flex;
+                      justify-content: space-between;
+                      padding: 5px 0;
+                      font-size: 13px;
+                      color: var(--muted);
+                    "
+                  >
+                    <span>Insurance deduction</span
+                    ><span style="color: var(--green)">- €100.00</span>
+                  </div>
+                  <div
+                    style="
+                      display: flex;
+                      justify-content: space-between;
+                      padding: 10px 0;
+                      font-size: 15px;
+                      font-weight: 700;
+                      border-top: 2px solid var(--border);
+                      margin-top: 6px;
+                    "
+                  >
+                    <span>Total due</span
+                    ><span style="color: var(--accent)">€123.85</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="form-card">
+              <h3>Insurance & notes</h3>
+              <div class="form-grid">
+                <div class="fg">
+                  <label>Insurance provider</label
+                  ><input type="text" placeholder="e.g. Zilveren Kruis" />
+                </div>
+                <div class="fg">
+                  <label>Policy number</label
+                  ><input type="text" placeholder="Policy / claim number" />
+                </div>
+                <div class="fg">
+                  <label>Insurance amount covered (€)</label
+                  ><input type="number" placeholder="0.00" step="0.01" />
+                </div>
+                <div class="fg">
+                  <label>Discount (%)</label
+                  ><input type="number" placeholder="0" min="0" max="100" />
+                </div>
+                <div class="fg" style="grid-column: span 2">
+                  <label>Notes</label
+                  ><textarea
+                    placeholder="Any billing notes or special instructions..."
+                  ></textarea>
+                </div>
+              </div>
+            </div>
+            <div class="action-row">
+              <button class="btn">Save draft</button>
+              <button class="btn" onclick="switchTab('preview')">
+                <i class="ti ti-eye"></i> Preview
+              </button>
+              <button
+                class="btn primary"
+                onclick="
+                  alert('Invoice #INV-2026-0094 created and sent to patient!')
+                "
+              >
+                <i class="ti ti-send"></i> Create & send
+              </button>
+            </div>
+          </div>
+
+          <!-- INVOICE PREVIEW -->
+          <div class="section" id="sec-preview">
+            <div class="invoice-preview">
+              <div class="inv-header">
+                <div>
+                  <div class="inv-logo">
+                    MediCore HMS
+                    <p>Westersingel 80, Rotterdam, NL</p>
+                    <p style="margin-top: 2px">
+                      +31 10 123 4567 · billing@medicorehms.nl
+                    </p>
+                  </div>
+                </div>
+                <div class="inv-meta">
+                  <div
+                    style="
+                      font-size: 10px;
+                      color: var(--hint);
+                      text-transform: uppercase;
+                      letter-spacing: 0.1em;
+                      margin-bottom: 4px;
+                    "
+                  >
+                    Invoice
+                  </div>
+                  <strong>#INV-2026-0093</strong>
+                  <div style="margin-top: 6px">
+                    Issue date: <strong>07 May 2026</strong>
+                  </div>
+                  <div>Due date: <strong>07 Jun 2026</strong></div>
+                  <div style="margin-top: 8px">
+                    <span class="pill pill-amber">Pending payment</span>
+                  </div>
+                </div>
+              </div>
+              <div class="inv-parties">
+                <div class="inv-party">
+                  <h4>Billed to</h4>
+                  <p><strong>Amira Khalil</strong></p>
+                  <span
+                    >#P-10041 · Female, 34 yrs<br />Westersingel 42,
+                    Rotterdam<br />a.khalil@email.com</span
+                  >
+                </div>
+                <div class="inv-party">
+                  <h4>Attending physician</h4>
+                  <p><strong>Dr. Mensah</strong></p>
+                  <span
+                    >Cardiology Department<br />MediCore HMS, Rotterdam<br />Reg.
+                    # NL-MED-44821</span
+                  >
+                </div>
+              </div>
+              <table class="inv-table">
+                <thead>
+                  <tr>
+                    <th>Description</th>
+                    <th style="text-align: center">Qty</th>
+                    <th style="text-align: right">Unit price</th>
+                    <th style="text-align: right">Total</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Cardiology consultation</td>
+                    <td style="text-align: center">1</td>
+                    <td style="text-align: right">€120.00</td>
+                    <td
+                      style="
+                        text-align: right;
+                        font-weight: 600;
+                        font-family: &quot;DM Mono&quot;, monospace;
+                      "
+                    >
+                      €120.00
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>ECG (Electrocardiogram)</td>
+                    <td style="text-align: center">1</td>
+                    <td style="text-align: right">€65.00</td>
+                    <td
+                      style="
+                        text-align: right;
+                        font-weight: 600;
+                        font-family: &quot;DM Mono&quot;, monospace;
+                      "
+                    >
+                      €65.00
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Full blood count (FBC) — laboratory</td>
+                    <td style="text-align: center">1</td>
+                    <td style="text-align: right">€12.00</td>
+                    <td
+                      style="
+                        text-align: right;
+                        font-weight: 600;
+                        font-family: &quot;DM Mono&quot;, monospace;
+                      "
+                    >
+                      €12.00
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Lisinopril 10mg × 30 tabs — pharmacy</td>
+                    <td style="text-align: center">1</td>
+                    <td style="text-align: right">€8.50</td>
+                    <td
+                      style="
+                        text-align: right;
+                        font-weight: 600;
+                        font-family: &quot;DM Mono&quot;, monospace;
+                      "
+                    >
+                      €8.50
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="inv-totals">
+                <div class="inv-totals-box">
+                  <div class="inv-totals-row">
+                    <span>Subtotal</span><span>€205.50</span>
+                  </div>
+                  <div class="inv-totals-row">
+                    <span>VAT (21%)</span><span>€43.16</span>
+                  </div>
+                  <div class="inv-totals-row">
+                    <span style="color: var(--green)"
+                      >Insurance (Zilveren Kruis)</span
+                    ><span style="color: var(--green)">- €120.00</span>
+                  </div>
+                  <div class="inv-totals-row total">
+                    <span>Total due</span
+                    ><span style="color: var(--accent)">€128.66</span>
+                  </div>
+                </div>
+              </div>
+              <div
+                style="
+                  margin-top: 22px;
+                  padding-top: 14px;
+                  border-top: 1px solid var(--border);
+                  font-size: 11px;
+                  color: var(--hint);
+                  line-height: 1.6;
+                "
+              >
+                Payment due within 30 days. Bank: ING NL · IBAN: NL82 INGB 0001
+                2345 67 · BIC: INGBNL2A<br />
+                Please reference invoice number on all payments. Queries:
+                billing@medicorehms.nl
+              </div>
+              <div
+                style="
+                  margin-top: 16px;
+                  display: flex;
+                  gap: 10px;
+                  justify-content: flex-end;
+                "
+              >
+                <button class="btn"><i class="ti ti-printer"></i> Print</button>
+                <button class="btn">
+                  <i class="ti ti-download"></i> Download PDF
+                </button>
+                <button
+                  class="btn primary"
+                  onclick="alert('Invoice sent to patient via email!')"
+                >
+                  <i class="ti ti-send"></i> Send to patient
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="content">
-      <div class="stats">
-        <div class="sc">
-          <div class="accent-line" style="background:var(--accent)"></div>
-          <div class="ic" style="background:var(--accent-lt)"><i class="ti ti-currency-euro" style="color:var(--accent);font-size:16px"></i></div>
-          <div class="lb">Revenue today</div><div class="vl">€14,820</div>
-          <div class="dl" style="color:var(--green)">↑ 8% vs yesterday</div>
-        </div>
-        <div class="sc">
-          <div class="accent-line" style="background:var(--green)"></div>
-          <div class="ic" style="background:var(--green-lt)"><i class="ti ti-check" style="color:var(--green);font-size:16px"></i></div>
-          <div class="lb">Paid invoices</div><div class="vl">41</div>
-          <div class="dl">This week</div>
-        </div>
-        <div class="sc">
-          <div class="accent-line" style="background:var(--amber)"></div>
-          <div class="ic" style="background:var(--amber-lt)"><i class="ti ti-clock" style="color:var(--amber);font-size:16px"></i></div>
-          <div class="lb">Pending payment</div><div class="vl">€8,430</div>
-          <div class="dl">6 invoices</div>
-        </div>
-        <div class="sc">
-          <div class="accent-line" style="background:var(--red)"></div>
-          <div class="ic" style="background:var(--red-lt)"><i class="ti ti-alert-circle" style="color:var(--red);font-size:16px"></i></div>
-          <div class="lb">Overdue</div><div class="vl">€2,150</div>
-          <div class="dl" style="color:var(--red)">3 invoices &gt;30 days</div>
-        </div>
-      </div>
-
-      <div class="tabs">
-        <div class="tab on" id="tab-invoices" onclick="switchTab('invoices')">All invoices</div>
-        <div class="tab" id="tab-payments" onclick="switchTab('payments')">Payments</div>
-        <div class="tab" id="tab-insurance" onclick="switchTab('insurance')">Insurance claims</div>
-        <div class="tab" id="tab-create" onclick="switchTab('create')">Create invoice</div>
-        <div class="tab" id="tab-preview" onclick="switchTab('preview')">Invoice preview</div>
-      </div>
-
-      <!-- INVOICES -->
-      <div class="section on" id="sec-invoices">
-        <div class="toolbar">
-          <div class="srch"><i class="ti ti-search"></i><input type="text" placeholder="Search patient, invoice ID..." id="invSearch" oninput="filterInvoices()"></div>
-          <select class="filter" id="invStatus" onchange="filterInvoices()"><option value="">All statuses</option><option>Paid</option><option>Pending</option><option>Overdue</option><option>Cancelled</option><option>Partial</option></select>
-          <select class="filter" id="invType" onchange="filterInvoices()"><option value="">All types</option><option>Consultation</option><option>Admission</option><option>Lab</option><option>Pharmacy</option><option>Surgery</option></select>
-          <input type="date" value="2026-05-07" style="font-size:12px;padding:7px 10px;border:1px solid var(--border);border-radius:var(--r);background:var(--card);font-family:'DM Sans',sans-serif;color:var(--text);">
-        </div>
-        <div class="tbl-wrap">
-          <table><thead><tr><th>Invoice #</th><th>Patient</th><th>Service type</th><th>Doctor</th><th>Issue date</th><th>Due date</th><th>Amount</th><th>Insurance</th><th>Status</th><th>Actions</th></tr></thead>
-          <tbody id="invTable"></tbody></table>
-        </div>
-      </div>
-
-      <!-- PAYMENTS -->
-      <div class="section" id="sec-payments">
-        <div class="toolbar">
-          <div class="srch"><i class="ti ti-search"></i><input type="text" placeholder="Search payment reference, patient..."></div>
-          <select class="filter"><option>All methods</option><option>Cash</option><option>Card</option><option>Bank transfer</option><option>Insurance</option><option>Mobile payment</option></select>
-        </div>
-        <div class="tbl-wrap">
-          <table><thead><tr><th>Payment ref</th><th>Invoice #</th><th>Patient</th><th>Amount</th><th>Method</th><th>Date & time</th><th>Received by</th><th>Status</th></tr></thead>
-          <tbody id="payTable"></tbody></table>
-        </div>
-      </div>
-
-      <!-- INSURANCE -->
-      <div class="section" id="sec-insurance">
-        <div class="toolbar">
-          <div class="srch"><i class="ti ti-search"></i><input type="text" placeholder="Search patient, insurer, claim ID..."></div>
-          <select class="filter"><option>All insurers</option><option>Zilveren Kruis</option><option>CZ Groep</option><option>VGZ</option><option>Menzis</option><option>ONVZ</option></select>
-          <select class="filter"><option>All statuses</option><option>Submitted</option><option>Approved</option><option>Rejected</option><option>Pending</option></select>
-        </div>
-        <div class="tbl-wrap">
-          <table><thead><tr><th>Claim ID</th><th>Patient</th><th>Insurer</th><th>Policy #</th><th>Claimed</th><th>Approved</th><th>Submitted</th><th>Status</th><th>Actions</th></tr></thead>
-          <tbody id="insTable"></tbody></table>
-        </div>
-      </div>
-
-      <!-- CREATE INVOICE -->
-      <div class="section" id="sec-create">
-        <div class="form-card">
-          <h3>Patient & service information</h3>
-          <div class="form-grid" style="margin-bottom:12px;">
-            <div class="fg"><label>Patient *</label><select><option>Select patient</option><option>Amira Khalil — #P-10041</option><option>Chen Wei — #P-10040</option><option>Tom Hargreaves — #P-10039</option><option>Sofia Andersson — #P-10038</option><option>Omar Balogun — #P-10033</option></select></div>
-            <div class="fg"><label>Service type *</label><select><option>Consultation</option><option>Admission / Inpatient</option><option>Laboratory</option><option>Pharmacy</option><option>Surgery</option><option>Radiology</option></select></div>
-            <div class="fg"><label>Doctor *</label><select><option>Dr. Mensah</option><option>Dr. Okafor</option><option>Dr. Nair</option><option>Dr. Kowalski</option><option>Dr. Pham</option><option>Dr. Adeyemi</option></select></div>
-            <div class="fg"><label>Invoice date *</label><input type="date" value="2026-05-07"></div>
-            <div class="fg"><label>Due date *</label><input type="date" value="2026-06-07"></div>
-            <div class="fg"><label>Payment method</label><select><option>Cash</option><option>Card</option><option>Bank transfer</option><option>Insurance</option><option>Mobile payment</option></select></div>
-          </div>
-        </div>
-        <div class="form-card">
-          <h3>Line items</h3>
-          <table style="width:100%;border-collapse:collapse;margin-bottom:10px;font-size:13px;">
-            <thead><tr>
-              <th style="text-align:left;padding:7px;font-size:10px;color:var(--muted);font-weight:600;text-transform:uppercase;border-bottom:1px solid var(--border);">Description</th>
-              <th style="text-align:left;padding:7px;font-size:10px;color:var(--muted);font-weight:600;text-transform:uppercase;border-bottom:1px solid var(--border);">Qty</th>
-              <th style="text-align:left;padding:7px;font-size:10px;color:var(--muted);font-weight:600;text-transform:uppercase;border-bottom:1px solid var(--border);">Unit price (€)</th>
-              <th style="text-align:left;padding:7px;font-size:10px;color:var(--muted);font-weight:600;text-transform:uppercase;border-bottom:1px solid var(--border);">Total (€)</th>
-              <th style="padding:7px;border-bottom:1px solid var(--border);"></th>
-            </tr></thead>
-            <tbody id="lineItems">
-              <tr><td><input type="text" value="Cardiology consultation" style="width:100%;font-size:12px;padding:6px 8px;border:1px solid var(--border);border-radius:var(--r);background:var(--card2);color:var(--text);font-family:'DM Sans',sans-serif;outline:none;"></td><td><input type="number" value="1" style="width:55px;font-size:12px;padding:6px 8px;border:1px solid var(--border);border-radius:var(--r);background:var(--card2);color:var(--text);font-family:'DM Sans',sans-serif;outline:none;"></td><td><input type="number" value="120.00" step="0.01" style="width:90px;font-size:12px;padding:6px 8px;border:1px solid var(--border);border-radius:var(--r);background:var(--card2);color:var(--text);font-family:'DM Sans',sans-serif;outline:none;"></td><td style="font-weight:600;font-family:'DM Mono',monospace;">€120.00</td><td><button class="btn danger" style="padding:4px 8px;font-size:11px">✕</button></td></tr>
-              <tr><td><input type="text" value="ECG test" style="width:100%;font-size:12px;padding:6px 8px;border:1px solid var(--border);border-radius:var(--r);background:var(--card2);color:var(--text);font-family:'DM Sans',sans-serif;outline:none;"></td><td><input type="number" value="1" style="width:55px;font-size:12px;padding:6px 8px;border:1px solid var(--border);border-radius:var(--r);background:var(--card2);color:var(--text);font-family:'DM Sans',sans-serif;outline:none;"></td><td><input type="number" value="65.00" step="0.01" style="width:90px;font-size:12px;padding:6px 8px;border:1px solid var(--border);border-radius:var(--r);background:var(--card2);color:var(--text);font-family:'DM Sans',sans-serif;outline:none;"></td><td style="font-weight:600;font-family:'DM Mono',monospace;">€65.00</td><td><button class="btn danger" style="padding:4px 8px;font-size:11px">✕</button></td></tr>
-            </tbody>
-          </table>
-          <button class="btn" onclick="addLine()" style="font-size:12px"><i class="ti ti-plus"></i> Add line item</button>
-          <div style="display:flex;justify-content:flex-end;margin-top:16px;">
-            <div style="width:220px;">
-              <div style="display:flex;justify-content:space-between;padding:5px 0;font-size:13px;color:var(--muted)"><span>Subtotal</span><span>€185.00</span></div>
-              <div style="display:flex;justify-content:space-between;padding:5px 0;font-size:13px;color:var(--muted)"><span>Tax (21% VAT)</span><span>€38.85</span></div>
-              <div style="display:flex;justify-content:space-between;padding:5px 0;font-size:13px;color:var(--muted)"><span>Insurance deduction</span><span style="color:var(--green)">- €100.00</span></div>
-              <div style="display:flex;justify-content:space-between;padding:10px 0;font-size:15px;font-weight:700;border-top:2px solid var(--border);margin-top:6px;"><span>Total due</span><span style="color:var(--accent)">€123.85</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="form-card">
-          <h3>Insurance & notes</h3>
-          <div class="form-grid">
-            <div class="fg"><label>Insurance provider</label><input type="text" placeholder="e.g. Zilveren Kruis"></div>
-            <div class="fg"><label>Policy number</label><input type="text" placeholder="Policy / claim number"></div>
-            <div class="fg"><label>Insurance amount covered (€)</label><input type="number" placeholder="0.00" step="0.01"></div>
-            <div class="fg"><label>Discount (%)</label><input type="number" placeholder="0" min="0" max="100"></div>
-            <div class="fg" style="grid-column:span 2"><label>Notes</label><textarea placeholder="Any billing notes or special instructions..."></textarea></div>
-          </div>
-        </div>
-        <div class="action-row">
-          <button class="btn">Save draft</button>
-          <button class="btn" onclick="switchTab('preview')"><i class="ti ti-eye"></i> Preview</button>
-          <button class="btn primary" onclick="alert('Invoice #INV-2026-0094 created and sent to patient!')"><i class="ti ti-send"></i> Create & send</button>
-        </div>
-      </div>
-
-      <!-- INVOICE PREVIEW -->
-      <div class="section" id="sec-preview">
-        <div class="invoice-preview">
-          <div class="inv-header">
-            <div>
-              <div class="inv-logo">MediCore HMS<p>Westersingel 80, Rotterdam, NL</p><p style="margin-top:2px">+31 10 123 4567 · billing@medicorehms.nl</p></div>
-            </div>
-            <div class="inv-meta">
-              <div style="font-size:10px;color:var(--hint);text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px">Invoice</div>
-              <strong>#INV-2026-0093</strong>
-              <div style="margin-top:6px">Issue date: <strong>07 May 2026</strong></div>
-              <div>Due date: <strong>07 Jun 2026</strong></div>
-              <div style="margin-top:8px"><span class="pill pill-amber">Pending payment</span></div>
-            </div>
-          </div>
-          <div class="inv-parties">
-            <div class="inv-party"><h4>Billed to</h4><p><strong>Amira Khalil</strong></p><span>#P-10041 · Female, 34 yrs<br>Westersingel 42, Rotterdam<br>a.khalil@email.com</span></div>
-            <div class="inv-party"><h4>Attending physician</h4><p><strong>Dr. Mensah</strong></p><span>Cardiology Department<br>MediCore HMS, Rotterdam<br>Reg. # NL-MED-44821</span></div>
-          </div>
-          <table class="inv-table">
-            <thead><tr><th>Description</th><th style="text-align:center">Qty</th><th style="text-align:right">Unit price</th><th style="text-align:right">Total</th></tr></thead>
-            <tbody>
-              <tr><td>Cardiology consultation</td><td style="text-align:center">1</td><td style="text-align:right">€120.00</td><td style="text-align:right;font-weight:600;font-family:'DM Mono',monospace">€120.00</td></tr>
-              <tr><td>ECG (Electrocardiogram)</td><td style="text-align:center">1</td><td style="text-align:right">€65.00</td><td style="text-align:right;font-weight:600;font-family:'DM Mono',monospace">€65.00</td></tr>
-              <tr><td>Full blood count (FBC) — laboratory</td><td style="text-align:center">1</td><td style="text-align:right">€12.00</td><td style="text-align:right;font-weight:600;font-family:'DM Mono',monospace">€12.00</td></tr>
-              <tr><td>Lisinopril 10mg × 30 tabs — pharmacy</td><td style="text-align:center">1</td><td style="text-align:right">€8.50</td><td style="text-align:right;font-weight:600;font-family:'DM Mono',monospace">€8.50</td></tr>
-            </tbody>
-          </table>
-          <div class="inv-totals">
-            <div class="inv-totals-box">
-              <div class="inv-totals-row"><span>Subtotal</span><span>€205.50</span></div>
-              <div class="inv-totals-row"><span>VAT (21%)</span><span>€43.16</span></div>
-              <div class="inv-totals-row"><span style="color:var(--green)">Insurance (Zilveren Kruis)</span><span style="color:var(--green)">- €120.00</span></div>
-              <div class="inv-totals-row total"><span>Total due</span><span style="color:var(--accent)">€128.66</span></div>
-            </div>
-          </div>
-          <div style="margin-top:22px;padding-top:14px;border-top:1px solid var(--border);font-size:11px;color:var(--hint);line-height:1.6;">
-            Payment due within 30 days. Bank: ING NL · IBAN: NL82 INGB 0001 2345 67 · BIC: INGBNL2A<br>
-            Please reference invoice number on all payments. Queries: billing@medicorehms.nl
-          </div>
-          <div style="margin-top:16px;display:flex;gap:10px;justify-content:flex-end;">
-            <button class="btn"><i class="ti ti-printer"></i> Print</button>
-            <button class="btn"><i class="ti ti-download"></i> Download PDF</button>
-            <button class="btn primary" onclick="alert('Invoice sent to patient via email!')"><i class="ti ti-send"></i> Send to patient</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-<script src="js/pages/billing.js"></script>
-</body>
+    <script src="js/pages/billing.js"></script>
+  </body>
 </html>
