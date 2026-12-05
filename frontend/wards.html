@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="blue">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wards & Beds — MediCore HMS</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" rel="stylesheet">
+<link rel="stylesheet" href="css/shared.css">
+<link rel="stylesheet" href="css/pages/wards.css">
+<script src="js/shared.js"></script>
+</head>
+<body>
+<div class="app">
+  <div id="mc-sidebar" data-active="wards"></div>
+  <div class="main">
+    <div class="topbar">
+      <h2>Wards & Beds</h2>
+      <button class="btn" onclick="switchTab('assign')"><i class="ti ti-arrows-transfer-up"></i> Transfer Patient</button>
+      <button class="btn primary" onclick="switchTab('assign')"><i class="ti ti-plus"></i> Assign Bed</button>
+      <div id="mc-topbar-controls"></div>
+    </div>
+    <div class="content">
+      <div class="tabs">
+        <div class="tab on" id="tab-map" onclick="switchTab('map')">Bed map</div>
+        <div class="tab" id="tab-overview" onclick="switchTab('overview')">Ward overview</div>
+        <div class="tab" id="tab-admissions" onclick="switchTab('admissions')">Current admissions</div>
+        <div class="tab" id="tab-assign" onclick="switchTab('assign')">Assign / Transfer</div>
+      </div>
+      <div class="stats">
+        <div class="sc"><div class="ic" style="background:var(--accent-lt)"><i class="ti ti-bed" style="color:var(--accent);font-size:15px"></i></div><div class="lb">Total beds</div><div class="vl">240</div><div class="dl">across 6 wards</div></div>
+        <div class="sc"><div class="ic" style="background:var(--red-lt)"><i class="ti ti-heart-rate-monitor" style="color:var(--red);font-size:15px"></i></div><div class="lb">Occupied</div><div class="vl">187</div><div class="dl">78% occupancy</div></div>
+        <div class="sc"><div class="ic" style="background:var(--green-lt)"><i class="ti ti-check" style="color:var(--green);font-size:15px"></i></div><div class="lb">Available</div><div class="vl">43</div><div class="dl">ready for admission</div></div>
+        <div class="sc"><div class="ic" style="background:var(--amber-lt)"><i class="ti ti-tool" style="color:var(--amber);font-size:15px"></i></div><div class="lb">Maintenance</div><div class="vl">10</div><div class="dl">out of service</div></div>
+      </div>
+
+      <!-- BED MAP -->
+      <div class="section on" id="sec-map">
+        <div class="legend">
+          <div class="legend-item"><div class="legend-dot" style="background:var(--accent-lt);border:1px solid var(--accent)"></div>Occupied</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--red-lt);border:1px solid var(--red)"></div>Critical</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--green-lt);border:1px solid #97C459"></div>Available</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--amber-lt);border:1px solid var(--amber)"></div>Reserved</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--card2);border:1px solid var(--hint)"></div>Maintenance</div>
+        </div>
+        <div id="bedMap"></div>
+      </div>
+
+      <!-- WARD OVERVIEW -->
+      <div class="section" id="sec-overview">
+        <div class="ward-summary" id="wardSummary"></div>
+        <div class="tbl-wrap">
+          <table><thead><tr><th>Ward</th><th>Department</th><th>Total beds</th><th>Occupied</th><th>Available</th><th>Occupancy</th><th>Head nurse</th><th>Actions</th></tr></thead>
+          <tbody id="wardTable"></tbody></table>
+        </div>
+      </div>
+
+      <!-- ADMISSIONS -->
+      <div class="section" id="sec-admissions">
+        <div class="toolbar">
+          <div class="srch"><i class="ti ti-search"></i><input type="text" id="admSearch" placeholder="Search patient, bed, doctor..." oninput="filterAdmissions()"></div>
+          <select class="filter" id="wardFilter" onchange="filterAdmissions()"><option value="">All wards</option><option>Ward A</option><option>Ward B</option><option>Ward C</option><option>Ward D</option><option>Ward E</option><option>ICU</option></select>
+        </div>
+        <div class="tbl-wrap">
+          <table><thead><tr><th>Patient</th><th>Ward / Bed</th><th>Department</th><th>Doctor</th><th>Admitted</th><th>Days</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="admTable"></tbody></table>
+        </div>
+      </div>
+
+      <!-- ASSIGN -->
+      <div class="section" id="sec-assign">
+        <div class="form-card">
+          <h3><i class="ti ti-bed" style="margin-right:6px;color:var(--accent)"></i>Assign bed to patient</h3>
+          <div class="form-grid">
+            <div class="fg"><label>Patient *</label><select><option>Select patient</option><option>Amira Khalil — #P-10041</option><option>New admission</option></select></div>
+            <div class="fg"><label>Ward *</label><select id="wardSelect" onchange="updateBeds()"><option>Select ward</option><option>Ward A — General Medicine</option><option>Ward B — Cardiology</option><option>Ward C — Orthopaedics</option><option>Ward D — Maternity</option><option>Ward E — Paediatrics</option><option>ICU</option></select></div>
+            <div class="fg"><label>Available bed *</label><select id="bedSelect"><option>Select ward first</option></select></div>
+            <div class="fg"><label>Assigned doctor *</label><select><option>Dr. Mensah — Cardiology</option><option>Dr. Okafor — ICU</option><option>Dr. Nair — Orthopaedics</option><option>Dr. Kowalski — Maternity</option><option>Dr. Pham — General Med.</option></select></div>
+            <div class="fg"><label>Admission date *</label><input type="date" value="2026-05-07"></div>
+            <div class="fg"><label>Expected stay (days)</label><input type="number" placeholder="e.g. 3"></div>
+            <div class="fg" style="grid-column:span 2"><label>Notes</label><textarea placeholder="Admission notes or special requirements..."></textarea></div>
+          </div>
+          <div class="action-row"><button class="btn">Cancel</button><button class="btn primary"><i class="ti ti-check"></i> Assign bed</button></div>
+        </div>
+        <div class="form-card">
+          <h3><i class="ti ti-arrows-transfer-up" style="margin-right:6px;color:var(--accent)"></i>Transfer patient</h3>
+          <div class="form-grid">
+            <div class="fg"><label>Patient to transfer *</label><select><option>Amira Khalil — Ward B, Bed 14</option><option>Fatima Al-Rashid — ICU, Bed 2</option><option>Tom Hargreaves — Ward C, Bed 7</option></select></div>
+            <div class="fg"><label>Reason for transfer *</label><select><option>Change in condition</option><option>Ward upgrade</option><option>Doctor request</option><option>Bed required for emergency</option></select></div>
+            <div class="fg"><label>Transfer to ward *</label><select><option>Ward A — General Medicine</option><option>Ward B — Cardiology</option><option>Ward C — Orthopaedics</option><option>ICU</option></select></div>
+            <div class="fg"><label>Transfer to bed *</label><select><option>Bed 2 (available)</option><option>Bed 5 (available)</option><option>Bed 11 (available)</option></select></div>
+            <div class="fg" style="grid-column:span 2"><label>Transfer notes</label><textarea placeholder="Clinical reason and notes..."></textarea></div>
+          </div>
+          <div class="action-row"><button class="btn">Cancel</button><button class="btn success"><i class="ti ti-check"></i> Confirm transfer</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="js/pages/wards.js"></script>
+</body>
+</html>

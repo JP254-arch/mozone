@@ -1,0 +1,122 @@
+/* MediCore HMS — doctors page styles (shared styles live in css/shared.css) */
+.sc .dl {
+  font-size:10px;
+  color:var(--muted);
+  margin-top:3px;
+}
+.staff-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+.staff-card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--r-lg);
+  overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.sc-top {
+  padding:16px;
+  text-align:center;
+  border-bottom:1px solid var(--border);
+}
+.av-lg {
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:15px;
+  font-weight:700;
+  margin:0 auto 10px;
+}
+.sc-name {
+  font-size:13px;
+  font-weight:600;
+  margin-bottom:2px;
+}
+.sc-role {
+  font-size:11px;
+  color:var(--muted);
+  margin-bottom:6px;
+}
+.sc-body {
+  padding:10px 14px;
+}
+.sc-row {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:11px;
+  padding:4px 0;
+  border-bottom:1px solid var(--border);
+}
+.sc-row:last-child {
+  border-bottom:none;
+}
+.sc-row .k {
+  color:var(--muted);
+}
+.sc-row .v {
+  font-weight:500;
+}
+.sc-footer {
+  padding:10px 14px;
+  border-top:1px solid var(--border);
+  display:flex;
+  gap:8px;
+}
+.av {
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:10px;
+  font-weight:600;
+  flex-shrink:0;
+}
+.schedule-grid {
+  display:grid;
+  grid-template-columns:160px repeat(7,1fr);
+  border:1px solid var(--border);
+  border-radius:var(--r-lg);
+  overflow:hidden;
+  background:var(--card);
+  box-shadow:var(--shadow);
+}
+.sg-cell {
+  padding:8px 10px;
+  border-right:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  font-size:11px;
+}
+.sg-cell:last-child {
+  border-right:none;
+}
+.sg-header {
+  background:var(--card2);
+  font-weight:600;
+  color:var(--muted);
+}
+.sg-avail {
+  background:var(--green-lt);
+  color:var(--green);
+  font-weight:500;
+}
+.sg-off {
+  background:var(--card2);
+  color:var(--hint);
+}
+.sg-oncall {
+  background:var(--amber-lt);
+  color:var(--amber);
+  font-weight:500;
+}
+.sg-leave {
+  background:var(--red-lt);
+  color:var(--red);
+}

@@ -1,0 +1,221 @@
+/* MediCore HMS — patients page styles (shared styles live in css/shared.css) */
+.topbar {
+  background:var(--card);
+  border-bottom:1px solid var(--border);
+  padding:12px 24px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  position:sticky;
+  top:0;
+  z-index:10;
+  box-shadow:var(--shadow);
+}
+.btn.grn {
+  background:var(--green-lt);
+  color:var(--green);
+  border-color:rgba(59,109,17,.3);
+}
+.btn.red {
+  background:var(--red-lt);
+  color:var(--red);
+  border-color:rgba(163,45,45,.3);
+}
+.sc .dl {
+  font-size:10px;
+  color:var(--muted);
+  margin-top:3px;
+}
+th {
+  font-size:11px;
+  font-weight:600;
+  color:var(--muted);
+  text-align:left;
+  padding:9px 14px;
+  border-bottom:1px solid var(--border);
+  background:var(--card2);
+  text-transform:uppercase;
+  letter-spacing:.05em;
+}
+tr:hover td {
+  background:var(--card2);
+  cursor:pointer;
+}
+.av {
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:10px;
+  font-weight:600;
+  flex-shrink:0;
+}
+.card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--r-lg);
+  padding:18px;
+  margin-bottom:14px;
+  box-shadow:var(--shadow);
+}
+.card-hd {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:14px;
+  padding-bottom:10px;
+  border-bottom:1px solid var(--border);
+}
+.card-hd h3 {
+  font-size:13px;
+  font-weight:600;
+}
+.sec-label {
+  font-size:11px;
+  font-weight:600;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  margin-bottom:10px;
+  margin-top:4px;
+}
+.profile-hd {
+  display:flex;
+  align-items:center;
+  gap:16px;
+  margin-bottom:16px;
+  padding-bottom:16px;
+  border-bottom:1px solid var(--border);
+}
+.profile-av {
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:16px;
+  font-weight:600;
+}
+.info-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+.info-row {
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+.info-row .k {
+  font-size:11px;
+  color:var(--muted);
+}
+.info-row .v {
+  font-size:12px;
+  font-weight:500;
+}
+.vitals-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+  margin-bottom:14px;
+}
+.vital {
+  background:var(--card2);
+  border-radius:var(--r);
+  padding:10px 12px;
+  text-align:center;
+}
+.vital .vk {
+  font-size:10px;
+  color:var(--muted);
+  margin-bottom:4px;
+}
+.vital .vv {
+  font-size:16px;
+  font-weight:600;
+}
+.vital .vu {
+  font-size:10px;
+  color:var(--hint);
+}
+.timeline {
+}
+.tl-item {
+  display:flex;
+  gap:12px;
+  padding:10px 0;
+  border-bottom:1px solid var(--border);
+}
+.tl-item:last-child {
+  border-bottom:none;
+}
+.tl-dot {
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  flex-shrink:0;
+  margin-top:4px;
+}
+.tl-date {
+  font-size:11px;
+  color:var(--muted);
+  min-width:72px;
+}
+.tl-title {
+  font-size:12px;
+  font-weight:600;
+}
+.tl-sub {
+  font-size:11px;
+  color:var(--muted);
+  margin-top:2px;
+}
+.admit-steps {
+  display:flex;
+  align-items:center;
+  gap:0;
+  margin-bottom:20px;
+  flex-wrap:wrap;
+}
+.step {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:7px 12px;
+  border-radius:var(--r);
+  font-size:12px;
+  color:var(--muted);
+}
+.step.done {
+  color:var(--green);
+}
+.step.cur {
+  color:var(--accent);
+  font-weight:600;
+  background:var(--accent-lt);
+}
+.step-num {
+  width:20px;
+  height:20px;
+  border-radius:50%;
+  border:1.5px solid currentColor;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:10px;
+  font-weight:600;
+  flex-shrink:0;
+}
+.step.done .step-num {
+  background:var(--green-lt);
+  border-color:var(--green);
+}
+.step-arrow {
+  color:var(--hint);
+  font-size:14px;
+  margin:0 2px;
+}

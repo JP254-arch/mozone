@@ -1,0 +1,227 @@
+/* MediCore HMS — appointments page styles (shared styles live in css/shared.css) */
+.cal-layout {
+  display:grid;
+  grid-template-columns:1fr 300px;
+  gap:20px;
+}
+.cal-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:16px;
+}
+.cal-nav {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.cal-nav h3 {
+  font-size:15px;
+  font-weight:600;
+}
+.cal-nav-btn {
+  width:30px;
+  height:30px;
+  border-radius:8px;
+  border:1px solid var(--border);
+  background:var(--card);
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--muted);
+  transition:all var(--transition);
+}
+.cal-nav-btn:hover {
+  background:var(--card2);
+}
+.cal-grid {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--r-lg);
+  overflow:hidden;
+}
+.cal-days-header {
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  background:var(--card2);
+}
+.cal-dh {
+  text-align:center;
+  padding:10px 4px;
+  font-size:11px;
+  font-weight:600;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:.06em;
+}
+.cal-days {
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+}
+.cal-day {
+  border-right:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  min-height:88px;
+  padding:8px;
+  cursor:pointer;
+  transition:background var(--transition);
+}
+.cal-day:hover {
+  background:var(--card2);
+}
+.cal-day.today .day-num {
+  background:var(--accent);
+  color:#fff;
+  border-radius:50%;
+}
+.cal-day.other {
+  opacity:.35;
+}
+.cal-day:nth-child(7n) {
+  border-right:none;
+}
+.day-num {
+  width:26px;
+  height:26px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:12px;
+  font-weight:600;
+  margin-bottom:4px;
+}
+.day-appt {
+  font-size:10px;
+  padding:2px 5px;
+  border-radius:4px;
+  margin-bottom:2px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  font-weight:500;
+}
+.da-blue {
+  background:var(--accent-lt);
+  color:var(--accent);
+}
+.da-green {
+  background:var(--green-lt);
+  color:var(--green);
+}
+.da-amber {
+  background:var(--amber-lt);
+  color:var(--amber);
+}
+.da-red {
+  background:var(--red-lt);
+  color:var(--red);
+}
+.panel {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--r-lg);
+  padding:16px;
+}
+.panel h4 {
+  font-size:13px;
+  font-weight:600;
+  margin-bottom:14px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.appt-card {
+  padding:10px;
+  border-radius:var(--r);
+  border:1px solid var(--border);
+  margin-bottom:8px;
+  cursor:pointer;
+  transition:border-color var(--transition);
+}
+.appt-card:hover {
+  border-color:var(--accent);
+}
+.appt-time {
+  font-size:11px;
+  font-weight:600;
+  color:var(--accent);
+  margin-bottom:3px;
+  font-family:var(--mono);
+}
+.appt-name {
+  font-size:12px;
+  font-weight:600;
+}
+.appt-dept {
+  font-size:11px;
+  color:var(--muted);
+}
+.doc-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+.doc-card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--r-lg);
+  padding:14px;
+}
+.doc-header {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:12px;
+  padding-bottom:10px;
+  border-bottom:1px solid var(--border);
+}
+.doc-av {
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:12px;
+  font-weight:600;
+}
+.doc-name {
+  font-size:13px;
+  font-weight:600;
+}
+.doc-dept {
+  font-size:11px;
+  color:var(--muted);
+}
+.slots {
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+  margin-top:8px;
+}
+.slot {
+  font-size:11px;
+  padding:4px 8px;
+  border-radius:6px;
+  border:1px solid var(--border);
+  font-family:var(--mono);
+  cursor:pointer;
+  transition:all var(--transition);
+  font-weight:500;
+}
+.slot.free {
+  background:var(--green-lt);
+  border-color:rgba(var(--green-rgb),.4);
+  color:var(--green);
+}
+.slot.busy {
+  background:var(--card2);
+  color:var(--hint);
+  cursor:not-allowed;
+  text-decoration:line-through;
+}
+.slot.free:hover {
+  background:rgba(var(--green-rgb),.25);
+}
+@media(max-width:900px){.cal-layout{grid-template-columns:1fr;}.doc-grid{grid-template-columns:1fr 1fr;}}
