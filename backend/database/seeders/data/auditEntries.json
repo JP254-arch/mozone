@@ -1,0 +1,62 @@
+[
+ {
+  "color": "var(--red)",
+  "time": "07 May · 10:42",
+  "text": "Patient #P-10041 admitted to Ward B, Bed 14 — Cardiology",
+  "user": "Dr. Mensah"
+ },
+ {
+  "color": "var(--green)",
+  "time": "07 May · 10:15",
+  "text": "Invoice #INV-2026-0093 created — €128.66 — Amira Khalil",
+  "user": "Finance Desk"
+ },
+ {
+  "color": "var(--accent)",
+  "time": "07 May · 09:50",
+  "text": "Lab order #L-5508 (FBC) submitted for patient Amira Khalil",
+  "user": "Dr. Mensah"
+ },
+ {
+  "color": "var(--amber)",
+  "time": "07 May · 09:30",
+  "text": "Low stock alert triggered — Paracetamol 500mg (32 units remaining)",
+  "user": "System"
+ },
+ {
+  "color": "var(--accent)",
+  "time": "07 May · 09:00",
+  "text": "User logged in — Dr. Mensah from 192.168.1.42 (Hospital network)",
+  "user": "Auth service"
+ },
+ {
+  "color": "var(--green)",
+  "time": "07 May · 08:55",
+  "text": "Appointment #A-2201 confirmed — Amira Khalil with Dr. Mensah",
+  "user": "Reception"
+ },
+ {
+  "color": "var(--green)",
+  "time": "07 May · 08:14",
+  "text": "User logged in — Admin from 192.168.1.10 (Hospital network)",
+  "user": "Auth service"
+ },
+ {
+  "color": "var(--red)",
+  "time": "06 May · 23:41",
+  "text": "Failed login attempt — unknown@test.com from 45.33.32.156",
+  "user": "Auth service"
+ },
+ {
+  "color": "var(--amber)",
+  "time": "06 May · 22:10",
+  "text": "Prescription #RX-4399 dispensed — Tom Hargreaves (Paracetamol x20)",
+  "user": "Pharm. Nwosu"
+ },
+ {
+  "color": "var(--muted)",
+  "time": "06 May · 02:00",
+  "text": "Automated backup completed — 4.1 GB — encrypted, verified",
+  "user": "System"
+ }
+]

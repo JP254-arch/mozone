@@ -1,0 +1,98 @@
+[
+ {
+  "name": "Full Blood Count (FBC)",
+  "cat": "Haematology",
+  "sample": "Blood (EDTA)",
+  "tat": "2–4 hrs",
+  "ref": "WBC, RBC, Hgb, Plt",
+  "price": 12
+ },
+ {
+  "name": "Lipid Panel",
+  "cat": "Biochemistry",
+  "sample": "Blood (Serum)",
+  "tat": "4–6 hrs",
+  "ref": "TC, LDL, HDL, TG",
+  "price": 18.5
+ },
+ {
+  "name": "Troponin I",
+  "cat": "Biochemistry",
+  "sample": "Blood (Serum)",
+  "tat": "1 hr",
+  "ref": "<0.04 µg/L",
+  "price": 28
+ },
+ {
+  "name": "HbA1c",
+  "cat": "Biochemistry",
+  "sample": "Blood (EDTA)",
+  "tat": "4–6 hrs",
+  "ref": "<6.5% (normal)",
+  "price": 22
+ },
+ {
+  "name": "Liver Function Test",
+  "cat": "Biochemistry",
+  "sample": "Blood (Serum)",
+  "tat": "4–6 hrs",
+  "ref": "ALT, AST, ALP, Bilirubin",
+  "price": 24
+ },
+ {
+  "name": "Renal Function Test",
+  "cat": "Biochemistry",
+  "sample": "Blood (Serum)",
+  "tat": "4–6 hrs",
+  "ref": "Creatinine, Urea, eGFR",
+  "price": 20
+ },
+ {
+  "name": "CRP & ESR",
+  "cat": "Immunology",
+  "sample": "Blood",
+  "tat": "2–3 hrs",
+  "ref": "CRP <5 mg/L",
+  "price": 15
+ },
+ {
+  "name": "Blood Culture",
+  "cat": "Microbiology",
+  "sample": "Blood",
+  "tat": "48–72 hrs",
+  "ref": "No growth",
+  "price": 35
+ },
+ {
+  "name": "Urine Culture",
+  "cat": "Microbiology",
+  "sample": "Mid-stream urine",
+  "tat": "24–48 hrs",
+  "ref": "No growth",
+  "price": 25
+ },
+ {
+  "name": "Urine R&M",
+  "cat": "Urinalysis",
+  "sample": "Mid-stream urine",
+  "tat": "1–2 hrs",
+  "ref": "Various",
+  "price": 8
+ },
+ {
+  "name": "Thyroid Function (TSH, T4)",
+  "cat": "Immunology",
+  "sample": "Blood (Serum)",
+  "tat": "6–8 hrs",
+  "ref": "TSH 0.4–4.0 mIU/L",
+  "price": 30
+ },
+ {
+  "name": "HIV Screen (4th Gen)",
+  "cat": "Immunology",
+  "sample": "Blood (Serum)",
+  "tat": "2–4 hrs",
+  "ref": "Non-reactive",
+  "price": 18
+ }
+]

@@ -1,0 +1,110 @@
+[
+ {
+  "id": "#D-001",
+  "name": "Dr. Kweku Mensah",
+  "role": "Cardiologist",
+  "dept": "Cardiology",
+  "shift": "Morning",
+  "patients": 8,
+  "phone": "+31 6 1111 2222",
+  "status": "On Duty",
+  "rating": 4.9,
+  "exp": "14 yrs"
+ },
+ {
+  "id": "#D-002",
+  "name": "Dr. Emeka Okafor",
+  "role": "ICU Specialist",
+  "dept": "ICU",
+  "shift": "Night",
+  "patients": 4,
+  "phone": "+31 6 2222 3333",
+  "status": "On Duty",
+  "rating": 4.8,
+  "exp": "11 yrs"
+ },
+ {
+  "id": "#D-003",
+  "name": "Dr. Priya Nair",
+  "role": "Orthopaedic Surgeon",
+  "dept": "Orthopaedics",
+  "shift": "Morning",
+  "patients": 6,
+  "phone": "+31 6 3333 4444",
+  "status": "On Duty",
+  "rating": 4.7,
+  "exp": "9 yrs"
+ },
+ {
+  "id": "#D-004",
+  "name": "Dr. Anna Kowalski",
+  "role": "Obstetrician",
+  "dept": "Maternity",
+  "shift": "Morning",
+  "patients": 5,
+  "phone": "+31 6 4444 5555",
+  "status": "On Duty",
+  "rating": 4.9,
+  "exp": "16 yrs"
+ },
+ {
+  "id": "#D-005",
+  "name": "Dr. Linh Pham",
+  "role": "General Physician",
+  "dept": "General Medicine",
+  "shift": "Afternoon",
+  "patients": 12,
+  "phone": "+31 6 5555 6666",
+  "status": "On Duty",
+  "rating": 4.6,
+  "exp": "7 yrs"
+ },
+ {
+  "id": "#D-006",
+  "name": "Dr. Tunde Adeyemi",
+  "role": "Neurologist",
+  "dept": "Neurology",
+  "shift": "Morning",
+  "patients": 5,
+  "phone": "+31 6 6666 7777",
+  "status": "On Leave",
+  "rating": 4.8,
+  "exp": "12 yrs"
+ },
+ {
+  "id": "#D-007",
+  "name": "Dr. Sofia Russo",
+  "role": "Paediatrician",
+  "dept": "Paediatrics",
+  "shift": "Morning",
+  "patients": 10,
+  "phone": "+31 6 7777 8888",
+  "status": "On Duty",
+  "rating": 4.7,
+  "exp": "8 yrs"
+ },
+ {
+  "id": "#D-008",
+  "name": "Dr. Marc Blanc",
+  "role": "Neurologist",
+  "dept": "Neurology",
+  "shift": "Afternoon",
+  "patients": 4,
+  "phone": "+31 6 8888 9999",
+  "status": "Off Duty",
+  "rating": 4.5,
+  "exp": "6 yrs"
+ },
+ {
+  "id": "#N-001",
+  "name": "Nurse Aisha Diallo",
+  "role": "Head Nurse",
+  "dept": "Cardiology",
+  "shift": "Morning",
+  "patients": 0,
+  "phone": "+31 6 1212 3434",
+  "status": "On Duty",
+  "rating": 4.8,
+  "exp": "10 yrs"
+ }
+]

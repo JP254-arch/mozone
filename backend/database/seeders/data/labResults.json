@@ -1,0 +1,109 @@
+[
+ {
+  "id": "#L-5508",
+  "patient": "Amira Khalil",
+  "test": "Full Blood Count (FBC)",
+  "doctor": "Dr. Mensah",
+  "date": "07 May 2026",
+  "critical": true,
+  "rows": [
+   {
+    "param": "WBC",
+    "value": "11.2",
+    "unit": "x10⁹/L",
+    "ref": "4.0–10.0",
+    "flag": "H"
+   },
+   {
+    "param": "RBC",
+    "value": "4.8",
+    "unit": "x10¹²/L",
+    "ref": "3.8–5.2",
+    "flag": "N"
+   },
+   {
+    "param": "Haemoglobin",
+    "value": "12.1",
+    "unit": "g/dL",
+    "ref": "12.0–16.0",
+    "flag": "N"
+   },
+   {
+    "param": "Platelets",
+    "value": "245",
+    "unit": "x10⁹/L",
+    "ref": "150–400",
+    "flag": "N"
+   },
+   {
+    "param": "Neutrophils",
+    "value": "8.4",
+    "unit": "x10⁹/L",
+    "ref": "1.8–7.5",
+    "flag": "H"
+   }
+  ]
+ },
+ {
+  "id": "#L-5506",
+  "patient": "Chen Wei",
+  "test": "Lipid Panel",
+  "doctor": "Dr. Mensah",
+  "date": "07 May 2026",
+  "critical": false,
+  "rows": [
+   {
+    "param": "Total Cholesterol",
+    "value": "5.8",
+    "unit": "mmol/L",
+    "ref": "<5.2",
+    "flag": "H"
+   },
+   {
+    "param": "LDL Cholesterol",
+    "value": "3.9",
+    "unit": "mmol/L",
+    "ref": "<3.4",
+    "flag": "H"
+   },
+   {
+    "param": "HDL Cholesterol",
+    "value": "1.1",
+    "unit": "mmol/L",
+    "ref": ">1.0",
+    "flag": "N"
+   },
+   {
+    "param": "Triglycerides",
+    "value": "1.4",
+    "unit": "mmol/L",
+    "ref": "<1.7",
+    "flag": "N"
+   }
+  ]
+ },
+ {
+  "id": "#L-5504",
+  "patient": "Omar Balogun",
+  "test": "HbA1c",
+  "doctor": "Dr. Pham",
+  "date": "06 May 2026",
+  "critical": false,
+  "rows": [
+   {
+    "param": "HbA1c",
+    "value": "7.8",
+    "unit": "%",
+    "ref": "<6.5",
+    "flag": "H"
+   },
+   {
+    "param": "Estimated avg glucose",
+    "value": "9.7",
+    "unit": "mmol/L",
+    "ref": "<7.8",
+    "flag": "H"
+   }
+  ]
+ }
+]

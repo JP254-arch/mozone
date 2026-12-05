@@ -1,0 +1,42 @@
+[
+ {
+  "id": "#CLM-8801",
+  "patient": "Amira Khalil",
+  "insurer": "Zilveren Kruis",
+  "policy": "ZK-882341",
+  "claimed": "€200.00",
+  "approved": "—",
+  "submitted": "07 May 2026",
+  "status": "Pending"
+ },
+ {
+  "id": "#CLM-8800",
+  "patient": "Fatima Al-Rashid",
+  "insurer": "VGZ",
+  "policy": "VGZ-441920",
+  "claimed": "€4,000.00",
+  "approved": "€2,900.00",
+  "submitted": "07 May 2026",
+  "status": "Approved"
+ },
+ {
+  "id": "#CLM-8799",
+  "patient": "Sofia Andersson",
+  "insurer": "Menzis",
+  "policy": "MZ-330921",
+  "claimed": "€1,920.00",
+  "approved": "—",
+  "submitted": "06 May 2026",
+  "status": "Submitted"
+ },
+ {
+  "id": "#CLM-8798",
+  "patient": "Elena Petrov",
+  "insurer": "ONVZ",
+  "policy": "ONVZ-12830",
+  "claimed": "€280.00",
+  "approved": "€0",
+  "submitted": "01 May 2026",
+  "status": "Rejected"
+ }
+]

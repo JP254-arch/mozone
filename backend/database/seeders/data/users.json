@@ -1,0 +1,50 @@
+[
+ {
+  "name": "Dr. Admin User",
+  "email": "admin@medicorehms.nl",
+  "role": "Super Admin",
+  "dept": "Administration",
+  "last": "07 May · 08:14",
+  "status": "Active"
+ },
+ {
+  "name": "Dr. Mensah",
+  "email": "mensah@medicorehms.nl",
+  "role": "Doctor",
+  "dept": "Cardiology",
+  "last": "07 May · 09:02",
+  "status": "Active"
+ },
+ {
+  "name": "Dr. Okafor",
+  "email": "okafor@medicorehms.nl",
+  "role": "Doctor",
+  "dept": "ICU",
+  "last": "07 May · 07:55",
+  "status": "Active"
+ },
+ {
+  "name": "Nurse Adaeze",
+  "email": "adaeze@medicorehms.nl",
+  "role": "Nurse",
+  "dept": "General Medicine",
+  "last": "06 May · 22:10",
+  "status": "Active"
+ },
+ {
+  "name": "Pharm. Nwosu",
+  "email": "nwosu@medicorehms.nl",
+  "role": "Lab Technician",
+  "dept": "Pharmacy",
+  "last": "07 May · 10:30",
+  "status": "Active"
+ },
+ {
+  "name": "Reception Ama",
+  "email": "ama@medicorehms.nl",
+  "role": "Receptionist",
+  "dept": "Reception",
+  "last": "05 May · 16:44",
+  "status": "Inactive"
+ }
+]

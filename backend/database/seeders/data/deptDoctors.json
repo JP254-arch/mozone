@@ -1,0 +1,26 @@
+{
+ "Cardiology": [
+  "Dr. Mensah",
+  "Dr. Osei"
+ ],
+ "General Medicine": [
+  "Dr. Pham",
+  "Dr. Hassan"
+ ],
+ "Orthopaedics": [
+  "Dr. Nair",
+  "Dr. Brennan"
+ ],
+ "Maternity": [
+  "Dr. Kowalski",
+  "Dr. Lim"
+ ],
+ "Paediatrics": [
+  "Dr. Russo",
+  "Dr. Clarke"
+ ],
+ "Neurology": [
+  "Dr. Adeyemi",
+  "Dr. Fischer"
+ ]
+}

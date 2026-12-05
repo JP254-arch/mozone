@@ -1,0 +1,170 @@
+<?php
+
+use App\Http\Controllers\Api\{
+    AppointmentController,
+    AuthController,
+    BillingController,
+    DashboardController,
+    DoctorController,
+    LabController,
+    LookupController,
+    PatientController,
+    PharmacyController,
+    ReportController,
+    SettingsController,
+    WardController
+};
+use Illuminate\Support\Facades\Route;
+
+/*
+|--------------------------------------------------------------------------
+| MediCore HMS API — every route lives under /api
+|--------------------------------------------------------------------------
+| Request flow:  routes → middleware (json · auth · access) → controller → model → presenter → JSON envelope
+|
+|   api.auth              valid Bearer token required
+|   access:<module>[,cap] the signed-in role must hold the capability on that module (default: view).
+|                         Capabilities: view · create · edit · delete · manage  (see config/hms.php)
+|
+| Every write route names its capability explicitly, so permissions read straight off this file.
+*/
+
+// ---------------------------------------------------------------- public
+Route::get('ping', fn() => ['app' => config('app.name'), 'status' => 'ok', 'time' => now()->toIso8601String()]);
+Route::post('auth/login', [AuthController::class, 'login'])->middleware('throttle:10,1');
+
+// ---------------------------------------------------------------- authenticated
+Route::middleware('api.auth')->group(function () {
+
+    // ===== Account — any signed-in user =====
+    Route::prefix('auth')->group(function () {
+        Route::post('logout', [AuthController::class, 'logout']);
+        Route::get('me', [AuthController::class, 'me']);
+        Route::put('me', [AuthController::class, 'updateProfile']);
+        Route::post('password', [AuthController::class, 'changePassword']);
+        Route::delete('sessions', [AuthController::class, 'revokeOthers']);
+    });
+    Route::get('lookups', [LookupController::class, 'index']);
+
+    // ===== Dashboard =====
+    Route::get('dashboard', [DashboardController::class, 'index'])->middleware('access:dashboard,view');
+
+    // ===== Patients =====
+    Route::prefix('patients')->middleware('access:patients,view')->group(function () {
+        Route::get('/', [PatientController::class, 'index']);
+        Route::get('{patient}', [PatientController::class, 'show']);
+        Route::post('/', [PatientController::class, 'store'])->middleware('access:patients,create');
+        Route::put('{patient}', [PatientController::class, 'update'])->middleware('access:patients,edit');
+        Route::delete('{patient}', [PatientController::class, 'destroy'])->middleware('access:patients,delete');
+    });
+
+    // ===== Appointments =====
+    Route::prefix('appointments')->middleware('access:appointments,view')->group(function () {
+        Route::get('/', [AppointmentController::class, 'index']);
+        Route::get('stats', [AppointmentController::class, 'stats']);
+        Route::get('calendar', [AppointmentController::class, 'calendar']);
+        Route::get('availability', [DoctorController::class, 'availability']);
+        Route::post('/', [AppointmentController::class, 'store'])->middleware('access:appointments,create');
+        Route::put('{appointment}', [AppointmentController::class, 'update'])->middleware('access:appointments,edit');
+        Route::delete('{appointment}', [AppointmentController::class, 'destroy'])->middleware('access:appointments,delete');
+    });
+
+    // ===== Doctors & staff =====
+    Route::prefix('doctors')->middleware('access:doctors,view')->group(function () {
+        Route::get('/', [DoctorController::class, 'index']);
+        Route::get('schedule', [DoctorController::class, 'schedule']);
+        Route::get('availability', [DoctorController::class, 'availability']);
+        Route::get('{doctor}', [DoctorController::class, 'show']);
+        Route::post('/', [DoctorController::class, 'store'])->middleware('access:doctors,create');
+        Route::put('{doctor}', [DoctorController::class, 'update'])->middleware('access:doctors,edit');
+        Route::put('{doctor}/schedule', [DoctorController::class, 'updateSchedule'])->middleware('access:doctors,edit');
+        Route::delete('{doctor}', [DoctorController::class, 'destroy'])->middleware('access:doctors,delete');
+    });
+
+    // ===== Wards, beds & admissions =====
+    Route::prefix('wards')->middleware('access:wards,view')->group(function () {
+        Route::get('/', [WardController::class, 'index']);
+        Route::get('admissions', [WardController::class, 'admissions']);
+        Route::post('admissions', [WardController::class, 'admit'])->middleware('access:wards,edit');
+        Route::put('admissions/{admission}', [WardController::class, 'updateAdmission'])->middleware('access:wards,edit');
+        Route::post('admissions/{admission}/discharge', [WardController::class, 'discharge'])->middleware('access:wards,edit');
+        Route::post('admissions/{admission}/transfer', [WardController::class, 'transfer'])->middleware('access:wards,edit');
+        Route::get('{ward}/beds', [WardController::class, 'beds']);
+        Route::post('/', [WardController::class, 'store'])->middleware('access:wards,manage');
+        Route::put('{ward}', [WardController::class, 'update'])->middleware('access:wards,manage');
+        Route::delete('{ward}', [WardController::class, 'destroy'])->middleware('access:wards,manage');
+    });
+    Route::put('beds/{bed}', [WardController::class, 'updateBed'])->middleware('access:wards,edit');
+
+    // ===== Laboratory =====
+    Route::prefix('lab')->middleware('access:laboratory,view')->group(function () {
+        Route::get('stats', [LabController::class, 'stats']);
+        Route::get('orders', [LabController::class, 'orders']);
+        Route::post('orders', [LabController::class, 'storeOrder'])->middleware('access:laboratory,create');
+        Route::put('orders/{order}', [LabController::class, 'updateOrder'])->middleware('access:laboratory,edit');
+        Route::post('orders/{order}/result', [LabController::class, 'storeResult'])->middleware('access:laboratory,edit');
+        Route::delete('orders/{order}', [LabController::class, 'destroyOrder'])->middleware('access:laboratory,delete');
+        Route::get('results', [LabController::class, 'results']);
+        Route::get('catalogue', [LabController::class, 'catalogue']);
+        Route::post('catalogue', [LabController::class, 'storeTest'])->middleware('access:laboratory,manage');
+        Route::put('catalogue/{test}', [LabController::class, 'updateTest'])->middleware('access:laboratory,manage');
+        Route::delete('catalogue/{test}', [LabController::class, 'destroyTest'])->middleware('access:laboratory,manage');
+    });
+
+    // ===== Pharmacy =====
+    Route::prefix('pharmacy')->middleware('access:pharmacy,view')->group(function () {
+        Route::get('inventory', [PharmacyController::class, 'inventory']);
+        Route::get('low-stock', [PharmacyController::class, 'lowStock']);
+        Route::get('prescriptions', [PharmacyController::class, 'prescriptions']);
+        Route::get('dispensing', [PharmacyController::class, 'dispensing']);
+        Route::post('prescriptions', [PharmacyController::class, 'storePrescription'])->middleware('access:pharmacy,create');
+        Route::post('prescriptions/{prescription}/dispense', [PharmacyController::class, 'dispense'])->middleware('access:pharmacy,edit');
+        Route::post('prescriptions/{prescription}/cancel', [PharmacyController::class, 'cancelPrescription'])->middleware('access:pharmacy,edit');
+        Route::post('inventory', [PharmacyController::class, 'storeMedicine'])->middleware('access:pharmacy,manage');
+        Route::put('inventory/{medicine}', [PharmacyController::class, 'updateMedicine'])->middleware('access:pharmacy,manage');
+        Route::post('inventory/{medicine}/restock', [PharmacyController::class, 'restock'])->middleware('access:pharmacy,manage');
+        Route::delete('inventory/{medicine}', [PharmacyController::class, 'destroyMedicine'])->middleware('access:pharmacy,manage');
+    });
+
+    // ===== Billing =====
+    Route::prefix('billing')->middleware('access:billing,view')->group(function () {
+        Route::get('summary', [BillingController::class, 'summary']);
+        Route::get('invoices', [BillingController::class, 'invoices']);
+        Route::get('invoices/{invoice}', [BillingController::class, 'showInvoice']);
+        Route::get('payments', [BillingController::class, 'payments']);
+        Route::get('claims', [BillingController::class, 'claims']);
+        Route::post('invoices', [BillingController::class, 'storeInvoice'])->middleware('access:billing,create');
+        Route::post('invoices/{invoice}/payments', [BillingController::class, 'pay'])->middleware('access:billing,create');
+        Route::post('claims', [BillingController::class, 'storeClaim'])->middleware('access:billing,create');
+        Route::put('invoices/{invoice}', [BillingController::class, 'updateInvoice'])->middleware('access:billing,edit');
+        Route::put('claims/{claim}', [BillingController::class, 'updateClaim'])->middleware('access:billing,edit');
+        Route::delete('invoices/{invoice}', [BillingController::class, 'destroyInvoice'])->middleware('access:billing,delete');
+    });
+
+    // ===== Reports =====
+    Route::get('reports', [ReportController::class, 'index'])->middleware('access:reports,view');
+
+    // ===== Settings & administration (Super Admin by default) =====
+    Route::prefix('settings')->middleware('access:settings,view')->group(function () {
+        Route::get('/', [SettingsController::class, 'show']);
+        Route::put('/', [SettingsController::class, 'update'])->middleware('access:settings,edit');
+        Route::get('export', [SettingsController::class, 'export'])->middleware('access:settings,manage');
+        Route::get('audit', [SettingsController::class, 'audit']);
+
+        Route::get('departments', [SettingsController::class, 'departments']);
+        Route::post('departments', [SettingsController::class, 'storeDepartment'])->middleware('access:settings,create');
+        Route::put('departments/{department}', [SettingsController::class, 'updateDepartment'])->middleware('access:settings,edit');
+        Route::delete('departments/{department}', [SettingsController::class, 'destroyDepartment'])->middleware('access:settings,delete');
+
+        Route::get('roles', [SettingsController::class, 'roles']);
+        Route::post('roles', [SettingsController::class, 'storeRole'])->middleware('access:settings,create');
+        Route::put('roles/{role}', [SettingsController::class, 'updateRole'])->middleware('access:settings,edit');
+        Route::delete('roles/{role}', [SettingsController::class, 'destroyRole'])->middleware('access:settings,delete');
+
+        Route::get('users', [SettingsController::class, 'users']);
+        Route::post('users', [SettingsController::class, 'storeUser'])->middleware('access:settings,create');
+        Route::put('users/{user}', [SettingsController::class, 'updateUser'])->middleware('access:settings,edit');
+        Route::post('users/{user}/reset-password', [SettingsController::class, 'resetPassword'])->middleware('access:settings,edit');
+        Route::delete('users/{user}', [SettingsController::class, 'destroyUser'])->middleware('access:settings,delete');
+    });
+});

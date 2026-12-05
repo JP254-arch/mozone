@@ -1,0 +1,32 @@
+[
+ {
+  "ref": "#PAY-6601",
+  "inv": "#INV-2026-0090",
+  "patient": "Tom Hargreaves",
+  "amount": "€87.50",
+  "method": "Card",
+  "datetime": "06 May · 14:32",
+  "by": "Finance Desk",
+  "status": "Completed"
+ },
+ {
+  "ref": "#PAY-6600",
+  "inv": "#INV-2026-0088",
+  "patient": "Omar Balogun",
+  "amount": "€95.00",
+  "method": "Cash",
+  "datetime": "05 May · 11:15",
+  "by": "Finance Desk",
+  "status": "Completed"
+ },
+ {
+  "ref": "#PAY-6599",
+  "inv": "#INV-2026-0091",
+  "patient": "Fatima Al-Rashid",
+  "amount": "€2,900.00",
+  "method": "Insurance",
+  "datetime": "07 May · 09:00",
+  "by": "Auto",
+  "status": "Completed"
+ }
+]

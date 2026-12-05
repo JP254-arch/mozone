@@ -1,0 +1,57 @@
+[
+ {
+  "patient": "Amira Khalil",
+  "id": "#P-10041",
+  "ward": "Ward B",
+  "bed": "Bed 14",
+  "dept": "Cardiology",
+  "doctor": "Dr. Mensah",
+  "date": "07 May 2026",
+  "days": 0,
+  "status": "Monitoring"
+ },
+ {
+  "patient": "Fatima Al-Rashid",
+  "id": "#P-10040",
+  "ward": "ICU",
+  "bed": "Bed 2",
+  "dept": "ICU",
+  "doctor": "Dr. Okafor",
+  "date": "07 May 2026",
+  "days": 0,
+  "status": "Critical"
+ },
+ {
+  "patient": "Tom Hargreaves",
+  "id": "#P-10039",
+  "ward": "Ward C",
+  "bed": "Bed 7",
+  "dept": "Orthopaedics",
+  "doctor": "Dr. Nair",
+  "date": "06 May 2026",
+  "days": 1,
+  "status": "Observation"
+ },
+ {
+  "patient": "Sofia Andersson",
+  "id": "#P-10038",
+  "ward": "Ward D",
+  "bed": "Bed 3",
+  "dept": "Maternity",
+  "doctor": "Dr. Kowalski",
+  "date": "06 May 2026",
+  "days": 1,
+  "status": "Stable"
+ },
+ {
+  "patient": "Lucia Santos",
+  "id": "#P-10034",
+  "ward": "Ward D",
+  "bed": "Bed 9",
+  "dept": "Maternity",
+  "doctor": "Dr. Kowalski",
+  "date": "02 May 2026",
+  "days": 5,
+  "status": "Stable"
+ }
+]

@@ -1,0 +1,156 @@
+[
+ {
+  "name": "Dr. Mensah",
+  "dept": "Cardiology",
+  "days": [
+   "sg-avail",
+   "sg-off",
+   "sg-avail",
+   "sg-avail",
+   "sg-avail",
+   "sg-off",
+   "sg-off"
+  ],
+  "labels": [
+   "08–17",
+   "Off",
+   "08–17",
+   "08–17",
+   "08–13",
+   "Off",
+   "Off"
+  ]
+ },
+ {
+  "name": "Dr. Okafor",
+  "dept": "ICU",
+  "days": [
+   "sg-oncall",
+   "sg-oncall",
+   "sg-oncall",
+   "sg-oncall",
+   "sg-oncall",
+   "sg-oncall",
+   "sg-oncall"
+  ],
+  "labels": [
+   "On Call",
+   "On Call",
+   "On Call",
+   "On Call",
+   "On Call",
+   "On Call",
+   "On Call"
+  ]
+ },
+ {
+  "name": "Dr. Nair",
+  "dept": "Orthopaedics",
+  "days": [
+   "sg-avail",
+   "sg-avail",
+   "sg-off",
+   "sg-avail",
+   "sg-avail",
+   "sg-off",
+   "sg-off"
+  ],
+  "labels": [
+   "08–17",
+   "08–17",
+   "Off",
+   "08–17",
+   "08–13",
+   "Off",
+   "Off"
+  ]
+ },
+ {
+  "name": "Dr. Kowalski",
+  "dept": "Maternity",
+  "days": [
+   "sg-off",
+   "sg-avail",
+   "sg-avail",
+   "sg-avail",
+   "sg-avail",
+   "sg-avail",
+   "sg-off"
+  ],
+  "labels": [
+   "Off",
+   "08–17",
+   "08–17",
+   "08–17",
+   "08–17",
+   "09–12",
+   "Off"
+  ]
+ },
+ {
+  "name": "Dr. Pham",
+  "dept": "General Med.",
+  "days": [
+   "sg-avail",
+   "sg-avail",
+   "sg-avail",
+   "sg-off",
+   "sg-avail",
+   "sg-off",
+   "sg-off"
+  ],
+  "labels": [
+   "08–17",
+   "08–17",
+   "08–17",
+   "Off",
+   "08–17",
+   "Off",
+   "Off"
+  ]
+ },
+ {
+  "name": "Dr. Adeyemi",
+  "dept": "Neurology",
+  "days": [
+   "sg-leave",
+   "sg-leave",
+   "sg-leave",
+   "sg-leave",
+   "sg-leave",
+   "sg-off",
+   "sg-off"
+  ],
+  "labels": [
+   "Leave",
+   "Leave",
+   "Leave",
+   "Leave",
+   "Leave",
+   "Off",
+   "Off"
+  ]
+ },
+ {
+  "name": "Dr. Russo",
+  "dept": "Paediatrics",
+  "days": [
+   "sg-avail",
+   "sg-avail",
+   "sg-avail",
+   "sg-avail",
+   "sg-off",
+   "sg-off",
+   "sg-off"
+  ],
+  "labels": [
+   "08–17",
+   "08–17",
+   "08–17",
+   "08–17",
+   "Off",
+   "Off",
+   "Off"
+  ]
+ }
+]

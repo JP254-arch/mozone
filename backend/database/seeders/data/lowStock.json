@@ -1,0 +1,29 @@
+[
+ {
+  "name": "Paracetamol 500mg",
+  "category": "Analgesic",
+  "stock": 32,
+  "reorder": 100,
+  "deficit": 68,
+  "supplier": "PharmaDist NL",
+  "lastOrdered": "20 Apr 2026"
+ },
+ {
+  "name": "Amoxicillin 250mg",
+  "category": "Antibiotic",
+  "stock": 18,
+  "reorder": 80,
+  "deficit": 62,
+  "supplier": "MediSupply EU",
+  "lastOrdered": "15 Apr 2026"
+ },
+ {
+  "name": "Metformin 850mg",
+  "category": "Antidiabetic",
+  "stock": 25,
+  "reorder": 60,
+  "deficit": 35,
+  "supplier": "PharmaDist NL",
+  "lastOrdered": "18 Apr 2026"
+ }
+]

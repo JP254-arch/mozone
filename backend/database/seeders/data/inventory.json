@@ -1,0 +1,92 @@
+[
+ {
+  "name": "Paracetamol",
+  "dosage": "500mg",
+  "category": "Analgesic",
+  "stock": 32,
+  "reorder": 100,
+  "expiry": "Mar 2027",
+  "price": 0.15,
+  "status": "Low Stock"
+ },
+ {
+  "name": "Amoxicillin",
+  "dosage": "250mg",
+  "category": "Antibiotic",
+  "stock": 18,
+  "reorder": 80,
+  "expiry": "Jan 2027",
+  "price": 0.45,
+  "status": "Low Stock"
+ },
+ {
+  "name": "Metformin",
+  "dosage": "850mg",
+  "category": "Antidiabetic",
+  "stock": 25,
+  "reorder": 60,
+  "expiry": "Nov 2026",
+  "price": 0.3,
+  "status": "Low Stock"
+ },
+ {
+  "name": "Lisinopril",
+  "dosage": "10mg",
+  "category": "Antihypertensive",
+  "stock": 340,
+  "reorder": 50,
+  "expiry": "Aug 2027",
+  "price": 0.22,
+  "status": "In Stock"
+ },
+ {
+  "name": "Atorvastatin",
+  "dosage": "20mg",
+  "category": "Cardiovascular",
+  "stock": 210,
+  "reorder": 40,
+  "expiry": "Jun 2027",
+  "price": 0.55,
+  "status": "In Stock"
+ },
+ {
+  "name": "Omeprazole",
+  "dosage": "20mg",
+  "category": "Analgesic",
+  "stock": 185,
+  "reorder": 60,
+  "expiry": "Apr 2027",
+  "price": 0.4,
+  "status": "In Stock"
+ },
+ {
+  "name": "Cetirizine",
+  "dosage": "10mg",
+  "category": "Antihistamine",
+  "stock": 0,
+  "reorder": 50,
+  "expiry": "May 2027",
+  "price": 0.18,
+  "status": "Out of Stock"
+ },
+ {
+  "name": "Aspirin",
+  "dosage": "75mg",
+  "category": "Cardiovascular",
+  "stock": 420,
+  "reorder": 100,
+  "expiry": "Dec 2027",
+  "price": 0.1,
+  "status": "In Stock"
+ },
+ {
+  "name": "Vitamin D3",
+  "dosage": "1000IU",
+  "category": "Vitamin / Supplement",
+  "stock": 290,
+  "reorder": 80,
+  "expiry": "Oct 2027",
+  "price": 0.25,
+  "status": "In Stock"
+ }
+]

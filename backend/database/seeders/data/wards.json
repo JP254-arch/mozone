@@ -1,0 +1,68 @@
+[
+ {
+  "id": "ward-a",
+  "name": "Ward A",
+  "dept": "General Medicine",
+  "total": 50,
+  "occupied": 38,
+  "reserved": 2,
+  "maint": 2,
+  "nurse": "Sister Fatou Diallo",
+  "color": "#185FA5"
+ },
+ {
+  "id": "ward-b",
+  "name": "Ward B",
+  "dept": "Cardiology",
+  "total": 40,
+  "occupied": 35,
+  "reserved": 1,
+  "maint": 1,
+  "nurse": "Sister Priya Sharma",
+  "color": "#A32D2D"
+ },
+ {
+  "id": "ward-c",
+  "name": "Ward C",
+  "dept": "Orthopaedics",
+  "total": 30,
+  "occupied": 18,
+  "reserved": 2,
+  "maint": 2,
+  "nurse": "Sister Amaka Eze",
+  "color": "#3C3489"
+ },
+ {
+  "id": "ward-d",
+  "name": "Ward D",
+  "dept": "Maternity",
+  "total": 35,
+  "occupied": 26,
+  "reserved": 3,
+  "maint": 1,
+  "nurse": "Sister Lena Berg",
+  "color": "#993556"
+ },
+ {
+  "id": "ward-e",
+  "name": "Ward E",
+  "dept": "Paediatrics",
+  "total": 30,
+  "occupied": 22,
+  "reserved": 1,
+  "maint": 2,
+  "nurse": "Sister Yemi Obi",
+  "color": "#0F6E56"
+ },
+ {
+  "id": "ward-icu",
+  "name": "ICU",
+  "dept": "Intensive Care",
+  "total": 20,
+  "occupied": 19,
+  "reserved": 0,
+  "maint": 1,
+  "nurse": "Sister Ruth Addo",
+  "color": "#854F0B"
+ }
+]

@@ -1,0 +1,68 @@
+[
+ {
+  "role": "Super Admin",
+  "users": 2,
+  "patients": "Full",
+  "lab": "Full",
+  "pharma": "Full",
+  "billing": "Full",
+  "reports": "Full",
+  "settings": "Full",
+  "cls": "pill-red"
+ },
+ {
+  "role": "Doctor",
+  "users": 18,
+  "patients": "Full",
+  "lab": "View+Create",
+  "pharma": "Prescribe",
+  "billing": "View",
+  "reports": "Own",
+  "settings": "None",
+  "cls": "pill-blue"
+ },
+ {
+  "role": "Nurse",
+  "users": 34,
+  "patients": "View+Edit",
+  "lab": "View",
+  "pharma": "Dispense",
+  "billing": "None",
+  "reports": "None",
+  "settings": "None",
+  "cls": "pill-green"
+ },
+ {
+  "role": "Receptionist",
+  "users": 8,
+  "patients": "Register",
+  "lab": "None",
+  "pharma": "None",
+  "billing": "View",
+  "reports": "None",
+  "settings": "None",
+  "cls": "pill-amber"
+ },
+ {
+  "role": "Billing Staff",
+  "users": 5,
+  "patients": "View",
+  "lab": "None",
+  "pharma": "None",
+  "billing": "Full",
+  "reports": "Finance",
+  "settings": "None",
+  "cls": "pill-amber"
+ },
+ {
+  "role": "Lab Technician",
+  "users": 7,
+  "patients": "View",
+  "lab": "Full",
+  "pharma": "None",
+  "billing": "None",
+  "reports": "Lab",
+  "settings": "None",
+  "cls": "pill-green"
+ }
+]

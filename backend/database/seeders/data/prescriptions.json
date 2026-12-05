@@ -1,0 +1,46 @@
+[
+ {
+  "id": "#RX-4401",
+  "patient": "Amira Khalil",
+  "doctor": "Dr. Mensah",
+  "date": "07 May 2026",
+  "drugs": [
+   "Lisinopril 10mg x30",
+   "Atorvastatin 20mg x30"
+  ],
+  "status": "Pending"
+ },
+ {
+  "id": "#RX-4400",
+  "patient": "Chen Wei",
+  "doctor": "Dr. Mensah",
+  "date": "07 May 2026",
+  "drugs": [
+   "Aspirin 75mg x60",
+   "Omeprazole 20mg x14"
+  ],
+  "status": "Dispensed"
+ },
+ {
+  "id": "#RX-4399",
+  "patient": "Tom Hargreaves",
+  "doctor": "Dr. Nair",
+  "date": "06 May 2026",
+  "drugs": [
+   "Paracetamol 500mg x20",
+   "Vitamin D3 1000IU x30"
+  ],
+  "status": "Dispensed"
+ },
+ {
+  "id": "#RX-4398",
+  "patient": "Omar Balogun",
+  "doctor": "Dr. Pham",
+  "date": "06 May 2026",
+  "drugs": [
+   "Metformin 850mg x60",
+   "Amoxicillin 250mg x14"
+  ],
+  "status": "Partially dispensed"
+ }
+]
