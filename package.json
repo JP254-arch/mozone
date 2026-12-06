@@ -1,0 +1,25 @@
+{
+  "name": "mozone",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "concurrently -n backend,frontend -c blue,green \"cd backend && php artisan serve\" \"npm run dev --prefix frontend\"",
+    "dev": "npm start"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JP254-arch/mozone.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/JP254-arch/mozone/issues"
+  },
+  "homepage": "https://github.com/JP254-arch/mozone#readme",
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
