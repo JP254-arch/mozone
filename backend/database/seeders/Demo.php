@@ -29,7 +29,7 @@ class Demo
         if (!preg_match('/^(\d{1,2}) ([A-Za-z]{3})(?: (\d{4}))?(?: (\d{1,2}:\d{2}))?$/', $s, $m)) {
             return today();
         }
-        $c = Carbon::createFromFormat('d M Y H:i', sprintf('%02d %s %d %s', $m[1], $m[2], $m[3] ?: 2026, $m[4] ?? '00:00'));
+        $c = Carbon::createFromFormat('d M Y H:i', sprintf('%02d %s %d %s', $m[1], $m[2], ($m[3] ?? '') ?: 2026, $m[4] ?? '00:00'));
         return $c->addDays(self::offset());
     }
 
