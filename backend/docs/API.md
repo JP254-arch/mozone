@@ -53,6 +53,8 @@ Each role has a *level* per module (`config/hms.php`); a level grants capabiliti
 | Method | URL | Access | What it does |
 |---|---|---|---|
 | `POST` | `/api/auth/login` | public | Sign in → returns a bearer token and the user profile with permissions |
+| `GET` | `/api/auth/options` | public | Public: sign-up options (roles, departments, whether registration is on) |
+| `POST` | `/api/auth/register` | public | Public: request an account — created as Pending until an admin approves |
 | `POST` | `/api/auth/logout` | token only | Invalidate the current token |
 | `GET` | `/api/auth/me` | token only | Current user + role permissions |
 | `PUT` | `/api/auth/me` | token only | Update own name / email / phone |
@@ -65,6 +67,18 @@ Each role has a *level* per module (`config/hms.php`); a level grants capabiliti
 |---|---|
 | `email` | required|email |
 | `password` | required|string |
+
+</details>
+
+<details><summary><code>POST /api/auth/register</code> — body</summary>
+
+| Field | Rules |
+|---|---|
+| `name` | required|string|min:3|max:120 |
+| `email` | required|email|max:120|unique:users,email |
+| `phone` | nullable|string|max:40 |
+| `department_id` | nullable|exists:departments,id |
+| `requested_role` | required|in: |
 
 </details>
 
@@ -693,9 +707,9 @@ Each role has a *level* per module (`config/hms.php`); a level grants capabiliti
 |---|---|
 | `name` | sometimes|required|string|max:120 |
 | `email` | sometimes|required|email|unique:users,email, |
-| `role_id` | sometimes|required|exists:roles,id |
+| `role_id` | sometimes|nullable|exists:roles,id |
 | `department_id` | nullable|exists:departments,id |
 | `phone` | nullable|string|max:40 |
-| `status` | sometimes|in:Active,Inactive |
+| `status` | sometimes|in:Active,Inactive,Pending |
 
 </details>

@@ -4,13 +4,56 @@ namespace App\Http\Controllers\Api;
 
 use App\Models\ApiToken;
 use App\Models\AuditLog;
+use App\Models\Department;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rules\Password;
 
 class AuthController extends ApiController
 {
+    /** Public: what the sign-in / sign-up page needs to build itself. */
+    public function options()
+    {
+        return [
+            'hospital_name' => config('hms.hospital_name'),
+            'registration_enabled' => (bool) config('hms.allow_registration'),
+            'roles' => config('hms.signup_roles'),
+            'departments' => Department::where('status', 'Active')->orderBy('name')->get(['id', 'name']),
+        ];
+    }
+
+    /**
+     * Public sign-up. The account is created as "Pending" with no role — it cannot sign in
+     * (or do anything) until an administrator approves it and assigns a role in Settings → Users.
+     */
+    public function register(Request $request)
+    {
+        if (!config('hms.allow_registration')) {
+            return $this->fail('Self-registration is switched off. Please ask an administrator to create your account.', 403);
+        }
+
+        $data = $request->validate([
+            'name' => 'required|string|min:3|max:120',
+            'email' => 'required|email|max:120|unique:users,email',
+            'password' => ['required', 'confirmed', Password::min(8)->letters()->mixedCase()->numbers()],
+            'phone' => 'nullable|string|max:40',
+            'department_id' => 'nullable|exists:departments,id',
+            'requested_role' => 'required|in:' . implode(',', config('hms.signup_roles')),
+        ]);
+
+        $user = User::create([
+            'name' => $data['name'], 'email' => $data['email'], 'password' => $data['password'],
+            'phone' => $data['phone'] ?? null, 'department_id' => $data['department_id'] ?? null,
+            'requested_role' => $data['requested_role'], 'role_id' => null, 'status' => 'Pending',
+        ]);
+        AuditLog::record("New account request: {$user->email} (wants: {$data['requested_role']})", 'amber', $user);
+
+        return $this->created(['email' => $user->email, 'status' => 'Pending'],
+            'Account created. An administrator must approve it before you can sign in.');
+    }
+
     public function login(Request $request)
     {
         $data = $request->validate(['email' => 'required|email', 'password' => 'required|string']);
@@ -18,6 +61,9 @@ class AuthController extends ApiController
         $user = User::with('role', 'department')->where('email', $data['email'])->first();
         if (!$user || !Hash::check($data['password'], $user->password)) {
             return $this->fail('Incorrect email or password.', 422);
+        }
+        if ($user->status === 'Pending') {
+            return $this->fail('Your account is awaiting approval by an administrator. You will be able to sign in once it is approved.', 403);
         }
         if ($user->status !== 'Active') {
             return $this->fail('This account is inactive. Contact an administrator.', 403);

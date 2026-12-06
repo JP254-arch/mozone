@@ -152,14 +152,17 @@ class SettingsController extends ApiController
     {
         $data = $request->validate([
             'name' => 'sometimes|required|string|max:120', 'email' => 'sometimes|required|email|unique:users,email,' . $user->id,
-            'role_id' => 'sometimes|required|exists:roles,id', 'department_id' => 'nullable|exists:departments,id',
-            'phone' => 'nullable|string|max:40', 'status' => 'sometimes|in:Active,Inactive',
+            'role_id' => 'sometimes|nullable|exists:roles,id', 'department_id' => 'nullable|exists:departments,id',
+            'phone' => 'nullable|string|max:40', 'status' => 'sometimes|in:Active,Inactive,Pending',
         ]);
         $demoting = (isset($data['role_id']) && $data['role_id'] != $user->role_id) || (($data['status'] ?? 'Active') === 'Inactive');
         if ($demoting && $this->lastSuperAdmin($user)) {
             return $this->fail('You cannot demote or deactivate the last active Super Admin.', 422);
         }
-        if (($data['status'] ?? null) === 'Inactive') $user->tokens()->delete();
+        if (($data['status'] ?? $user->status) === 'Active' && empty($data['role_id'] ?? $user->role_id)) {
+            return $this->fail('Assign a role before activating this account.', 422, ['role_id' => ['Choose a role for this user.']]);
+        }
+        if (in_array($data['status'] ?? null, ['Inactive', 'Pending'], true)) $user->tokens()->delete();
         unset($data['password']);
         $user->update($data);
         AuditLog::record("Updated user {$user->email}", 'accent');

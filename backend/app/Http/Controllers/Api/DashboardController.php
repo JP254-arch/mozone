@@ -50,6 +50,10 @@ class DashboardController extends ApiController
             $alerts[] = ['icon' => 'receipt', 'tone' => 'accent', 'text' => "$n invoice" . ($n > 1 ? 's' : '') . ' awaiting payment', 'sub' => 'Billing', 'sort' => 3];
         }
 
+        if (request()->user()?->hasCapability('settings', 'view') && ($n = \App\Models\User::where('status', 'Pending')->count())) {
+            $alerts[] = ['icon' => 'user-plus', 'tone' => 'accent', 'text' => "$n account request" . ($n > 1 ? 's' : '') . ' awaiting approval', 'sub' => 'Settings · Users', 'sort' => 4];
+        }
+
         return [
             'date' => now()->format('l, j F Y'),
             'stats' => [

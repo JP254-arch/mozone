@@ -4,7 +4,7 @@ namespace App\Models;
 
 use App\Helpers\Fmt;
 
-use Illuminate\Database\Eloquent\Model;
+use MongoDB\Laravel\Eloquent\Model;
 
 class Medicine extends Model
 {

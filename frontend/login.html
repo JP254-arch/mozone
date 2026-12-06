@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-accent="blue">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign in — Mozone Healthcare</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/shared.css" />
+    <link rel="stylesheet" href="css/pages/login.css" />
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/shared.js"></script>
+  </head>
+  <body class="auth-body">
+    <div class="auth-shell">
+      <!-- ============ brand panel ============ -->
+      <aside class="auth-brand">
+        <div class="auth-brand-top">
+          <div class="auth-logo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12.6 12 20l-7.5-7.4a5 5 0 0 1 7.1-7.1l.4.4.4-.4a5 5 0 0 1 7.1 7.1Z"/><path d="M3.5 12h4l2-3 3 6 2-3h6"/></svg>
+          </div>
+          <div><strong>MediCore</strong><small id="brandHospital">Hospital Management System</small></div>
+        </div>
+        <div class="auth-hero">
+          <h1>One system for every ward, lab and bedside.</h1>
+          <p>Patients, appointments, wards, laboratory, pharmacy and billing — connected in real time and secured by role.</p>
+          <svg class="auth-ecg" viewBox="0 0 380 54" preserveAspectRatio="none"><path d="M0 28h96l12-20 16 40 14-34 10 14h40l10-16 14 30 12-14h156"/></svg>
+          <ul class="auth-points">
+            <li><span class="pt-ic"><i class="ti ti-shield-lock"></i></span>Role-based access for every member of staff</li>
+            <li><span class="pt-ic"><i class="ti ti-bed"></i></span>Live bed census, admissions and transfers</li>
+            <li><span class="pt-ic"><i class="ti ti-report-medical"></i></span>Lab results and prescriptions in one place</li>
+          </ul>
+        </div>
+        <div class="auth-brand-foot">© <span id="yr"></span> MediCore HMS · Patient data is confidential</div>
+      </aside>
+
+      <!-- ============ form panel ============ -->
+      <main class="auth-main">
+        <div class="auth-top"><button class="btn icon-btn" id="mc-theme-toggle" type="button" aria-label="Toggle theme"></button></div>
+
+        <div class="auth-center">
+          <div class="auth-card">
+            <div class="auth-tabs" role="tablist">
+              <button class="auth-tab on" id="tab-signin" role="tab" type="button">Sign in</button>
+              <button class="auth-tab" id="tab-signup" role="tab" type="button">Create account</button>
+            </div>
+
+            <!-- ---------- SIGN IN ---------- -->
+            <section class="auth-panel" id="panel-signin">
+              <h2>Welcome back</h2>
+              <p class="auth-sub">Sign in with your hospital account to continue.</p>
+              <form class="auth-form" id="form-signin" novalidate>
+                <div class="auth-alert" id="signinAlert" role="alert"></div>
+                <div class="fg">
+                  <label for="si-email">Email address</label>
+                  <input id="si-email" name="email" type="email" autocomplete="username" placeholder="you@medicorehms.nl" required />
+                </div>
+                <div class="fg">
+                  <label for="si-pass">Password</label>
+                  <div class="pw-wrap">
+                    <input id="si-pass" name="password" type="password" autocomplete="current-password" placeholder="Your password" required />
+                    <button class="pw-eye" type="button" data-eye="si-pass" aria-label="Show password"></button>
+                  </div>
+                  <div class="caps-warn" id="capsWarn"><i class="ti ti-alert-triangle"></i> Caps Lock is on</div>
+                </div>
+                <div class="auth-meta">
+                  <label class="auth-check"><input type="checkbox" id="si-remember" /> Remember my email</label>
+                  <button class="auth-link" type="button" id="forgotLink">Forgot password?</button>
+                </div>
+                <button class="btn primary auth-submit" id="signinBtn" type="submit"><span class="spin"></span><span class="lbl">Sign in</span></button>
+              </form>
+            </section>
+
+            <!-- ---------- SIGN UP ---------- -->
+            <section class="auth-panel" id="panel-signup" hidden>
+              <div id="signupFormWrap">
+                <h2>Request an account</h2>
+                <p class="auth-sub">An administrator reviews every request and assigns your role.</p>
+                <form class="auth-form" id="form-signup" novalidate>
+                  <div class="auth-alert" id="signupAlert" role="alert"></div>
+                  <div class="fg">
+                    <label for="su-name">Full name *</label>
+                    <input id="su-name" name="name" type="text" autocomplete="name" placeholder="e.g. Dr. Amina Yusuf" />
+                  </div>
+                  <div class="auth-row2">
+                    <div class="fg">
+                      <label for="su-email">Work email *</label>
+                      <input id="su-email" name="email" type="email" autocomplete="email" placeholder="you@hospital.org" />
+                    </div>
+                    <div class="fg">
+                      <label for="su-phone">Phone</label>
+                      <input id="su-phone" name="phone" type="tel" autocomplete="tel" placeholder="+31 6 …" />
+                    </div>
+                  </div>
+                  <div class="auth-row2">
+                    <div class="fg">
+                      <label for="su-role">I work as *</label>
+                      <select id="su-role" name="requested_role"><option value="">Select role</option></select>
+                    </div>
+                    <div class="fg">
+                      <label for="su-dept">Department</label>
+                      <select id="su-dept" name="department_id"><option value="">Select department</option></select>
+                    </div>
+                  </div>
+                  <div class="fg">
+                    <label for="su-pass">Password *</label>
+                    <div class="pw-wrap">
+                      <input id="su-pass" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" />
+                      <button class="pw-eye" type="button" data-eye="su-pass" aria-label="Show password"></button>
+                    </div>
+                    <div class="pw-meter"><div id="pwBar"></div></div>
+                    <div class="pw-hint"><span>Use upper &amp; lower case letters and a number.</span><span id="pwLabel"></span></div>
+                  </div>
+                  <div class="fg">
+                    <label for="su-pass2">Confirm password *</label>
+                    <div class="pw-wrap">
+                      <input id="su-pass2" name="password_confirmation" type="password" autocomplete="new-password" placeholder="Repeat password" />
+                      <button class="pw-eye" type="button" data-eye="su-pass2" aria-label="Show password"></button>
+                    </div>
+                  </div>
+                  <label class="auth-check"><input type="checkbox" id="su-terms" /> I will use patient data only for my duties and understand all activity is logged.</label>
+                  <button class="btn primary auth-submit" id="signupBtn" type="submit"><span class="spin"></span><span class="lbl">Request account</span></button>
+                </form>
+              </div>
+              <div class="auth-success" id="signupDone" hidden>
+                <div class="big"><i class="ti ti-circle-check"></i></div>
+                <h3>Request sent</h3>
+                <p id="signupDoneMsg">Your account was created and is waiting for approval. You can sign in as soon as an administrator approves it.</p>
+                <button class="btn primary auth-submit" id="backToSignin" type="button">Back to sign in</button>
+              </div>
+              <div class="auth-alert info on" id="signupOff" hidden style="margin-top: 4px">
+                <i class="ti ti-lock"></i><span>Self-registration is switched off. Please ask an administrator to create your account.</span>
+              </div>
+            </section>
+
+            <div class="auth-foot">
+              <span class="srv" id="srv"><span class="srv-dot"></span><span id="srvText">Checking server…</span></span>
+              <span><span id="srvUrl" class="mono"></span> · <button class="auth-link" type="button" id="changeServer">Change</button></span>
+            </div>
+          </div>
+        </div>
+        <div class="auth-legal">Authorised hospital staff only. Sessions and actions are audited.</div>
+      </main>
+    </div>
+    <script src="js/pages/login.js"></script>
+  </body>
+</html>

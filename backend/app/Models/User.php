@@ -47,6 +47,7 @@ class User extends Authenticatable
             'id' => $this->id, 'name' => $this->name, 'email' => $this->email,
             'role' => $this->role?->name ?? '—', 'role_id' => $this->role_id,
             'dept' => $this->department?->name ?? '—', 'department_id' => $this->department_id,
+            'requested_role' => $this->requested_role,
             'last' => $this->last_login_at ? $this->last_login_at->format('d M · H:i') : 'Never',
             'status' => $this->status,
         ];

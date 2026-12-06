@@ -403,3 +403,46 @@ tr:hover td {
 .fg input:focus,.fg select:focus {
   border-color:var(--accent);
 }
+
+/* ---------- 5. Runtime UI: toasts, modal, validation, access screen ---------- */
+.sb-logout { margin-left: auto; width: 30px; height: 30px; border: 0; border-radius: var(--r); background: transparent; color: var(--muted); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+.sb-logout:hover { background: var(--red-lt); color: var(--red); }
+@media (max-width: 900px) { .sb-logout { display: none; } }
+
+.btn.is-busy { opacity: .65; cursor: progress; pointer-events: none; }
+.btn.icon-btn { padding: 7px 10px; }
+.fg.has-error input, .fg.has-error select, .fg.has-error textarea { border-color: var(--red); }
+.fg-error { font-size: 11px; color: var(--red); margin-top: 1px; }
+.fg-help { font-size: 11px; color: var(--hint); }
+
+#mc-toasts { position: fixed; right: 18px; bottom: 18px; z-index: 1000; display: flex; flex-direction: column; gap: 8px; max-width: min(380px, calc(100vw - 36px)); }
+.mc-toast { display: flex; align-items: flex-start; gap: 9px; padding: 10px 14px; border-radius: var(--r-lg); background: var(--card); color: var(--text); border: 1px solid var(--border); border-left-width: 4px; box-shadow: 0 8px 24px rgba(0,0,0,.14); font-size: 13px; animation: mc-in .2s ease; }
+.mc-toast i { font-size: 17px; margin-top: 1px; }
+.mc-toast.ok { border-left-color: var(--green); } .mc-toast.ok i { color: var(--green); }
+.mc-toast.err { border-left-color: var(--red); } .mc-toast.err i { color: var(--red); }
+.mc-toast.warn { border-left-color: var(--amber); } .mc-toast.warn i { color: var(--amber); }
+.mc-toast.out { opacity: 0; transform: translateY(6px); transition: .25s; }
+@keyframes mc-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.mc-modal-bg { position: fixed; inset: 0; z-index: 900; background: rgba(10,14,25,.55); display: flex; align-items: center; justify-content: center; padding: 18px; animation: mc-fade .15s ease; }
+@keyframes mc-fade { from { opacity: 0; } to { opacity: 1; } }
+.mc-modal { width: 100%; max-width: 480px; max-height: calc(100vh - 36px); overflow: auto; background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: var(--r-lg); box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+.mc-modal.wide { max-width: 720px; }
+.mc-modal-hd { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 16px 18px 10px; }
+.mc-modal-hd h3 { font-size: 15px; font-weight: 600; }
+.mc-modal-hd p { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.mc-x { border: 0; background: transparent; color: var(--muted); cursor: pointer; font-size: 18px; padding: 2px 4px; border-radius: 6px; }
+.mc-x:hover { background: var(--card2); color: var(--text); }
+.mc-modal-intro { padding: 0 18px 4px; font-size: 13px; color: var(--muted); }
+.mc-modal-body { padding: 8px 18px 4px; }
+.mc-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.mc-form-grid .fg.full { grid-column: 1 / -1; }
+.mc-check { display: flex; align-items: center; gap: 8px; font-size: 13px; text-transform: none; letter-spacing: 0; font-weight: 500; color: var(--text); cursor: pointer; }
+.mc-modal-err { margin-top: 10px; padding: 8px 10px; border-radius: var(--r); background: var(--red-lt); color: var(--red); font-size: 12px; }
+.mc-modal-ft { display: flex; justify-content: flex-end; gap: 8px; padding: 14px 18px 16px; }
+@media (max-width: 520px) { .mc-form-grid { grid-template-columns: 1fr; } }
+
+.no-access { max-width: 420px; margin: 70px auto; text-align: center; padding: 30px; background: var(--card); border: 1px solid var(--border); border-radius: var(--r-lg); box-shadow: var(--shadow); }
+.no-access i { font-size: 34px; color: var(--amber); }
+.no-access h3 { margin: 10px 0 6px; font-size: 16px; }
+.no-access p { color: var(--muted); font-size: 13px; margin-bottom: 16px; }

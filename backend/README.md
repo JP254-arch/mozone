@@ -4,7 +4,7 @@ A Laravel REST API for the MediCore Hospital Management System: patients, appoin
 wards/beds/admissions, laboratory, pharmacy, billing & insurance, reports and administration — with token
 sign-in and role-based access on every route.
 
-> **91 endpoints · 25 models · 12 controllers · 5 middleware · 3 helpers** — documented in [`docs/API.md`](docs/API.md)
+> **93 endpoints · 25 models · 12 controllers · 5 middleware · 3 helpers** — documented in [`docs/API.md`](docs/API.md)
 > and importable into Postman from [`docs/MediCore-HMS.postman_collection.json`](docs/MediCore-HMS.postman_collection.json).
 
 ## How a request flows
@@ -87,6 +87,18 @@ backend/
 | **Billing Staff** | View | View | View | View | View | None | None | Full | Finance | None |
 | **Lab Technician** | View | View | View | View | View | Full | None | None | Lab | None |
 
+## Sign-up and approval
+
+The sign-in page has a **Create account** tab backed by two public routes: `GET /api/auth/options` and `POST /api/auth/register`.
+
+* A new account is created as **Pending** with **no role** — it cannot sign in or call anything until approved.
+* People can only *request* a role (Doctor, Nurse, Receptionist, Billing Staff, Lab Technician); an administrator decides the real one.
+* The administrator opens **Settings → Users**, assigns a role and sets the status to **Active**
+  (`PUT /api/settings/users/{id}` with `role_id` and `status`). Activating without a role is refused.
+* Admins also see an "account requests awaiting approval" alert on the dashboard.
+* Passwords need 8+ characters with upper and lower case letters and a number. Sign-up is throttled to 5 requests per minute.
+* Switch it off entirely with `HMS_ALLOW_REGISTRATION=false` in `.env`.
+
 ## Demo accounts (created by the seeder)
 
 | Email | Role | Password |
@@ -98,12 +110,12 @@ Change both in `.env` (`HMS_ADMIN_PASSWORD`, `HMS_DEFAULT_PASSWORD`) **before se
 
 ## Setup
 
-**Requirements:** PHP 8.3+ (pdo_mysql, mbstring, openssl, tokenizer, xml, ctype, json), Composer 2, MySQL 8 / MariaDB 10.6+.
+**Requirements:** PHP 8.2+ (Laravel 12) (pdo_mysql, mbstring, openssl, tokenizer, xml, ctype, json), Composer 2, MySQL 8 / MariaDB 10.6+.
 
 ```bash
 cd backend
-composer install
-cp .env.example .env
+composer install        # no composer.lock is shipped, so this resolves the latest Laravel 12 packages
+cp .env.example .env   # Windows: copy .env.example .env
 php artisan key:generate
 ```
 

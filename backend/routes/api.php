@@ -1,19 +1,7 @@
 <?php
 
-use App\Http\Controllers\Api\{
-    AppointmentController,
-    AuthController,
-    BillingController,
-    DashboardController,
-    DoctorController,
-    LabController,
-    LookupController,
-    PatientController,
-    PharmacyController,
-    ReportController,
-    SettingsController,
-    WardController
-};
+use App\Http\Controllers\Api\{AppointmentController, AuthController, BillingController, DashboardController, DoctorController,
+    LabController, LookupController, PatientController, PharmacyController, ReportController, SettingsController, WardController};
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -30,8 +18,10 @@ use Illuminate\Support\Facades\Route;
 */
 
 // ---------------------------------------------------------------- public
-Route::get('ping', fn() => ['app' => config('app.name'), 'status' => 'ok', 'time' => now()->toIso8601String()]);
+Route::get('ping', fn () => ['app' => config('app.name'), 'status' => 'ok', 'time' => now()->toIso8601String()]);
+Route::get('auth/options', [AuthController::class, 'options']);
 Route::post('auth/login', [AuthController::class, 'login'])->middleware('throttle:10,1');
+Route::post('auth/register', [AuthController::class, 'register'])->middleware('throttle:5,1');
 
 // ---------------------------------------------------------------- authenticated
 Route::middleware('api.auth')->group(function () {

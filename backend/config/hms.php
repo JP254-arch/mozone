@@ -23,6 +23,12 @@ return [
 
     'modules' => ['dashboard', 'patients', 'appointments', 'doctors', 'wards', 'laboratory', 'pharmacy', 'billing', 'reports', 'settings'],
 
+    // Self-service sign-up. New accounts are created as "Pending" with NO role until an administrator approves them.
+    'allow_registration' => (bool) env('HMS_ALLOW_REGISTRATION', true),
+    // Roles a person may *ask* for when signing up (an admin still decides what they actually get).
+    'signup_roles' => ['Doctor', 'Nurse', 'Receptionist', 'Billing Staff', 'Lab Technician'],
+    'hospital_name' => env('HMS_HOSPITAL_NAME', 'MediCore General Hospital'),
+
     'token_days' => (int) env('HMS_TOKEN_DAYS', 7),
     'currency'   => env('HMS_CURRENCY', '€'),
 ];

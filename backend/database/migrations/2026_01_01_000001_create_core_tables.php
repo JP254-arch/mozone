@@ -30,7 +30,8 @@ return new class extends Migration
             $t->foreignId('role_id')->nullable()->after('password')->constrained('roles')->nullOnDelete();
             $t->foreignId('department_id')->nullable()->after('role_id')->constrained('departments')->nullOnDelete();
             $t->string('phone')->nullable();
-            $t->string('status')->default('Active');
+            $t->string('status')->default('Active'); // Active | Inactive | Pending (self-registered, awaiting approval)
+            $t->string('requested_role')->nullable();
             $t->timestamp('last_login_at')->nullable();
         });
 
@@ -71,7 +72,7 @@ return new class extends Migration
         Schema::table('users', function (Blueprint $t) {
             $t->dropConstrainedForeignId('department_id');
             $t->dropConstrainedForeignId('role_id');
-            $t->dropColumn(['phone', 'status', 'last_login_at']);
+            $t->dropColumn(['phone', 'status', 'requested_role', 'last_login_at']);
         });
         Schema::dropIfExists('departments');
         Schema::dropIfExists('roles');
