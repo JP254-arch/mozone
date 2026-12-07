@@ -1,12 +1,24 @@
 <?php
 
-use App\Http\Controllers\Api\{AppointmentController, AuthController, BillingController, DashboardController, DoctorController,
-    LabController, LookupController, PatientController, PharmacyController, ReportController, SettingsController, WardController};
+use App\Http\Controllers\Api\{
+    AppointmentController,
+    AuthController,
+    BillingController,
+    DashboardController,
+    DoctorController,
+    LabController,
+    LookupController,
+    PatientController,
+    PharmacyController,
+    ReportController,
+    SettingsController,
+    WardController
+};
 use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
-| MediCore HMS API — every route lives under /api
+| Mozone HMS API — every route lives under /api
 |--------------------------------------------------------------------------
 | Request flow:  routes → middleware (json · auth · access) → controller → model → presenter → JSON envelope
 |
@@ -18,7 +30,7 @@ use Illuminate\Support\Facades\Route;
 */
 
 // ---------------------------------------------------------------- public
-Route::get('ping', fn () => ['app' => config('app.name'), 'status' => 'ok', 'time' => now()->toIso8601String()]);
+Route::get('ping', fn() => ['app' => config('app.name'), 'status' => 'ok', 'time' => now()->toIso8601String()]);
 Route::get('auth/options', [AuthController::class, 'options']);
 Route::post('auth/login', [AuthController::class, 'login'])->middleware('throttle:10,1');
 Route::post('auth/register', [AuthController::class, 'register'])->middleware('throttle:5,1');
@@ -42,6 +54,8 @@ Route::middleware('api.auth')->group(function () {
     // ===== Patients =====
     Route::prefix('patients')->middleware('access:patients,view')->group(function () {
         Route::get('/', [PatientController::class, 'index']);
+        Route::get('stats', [PatientController::class, 'stats']);
+        Route::get('admitted', [PatientController::class, 'admitted']);
         Route::get('{patient}', [PatientController::class, 'show']);
         Route::post('/', [PatientController::class, 'store'])->middleware('access:patients,create');
         Route::put('{patient}', [PatientController::class, 'update'])->middleware('access:patients,edit');
