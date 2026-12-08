@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Patients — Mozone Healthcare</title>
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&display=swap"
       rel="stylesheet"
     />
     <link
@@ -59,8 +59,12 @@
                   ></i>
                 </div>
                 <div class="lb">Total patients</div>
-                <div class="vl">4,821</div>
-                <div class="dl" style="color: var(--green)">↑ 34 this week</div>
+                <div class="vl" id="statTotal">–</div>
+                <div
+                  class="dl"
+                  id="statTotalSub"
+                  style="color: var(--green)"
+                ></div>
               </div>
               <div class="sc">
                 <div class="ic" style="background: var(--green-lt)">
@@ -70,10 +74,12 @@
                   ></i>
                 </div>
                 <div class="lb">Currently admitted</div>
-                <div class="vl">187</div>
-                <div class="dl" style="color: var(--green)">
-                  ↑ 78% occupancy
-                </div>
+                <div class="vl" id="statAdmitted">–</div>
+                <div
+                  class="dl"
+                  id="statAdmittedSub"
+                  style="color: var(--green)"
+                ></div>
               </div>
               <div class="sc">
                 <div class="ic" style="background: var(--amber-lt)">
@@ -83,8 +89,8 @@
                   ></i>
                 </div>
                 <div class="lb">Outpatients today</div>
-                <div class="vl">97</div>
-                <div class="dl">63 appointments</div>
+                <div class="vl" id="statOut">–</div>
+                <div class="dl" id="statOutSub"></div>
               </div>
               <div class="sc">
                 <div class="ic" style="background: var(--red-lt)">
@@ -94,14 +100,28 @@
                   ></i>
                 </div>
                 <div class="lb">New registrations</div>
-                <div class="vl">12</div>
-                <div class="dl" style="color: var(--green)">↑ today</div>
+                <div class="vl" id="statNew">–</div>
+                <div
+                  class="dl"
+                  id="statNewSub"
+                  style="color: var(--green)"
+                ></div>
               </div>
             </div>
+
+            <div class="sample-banner" hidden>
+              <i class="ti ti-info-circle"></i>
+              <span
+                ><strong>Sample data.</strong> These rows are placeholders so
+                you can see the layout. They disappear automatically once you
+                register your first patient.</span
+              >
+            </div>
+
             <div class="toolbar">
               <div class="srch">
-                <i class="ti ti-search"></i
-                ><input
+                <i class="ti ti-search"></i>
+                <input
                   type="text"
                   placeholder="Search by name, ID, phone..."
                   id="searchInput"
@@ -114,13 +134,6 @@
                 onchange="filterPatients()"
               >
                 <option value="">All departments</option>
-                <option>Cardiology</option>
-                <option>General Medicine</option>
-                <option>Orthopaedics</option>
-                <option>Maternity</option>
-                <option>Paediatrics</option>
-                <option>ICU</option>
-                <option>Neurology</option>
               </select>
               <select
                 class="filter"
@@ -144,7 +157,7 @@
                     <th>Gender</th>
                     <th>Department</th>
                     <th>Doctor</th>
-                    <th>Admitted</th>
+                    <th>Registered</th>
                     <th>Status</th>
                     <th>Actions</th>
                   </tr>
@@ -169,19 +182,27 @@
               <div class="form-grid" style="margin-bottom: 14px">
                 <div class="fg">
                   <label>First name *</label
-                  ><input type="text" placeholder="e.g. Amira" />
+                  ><input
+                    type="text"
+                    name="first_name"
+                    placeholder="e.g. Amira"
+                  />
                 </div>
                 <div class="fg">
                   <label>Last name *</label
-                  ><input type="text" placeholder="e.g. Khalil" />
+                  ><input
+                    type="text"
+                    name="last_name"
+                    placeholder="e.g. Khalil"
+                  />
                 </div>
                 <div class="fg">
-                  <label>Date of birth *</label><input type="date" />
+                  <label>Date of birth *</label><input type="date" name="dob" />
                 </div>
                 <div class="fg">
-                  <label>Gender *</label
-                  ><select>
-                    <option>Select gender</option>
+                  <label>Gender *</label>
+                  <select name="gender">
+                    <option value="">Select gender</option>
                     <option>Male</option>
                     <option>Female</option>
                     <option>Other</option>
@@ -189,12 +210,16 @@
                 </div>
                 <div class="fg">
                   <label>National ID / Passport</label
-                  ><input type="text" placeholder="ID number" />
+                  ><input
+                    type="text"
+                    name="national_id"
+                    placeholder="ID number"
+                  />
                 </div>
                 <div class="fg">
-                  <label>Blood group</label
-                  ><select>
-                    <option>Unknown</option>
+                  <label>Blood group</label>
+                  <select name="blood_group">
+                    <option value="">Unknown</option>
                     <option>A+</option>
                     <option>A-</option>
                     <option>B+</option>
@@ -210,26 +235,43 @@
               <div class="form-grid" style="margin-bottom: 14px">
                 <div class="fg">
                   <label>Phone number *</label
-                  ><input type="tel" placeholder="+31 6 1234 5678" />
+                  ><input
+                    type="tel"
+                    name="phone"
+                    placeholder="+254 7XX XXX XXX"
+                  />
                 </div>
                 <div class="fg">
                   <label>Email address</label
-                  ><input type="email" placeholder="patient@email.com" />
+                  ><input
+                    type="email"
+                    name="email"
+                    placeholder="patient@email.com"
+                  />
                 </div>
                 <div class="fg" style="grid-column: span 2">
                   <label>Home address</label
-                  ><input type="text" placeholder="Street, city, postal code" />
+                  ><input
+                    type="text"
+                    name="address"
+                    placeholder="Street, city, postal code"
+                  />
                 </div>
               </div>
               <div class="sec-label">Emergency contact</div>
               <div class="form-grid">
                 <div class="fg">
                   <label>Contact name *</label
-                  ><input type="text" placeholder="Full name" />
+                  ><input
+                    type="text"
+                    name="emergency_name"
+                    placeholder="Full name"
+                  />
                 </div>
                 <div class="fg">
-                  <label>Relationship</label
-                  ><select>
+                  <label>Relationship</label>
+                  <select name="emergency_relationship">
+                    <option value="">Select relationship</option>
                     <option>Spouse</option>
                     <option>Parent</option>
                     <option>Sibling</option>
@@ -239,14 +281,23 @@
                 </div>
                 <div class="fg">
                   <label>Contact phone *</label
-                  ><input type="tel" placeholder="+31 6 0000 0000" />
+                  ><input
+                    type="tel"
+                    name="emergency_phone"
+                    placeholder="+254 7XX XXX XXX"
+                  />
                 </div>
                 <div class="fg">
                   <label>Contact email</label
-                  ><input type="email" placeholder="contact@email.com" />
+                  ><input
+                    type="email"
+                    name="emergency_email"
+                    placeholder="contact@email.com"
+                  />
                 </div>
               </div>
             </div>
+
             <div class="card">
               <div class="card-hd">
                 <h3>
@@ -259,33 +310,20 @@
               </div>
               <div class="form-grid" style="margin-bottom: 14px">
                 <div class="fg">
-                  <label>Department *</label
-                  ><select>
-                    <option>Select department</option>
-                    <option>General Medicine</option>
-                    <option>Cardiology</option>
-                    <option>Orthopaedics</option>
-                    <option>Maternity</option>
-                    <option>Paediatrics</option>
-                    <option>ICU</option>
-                    <option>Neurology</option>
+                  <label>Department *</label>
+                  <select id="regDept" name="department_id">
+                    <option value="">Select department</option>
                   </select>
                 </div>
                 <div class="fg">
-                  <label>Assigned doctor *</label
-                  ><select>
-                    <option>Select doctor</option>
-                    <option>Dr. Mensah — Cardiology</option>
-                    <option>Dr. Okafor — ICU</option>
-                    <option>Dr. Nair — Orthopaedics</option>
-                    <option>Dr. Kowalski — Maternity</option>
-                    <option>Dr. Pham — General Med.</option>
-                    <option>Dr. Adeyemi — Neurology</option>
+                  <label>Assigned doctor *</label>
+                  <select id="regDoctor" name="doctor_id">
+                    <option value="">Select doctor</option>
                   </select>
                 </div>
                 <div class="fg">
-                  <label>Visit type *</label
-                  ><select>
+                  <label>Visit type *</label>
+                  <select name="visit_type">
                     <option>Outpatient</option>
                     <option>Inpatient (Admission)</option>
                     <option>Emergency</option>
@@ -294,38 +332,54 @@
                 </div>
                 <div class="fg">
                   <label>Insurance provider</label
-                  ><input type="text" placeholder="e.g. Zilveren Kruis" />
+                  ><input
+                    type="text"
+                    name="insurance_provider"
+                    placeholder="e.g. SHA, Jubilee, AAR"
+                  />
                 </div>
                 <div class="fg">
                   <label>Insurance number</label
-                  ><input type="text" placeholder="Policy number" />
+                  ><input
+                    type="text"
+                    name="insurance_number"
+                    placeholder="Policy number"
+                  />
                 </div>
                 <div class="fg">
                   <label>Allergies</label
-                  ><input type="text" placeholder="e.g. Penicillin, Peanuts" />
+                  ><input
+                    type="text"
+                    name="allergies"
+                    placeholder="e.g. Penicillin, Peanuts"
+                  />
                 </div>
               </div>
               <div class="form-grid" style="grid-template-columns: 1fr">
                 <div class="fg">
-                  <label>Chief complaint / reason for visit *</label
-                  ><textarea
+                  <label>Chief complaint / reason for visit *</label>
+                  <textarea
+                    name="chief_complaint"
                     placeholder="Describe the patient's main complaint..."
                   ></textarea>
                 </div>
                 <div class="fg">
-                  <label>Past medical history</label
-                  ><textarea
+                  <label>Past medical history</label>
+                  <textarea
+                    name="medical_history"
                     placeholder="Previous diagnoses, surgeries, chronic conditions..."
                   ></textarea>
                 </div>
                 <div class="fg">
-                  <label>Current medications</label
-                  ><textarea
+                  <label>Current medications</label>
+                  <textarea
+                    name="current_medications"
                     placeholder="List any medications currently being taken..."
                   ></textarea>
                 </div>
               </div>
             </div>
+
             <div class="card">
               <div class="card-hd">
                 <h3>
@@ -339,255 +393,69 @@
               <div class="form-grid three">
                 <div class="fg">
                   <label>Blood pressure (mmHg)</label
-                  ><input type="text" placeholder="e.g. 120/80" />
+                  ><input
+                    type="text"
+                    name="blood_pressure"
+                    placeholder="e.g. 120/80"
+                  />
                 </div>
                 <div class="fg">
                   <label>Heart rate (bpm)</label
-                  ><input type="number" placeholder="e.g. 72" />
+                  ><input
+                    type="number"
+                    name="heart_rate"
+                    placeholder="e.g. 72"
+                  />
                 </div>
                 <div class="fg">
                   <label>Temperature (°C)</label
-                  ><input type="number" placeholder="e.g. 36.6" step="0.1" />
+                  ><input
+                    type="number"
+                    name="temperature"
+                    placeholder="e.g. 36.6"
+                    step="0.1"
+                  />
                 </div>
                 <div class="fg">
                   <label>Weight (kg)</label
-                  ><input type="number" placeholder="e.g. 70" />
+                  ><input
+                    type="number"
+                    name="weight"
+                    placeholder="e.g. 70"
+                    step="0.1"
+                  />
                 </div>
                 <div class="fg">
                   <label>Height (cm)</label
-                  ><input type="number" placeholder="e.g. 170" />
+                  ><input
+                    type="number"
+                    name="height"
+                    placeholder="e.g. 170"
+                    step="0.1"
+                  />
                 </div>
                 <div class="fg">
                   <label>O₂ saturation (%)</label
-                  ><input type="number" placeholder="e.g. 98" />
+                  ><input type="number" name="spo2" placeholder="e.g. 98" />
                 </div>
               </div>
             </div>
             <div class="action-row">
               <button class="btn" onclick="switchTab('records')">Cancel</button>
-              <button class="btn primary" onclick="registerPatient()">
+              <button class="btn primary" onclick="registerPatient(this)">
                 <i class="ti ti-check"></i> Register patient
               </button>
             </div>
           </div>
 
-          <!-- PROFILE -->
+          <!-- PROFILE (built by patients.js) -->
           <div class="section" id="sec-profile">
-            <div class="card">
-              <div class="profile-hd">
-                <div
-                  class="profile-av"
-                  style="background: var(--accent-lt); color: var(--accent)"
-                >
-                  AK
-                </div>
-                <div style="flex: 1">
-                  <div style="font-size: 15px; font-weight: 600">
-                    Amira Khalil
-                  </div>
-                  <div
-                    style="
-                      font-size: 12px;
-                      color: var(--muted);
-                      margin-top: 2px;
-                    "
-                  >
-                    #P-10041 &nbsp;·&nbsp; Female, 34 yrs &nbsp;·&nbsp; Blood
-                    group: O+
-                  </div>
-                  <div style="margin-top: 6px; display: flex; gap: 6px">
-                    <span class="pill pill-blue">Admitted</span>
-                    <span
-                      class="pill"
-                      style="background: #eeedfe; color: #3c3489"
-                      >Cardiology</span
-                    >
-                    <span
-                      class="pill"
-                      style="background: var(--card2); color: var(--muted)"
-                      >Dr. Mensah</span
-                    >
-                  </div>
-                </div>
-                <div style="display: flex; gap: 8px">
-                  <button class="btn"><i class="ti ti-edit"></i> Edit</button>
-                  <button class="btn grn" onclick="switchTab('admit')">
-                    <i class="ti ti-logout"></i> Discharge
-                  </button>
-                </div>
-              </div>
-              <div class="info-grid" style="margin-bottom: 14px">
-                <div class="info-row">
-                  <span class="k">Phone</span
-                  ><span class="v">+31 6 1234 5678</span>
-                </div>
-                <div class="info-row">
-                  <span class="k">Email</span
-                  ><span class="v">a.khalil@email.com</span>
-                </div>
-                <div class="info-row">
-                  <span class="k">Address</span
-                  ><span class="v">Westersingel 42, Rotterdam</span>
-                </div>
-                <div class="info-row">
-                  <span class="k">Emergency contact</span
-                  ><span class="v">Youssef Khalil (Brother)</span>
-                </div>
-                <div class="info-row">
-                  <span class="k">Insurance</span
-                  ><span class="v">Zilveren Kruis — ZK-882341</span>
-                </div>
-                <div class="info-row">
-                  <span class="k">Admitted on</span
-                  ><span class="v">07 May 2026 · Ward B, Bed 14</span>
-                </div>
-              </div>
-            </div>
-            <div class="card">
-              <div class="card-hd">
-                <h3>Current vitals</h3>
-                <span style="font-size: 11px; color: var(--muted)"
-                  >Recorded 07 May 2026, 09:15</span
-                >
-              </div>
-              <div class="vitals-grid">
-                <div class="vital">
-                  <div class="vk">Blood pressure</div>
-                  <div class="vv">128/84</div>
-                  <div class="vu">mmHg</div>
-                </div>
-                <div class="vital">
-                  <div class="vk">Heart rate</div>
-                  <div class="vv">78</div>
-                  <div class="vu">bpm</div>
-                </div>
-                <div class="vital">
-                  <div class="vk">Temperature</div>
-                  <div class="vv">37.1</div>
-                  <div class="vu">°C</div>
-                </div>
-                <div class="vital">
-                  <div class="vk">O₂ saturation</div>
-                  <div class="vv">97</div>
-                  <div class="vu">%</div>
-                </div>
-              </div>
-            </div>
-            <div class="card">
-              <div class="card-hd">
-                <h3>Medical history &amp; visit timeline</h3>
-                <button class="btn" style="font-size: 11px; padding: 4px 10px">
-                  + Add note
-                </button>
-              </div>
-              <div class="timeline">
-                <div class="tl-item">
-                  <div class="tl-dot" style="background: var(--accent)"></div>
-                  <div style="flex: 1">
-                    <div style="display: flex; align-items: center; gap: 8px">
-                      <span class="tl-date">07 May 2026</span
-                      ><span class="tl-title"
-                        >Admitted — chest pain &amp; palpitations</span
-                      ><span class="pill pill-blue" style="margin-left: auto"
-                        >Current</span
-                      >
-                    </div>
-                    <div class="tl-sub">
-                      Assigned to Ward B, Bed 14. ECG ordered. Dr. Mensah
-                      attending.
-                    </div>
-                  </div>
-                </div>
-                <div class="tl-item">
-                  <div class="tl-dot" style="background: var(--green)"></div>
-                  <div style="flex: 1">
-                    <div style="display: flex; align-items: center; gap: 8px">
-                      <span class="tl-date">12 Jan 2026</span
-                      ><span class="tl-title"
-                        >Outpatient — follow-up cardiology</span
-                      ><span class="pill pill-green" style="margin-left: auto"
-                        >Discharged</span
-                      >
-                    </div>
-                    <div class="tl-sub">
-                      BP stable. Medication adjusted — Lisinopril 10mg. Next
-                      review in 3 months.
-                    </div>
-                  </div>
-                </div>
-                <div class="tl-item">
-                  <div class="tl-dot" style="background: var(--amber)"></div>
-                  <div style="flex: 1">
-                    <div style="display: flex; align-items: center; gap: 8px">
-                      <span class="tl-date">04 Oct 2025</span
-                      ><span class="tl-title"
-                        >Admitted — hypertensive episode</span
-                      ><span class="pill pill-green" style="margin-left: auto"
-                        >Discharged</span
-                      >
-                    </div>
-                    <div class="tl-sub">
-                      3-day admission. BP managed with IV medication.
-                    </div>
-                  </div>
-                </div>
-                <div class="tl-item">
-                  <div class="tl-dot" style="background: var(--muted)"></div>
-                  <div style="flex: 1">
-                    <div style="display: flex; align-items: center; gap: 8px">
-                      <span class="tl-date">02 Aug 2023</span
-                      ><span class="tl-title">Registration — new patient</span>
-                    </div>
-                    <div class="tl-sub">
-                      Initial visit. Diagnosed with essential hypertension.
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="card">
-              <div class="card-hd">
-                <h3>Active prescriptions</h3>
-                <button class="btn" style="font-size: 11px; padding: 4px 10px">
-                  + Add prescription
-                </button>
-              </div>
-              <table>
-                <thead>
-                  <tr>
-                    <th>Medication</th>
-                    <th>Dosage</th>
-                    <th>Frequency</th>
-                    <th>Prescribed by</th>
-                    <th>Since</th>
-                    <th>Status</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>Lisinopril</td>
-                    <td>10 mg</td>
-                    <td>Once daily</td>
-                    <td>Dr. Mensah</td>
-                    <td>12 Jan 2026</td>
-                    <td><span class="pill pill-green">Active</span></td>
-                  </tr>
-                  <tr>
-                    <td>Atorvastatin</td>
-                    <td>20 mg</td>
-                    <td>Once at night</td>
-                    <td>Dr. Mensah</td>
-                    <td>17 Mar 2024</td>
-                    <td><span class="pill pill-green">Active</span></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+            <div id="profileBody"></div>
           </div>
 
-          <!-- ADMIT/DISCHARGE -->
+          <!-- ADMIT / DISCHARGE -->
           <div class="section" id="sec-admit">
-            <div class="card">
+            <div class="card" id="admitCard">
               <div class="card-hd">
                 <h3>
                   <i
@@ -597,89 +465,61 @@
                   >Admit patient
                 </h3>
               </div>
-              <div class="admit-steps">
-                <div class="step done">
-                  <div class="step-num">
-                    <i class="ti ti-check" style="font-size: 9px"></i>
-                  </div>
-                  Patient registered
-                </div>
-                <span class="step-arrow">›</span>
-                <div class="step cur">
-                  <div class="step-num">2</div>
-                  Bed assignment
-                </div>
-                <span class="step-arrow">›</span>
-                <div class="step">
-                  <div class="step-num">3</div>
-                  Doctor assigned
-                </div>
-                <span class="step-arrow">›</span>
-                <div class="step">
-                  <div class="step-num">4</div>
-                  Confirm admission
-                </div>
-              </div>
+              <div class="admit-steps" id="admitSteps"></div>
               <div class="form-grid" style="margin-bottom: 14px">
                 <div class="fg">
-                  <label>Patient *</label
-                  ><select>
-                    <option>Select patient</option>
-                    <option selected>Amira Khalil — #P-10041</option>
-                    <option>Chen Wei — #P-10040</option>
+                  <label>Patient *</label>
+                  <select id="admitPatient" name="patient_id">
+                    <option value="">Select patient</option>
                   </select>
                 </div>
                 <div class="fg">
-                  <label>Admission type *</label
-                  ><select>
+                  <label>Admission type *</label>
+                  <select name="admission_type">
                     <option>Planned admission</option>
                     <option>Emergency admission</option>
                     <option>Transfer from another ward</option>
                   </select>
                 </div>
                 <div class="fg">
-                  <label>Ward *</label
-                  ><select>
-                    <option>Ward A — General Medicine</option>
-                    <option selected>Ward B — Cardiology</option>
-                    <option>Ward C — Orthopaedics</option>
-                    <option>Ward D — Maternity</option>
-                    <option>ICU</option>
+                  <label>Ward *</label>
+                  <select id="admitWard" name="ward_id">
+                    <option value="">Select ward</option>
                   </select>
                 </div>
                 <div class="fg">
-                  <label>Bed number *</label
-                  ><select>
-                    <option>Bed 14 (available)</option>
-                    <option>Bed 17 (available)</option>
-                    <option>Bed 21 (available)</option>
+                  <label>Bed number *</label>
+                  <select id="admitBed" name="bed_id">
+                    <option value="">Select a ward first</option>
                   </select>
                 </div>
                 <div class="fg">
-                  <label>Attending doctor *</label
-                  ><select>
-                    <option selected>Dr. Mensah — Cardiology</option>
-                    <option>Dr. Okafor — ICU</option>
-                    <option>Dr. Nair — Orthopaedics</option>
+                  <label>Attending doctor</label>
+                  <select id="admitDoctor" name="doctor_id">
+                    <option value="">Select doctor</option>
                   </select>
                 </div>
                 <div class="fg">
-                  <label>Admission date *</label
-                  ><input type="date" value="2026-05-07" />
+                  <label>Admission date &amp; time *</label>
+                  <input type="datetime-local" name="admitted_at" />
                 </div>
                 <div class="fg" style="grid-column: span 2">
-                  <label>Admission notes</label
-                  ><textarea
+                  <label>Admission notes</label>
+                  <textarea
+                    name="notes"
                     placeholder="Reason for admission, initial assessment..."
                   ></textarea>
                 </div>
               </div>
               <div class="action-row">
-                <button class="btn">Cancel</button
-                ><button class="btn primary">Confirm admission</button>
+                <button class="btn" onclick="resetAdmitForm()">Clear</button>
+                <button class="btn primary" onclick="confirmAdmission(this)">
+                  Confirm admission
+                </button>
               </div>
             </div>
-            <div class="card">
+
+            <div class="card" id="dischargeCard">
               <div class="card-hd">
                 <h3>
                   <i
@@ -691,48 +531,58 @@
               </div>
               <div class="form-grid" style="margin-bottom: 14px">
                 <div class="fg">
-                  <label>Patient *</label
-                  ><select>
-                    <option selected>
-                      Amira Khalil — #P-10041 (Ward B, Bed 14)
-                    </option>
-                    <option>Kwame Asante — #P-10037 (Ward A, Bed 3)</option>
+                  <label>Patient *</label>
+                  <select id="dischargePatient" name="admission_id">
+                    <option value="">Select admitted patient</option>
                   </select>
                 </div>
                 <div class="fg">
-                  <label>Discharge date *</label
-                  ><input type="date" value="2026-05-07" />
+                  <label>Discharge date &amp; time *</label>
+                  <input type="datetime-local" name="discharge_date" />
                 </div>
                 <div class="fg">
-                  <label>Discharge type *</label
-                  ><select>
+                  <label>Discharge type *</label>
+                  <select name="discharge_type">
                     <option>Regular discharge — recovered</option>
                     <option>Discharge against medical advice</option>
                     <option>Transfer to another facility</option>
                   </select>
                 </div>
                 <div class="fg">
-                  <label>Follow-up appointment</label><input type="date" />
+                  <label>Follow-up appointment</label>
+                  <input type="date" name="follow_up_date" />
                 </div>
                 <div class="fg" style="grid-column: span 2">
-                  <label>Discharge summary</label
-                  ><textarea
+                  <label>Discharge summary</label>
+                  <textarea
+                    name="discharge_summary"
                     placeholder="Summary of treatment provided, outcome, medications, follow-up instructions..."
                   ></textarea>
                 </div>
               </div>
               <div class="action-row">
-                <button class="btn">Cancel</button
-                ><button class="btn grn">
+                <button class="btn" onclick="resetDischargeForm()">
+                  Clear
+                </button>
+                <button class="btn grn" onclick="confirmDischarge(this)">
                   <i class="ti ti-check"></i> Confirm discharge
                 </button>
               </div>
             </div>
+
             <div class="card">
               <div class="card-hd">
                 <h3>Currently admitted patients</h3>
-                <span style="font-size: 12px; color: var(--muted)"
-                  >187 admitted · 3 ready for discharge</span
+                <span
+                  style="font-size: 12px; color: var(--muted)"
+                  id="admittedCount"
+                ></span>
+              </div>
+              <div class="sample-banner" hidden>
+                <i class="ti ti-info-circle"></i>
+                <span
+                  ><strong>Sample data.</strong> Placeholder rows, replaced by
+                  real admissions as soon as patients exist.</span
                 >
               </div>
               <table>
@@ -747,72 +597,7 @@
                     <th>Action</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <tr>
-                    <td>Amira Khalil #P-10041</td>
-                    <td>Ward B / Bed 14</td>
-                    <td>Dr. Mensah</td>
-                    <td>07 May</td>
-                    <td>0</td>
-                    <td><span class="pill pill-blue">Monitoring</span></td>
-                    <td>
-                      <button
-                        class="btn red"
-                        style="padding: 3px 8px; font-size: 10px"
-                      >
-                        Discharge
-                      </button>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>Fatima Al-Rashid #P-10040</td>
-                    <td>ICU / Bed 2</td>
-                    <td>Dr. Okafor</td>
-                    <td>07 May</td>
-                    <td>0</td>
-                    <td><span class="pill pill-red">Critical</span></td>
-                    <td>
-                      <button
-                        class="btn"
-                        style="padding: 3px 8px; font-size: 10px"
-                      >
-                        View
-                      </button>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>Tom Hargreaves #P-10039</td>
-                    <td>Ward C / Bed 7</td>
-                    <td>Dr. Nair</td>
-                    <td>06 May</td>
-                    <td>1</td>
-                    <td><span class="pill pill-amber">Observation</span></td>
-                    <td>
-                      <button
-                        class="btn red"
-                        style="padding: 3px 8px; font-size: 10px"
-                      >
-                        Discharge
-                      </button>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>Sofia Andersson #P-10038</td>
-                    <td>Ward D / Bed 3</td>
-                    <td>Dr. Kowalski</td>
-                    <td>06 May</td>
-                    <td>1</td>
-                    <td><span class="pill pill-green">Stable</span></td>
-                    <td>
-                      <button
-                        class="btn red"
-                        style="padding: 3px 8px; font-size: 10px"
-                      >
-                        Discharge
-                      </button>
-                    </td>
-                  </tr>
-                </tbody>
+                <tbody id="admittedTable"></tbody>
               </table>
             </div>
           </div>
