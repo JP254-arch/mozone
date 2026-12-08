@@ -24,6 +24,9 @@
       <div class="main">
         <div class="topbar">
           <h2>Wards & Beds</h2>
+          <button class="btn" id="addWardBtn" onclick="addWard()">
+            <i class="ti ti-building-hospital"></i> Add Ward
+          </button>
           <button class="btn" onclick="showTransfer()">
             <i class="ti ti-arrows-transfer-up"></i> Transfer Patient
           </button>
@@ -193,7 +196,7 @@
                     <th>Occupancy</th>
                     <th>Head nurse</th>
                     <th>Attending doctors</th>
-                    <th>Beds</th>
+                    <th>Actions</th>
                   </tr>
                 </thead>
                 <tbody id="wardTable"></tbody>

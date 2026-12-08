@@ -34,6 +34,7 @@
     lookups: { wards: [], doctors: [], patients: [] },
   };
   const canEdit = () => mcCan("wards", "edit");
+  const canManage = () => mcCan("wards", "manage"); // add / edit / delete wards and beds
 
   /* ---------------------------------------------------------------- helpers */
   const barColor = (p) =>
@@ -207,7 +208,12 @@
   function renderBedMap() {
     $("bedMap").innerHTML = state.wards.length
       ? state.wards.map(wardSection).join("")
-      : emptyBox("No wards have been set up yet.");
+      : emptyBox(
+          "No wards have been set up yet." +
+            (canManage()
+              ? " Use the Add Ward button to create the first one."
+              : "")
+        );
   }
 
   $("bedMap").addEventListener("click", function (e) {
@@ -277,12 +283,21 @@
     }
 
     const editable = canEdit();
+    const acts = [];
+    if (editable && b.status === "available")
+      acts.push(
+        '<button class="btn primary" data-bedact="assign">Assign a patient to this bed</button>'
+      );
+    if (canManage())
+      acts.push(
+        '<button class="btn danger" data-bedact="delete">Delete bed</button>'
+      );
     const intro =
       "<p>Current status: <strong>" +
       esc(BED_LABEL[b.status] || b.status) +
       "</strong></p>" +
-      (editable && b.status === "available"
-        ? '<div class="bed-actions"><button class="btn primary" data-bedact="assign">Assign a patient to this bed</button></div>'
+      (acts.length
+        ? '<div class="bed-actions">' + acts.join("") + "</div>"
         : "");
     const m = mcModal({
       title: title,
@@ -317,9 +332,11 @@
         : undefined,
     });
     m.el.addEventListener("click", function (e) {
-      if (!e.target.closest('[data-bedact="assign"]')) return;
+      const t = e.target.closest("[data-bedact]");
+      if (!t) return;
       m.close();
-      assignOnBed(w, b);
+      if (t.dataset.bedact === "assign") assignOnBed(w, b);
+      else deleteBed(w, b);
     });
   }
 
@@ -404,20 +421,42 @@
           '</td><td style="font-size:12px">' +
           (w.doctors.length ? docList(w) : "—") +
           "</td>" +
-          '<td><button class="btn" data-goto="' +
-          esc(w.pk) +
-          '" title="Show beds" style="padding:4px 8px;font-size:10px"><i class="ti ti-eye"></i></button></td></tr>'
+          '<td><div style="display:flex;gap:4px">' +
+          wardBtn("goto", w.pk, "eye", "Show beds") +
+          (canManage()
+            ? wardBtn("edit", w.pk, "edit", "Edit ward") +
+              wardBtn("beds", w.pk, "plus", "Add beds") +
+              wardBtn("delete", w.pk, "trash", "Delete ward")
+            : "") +
+          "</div></td></tr>"
         );
       })
       .join("");
   }
 
+  const wardBtn = (act, pk, icon, title) =>
+    '<button class="btn" data-wact="' +
+    act +
+    '" data-w="' +
+    esc(pk) +
+    '" title="' +
+    title +
+    '" style="padding:4px 8px;font-size:10px"><i class="ti ti-' +
+    icon +
+    '"></i></button>';
+
   $("wardTable").addEventListener("click", function (e) {
-    const b = e.target.closest("[data-goto]");
+    const b = e.target.closest("[data-wact]");
     if (!b) return;
-    switchTab("map");
-    const sec = $("ward-sec-" + b.dataset.goto);
-    if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+    const w = state.wards.find((x) => String(x.pk) === b.dataset.w);
+    if (!w) return;
+    if (b.dataset.wact === "goto") {
+      switchTab("map");
+      const sec = $("ward-sec-" + w.pk);
+      if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else if (b.dataset.wact === "edit") editWard(w);
+    else if (b.dataset.wact === "beds") addBeds(w);
+    else if (b.dataset.wact === "delete") deleteWard(w);
   });
 
   /* ---------------------------------------------------------------- current admissions */
@@ -800,6 +839,162 @@
     $("trHint").textContent = "";
   };
 
+  /* ---------------------------------------------------------------- manage wards and beds (needs the "manage" permission) */
+  function wardFields(w) {
+    const depts = [{ value: "", label: "— None —" }].concat(
+      (state.lookups.departments || []).map((d) => ({
+        value: d.id,
+        label: d.name,
+      }))
+    );
+    return [
+      {
+        name: "name",
+        label: "Ward name",
+        required: true,
+        value: w ? w.name : "",
+        placeholder: "e.g. Ward F",
+      },
+      {
+        name: "department_id",
+        label: "Department",
+        type: "select",
+        options: depts,
+        value: w ? w.department_id || "" : "",
+      },
+      {
+        name: "nurse_in_charge",
+        label: "Head nurse",
+        value: w && w.nurse !== "—" ? w.nurse : "",
+        placeholder: "e.g. Sister Jane Doe",
+      },
+      {
+        name: "color",
+        label: "Ward colour",
+        type: "color",
+        value: (w && w.color) || "#185FA5",
+      },
+    ];
+  }
+
+  window.addWard = function () {
+    mcModal({
+      title: "Add ward",
+      subtitle: "The beds are created together with the ward.",
+      submit: "Create ward",
+      fields: wardFields(null).concat([
+        {
+          name: "total_beds",
+          label: "Number of beds",
+          type: "number",
+          min: 1,
+          value: 10,
+          required: true,
+          help: "You can add more beds later.",
+        },
+      ]),
+      onSubmit: async function (v) {
+        const body = {};
+        Object.keys(v).forEach(function (k) {
+          if (v[k] !== "") body[k] = v[k];
+        });
+        await api.post("/wards", body);
+        mcToast(v.name + " created with " + v.total_beds + " beds.");
+        await loadAll();
+      },
+    });
+  };
+
+  function editWard(w) {
+    mcModal({
+      title: "Edit ward",
+      subtitle: w.name,
+      submit: "Save changes",
+      fields: wardFields(w),
+      onSubmit: async function (v) {
+        await api.put("/wards/" + w.pk, {
+          name: v.name,
+          department_id: v.department_id || null,
+          nurse_in_charge: v.nurse_in_charge || null,
+          color: v.color,
+        });
+        mcToast("Ward updated.");
+        await loadAll();
+      },
+    });
+  }
+
+  function addBeds(w) {
+    mcModal({
+      title: "Add beds",
+      subtitle:
+        w.name +
+        " currently has " +
+        w.total +
+        " bed" +
+        (w.total === 1 ? "" : "s"),
+      submit: "Add beds",
+      fields: [
+        {
+          name: "count",
+          label: "How many beds to add",
+          type: "number",
+          min: 1,
+          value: 1,
+          required: true,
+          help: "New beds continue the numbering and start as available.",
+        },
+      ],
+      onSubmit: async function (v) {
+        await api.post("/wards/" + w.pk + "/beds", {
+          count: parseInt(v.count, 10),
+        });
+        mcToast(v.count + " bed(s) added to " + w.name + ".");
+        await loadAll();
+      },
+    });
+  }
+
+  async function deleteWard(w) {
+    if (
+      !(await mcConfirm(
+        "Delete " +
+          w.name +
+          " and its " +
+          w.total +
+          " bed" +
+          (w.total === 1 ? "" : "s") +
+          "? This cannot be undone.",
+        { title: "Delete ward", confirm: "Delete ward" }
+      ))
+    )
+      return;
+    await mcRun(null, async function () {
+      await api.del("/wards/" + w.pk);
+      mcToast(w.name + " deleted.");
+      await loadAll();
+    });
+  }
+
+  async function deleteBed(w, b) {
+    if (
+      !(await mcConfirm(
+        "Delete bed " +
+          b.number +
+          " from " +
+          w.name +
+          "? This cannot be undone.",
+        { title: "Delete bed", confirm: "Delete bed" }
+      ))
+    )
+      return;
+    await mcRun(null, async function () {
+      await api.del("/beds/" + b.id);
+      mcToast("Bed " + b.number + " deleted from " + w.name + ".");
+      await loadAll();
+    });
+  }
+
   /* ---------------------------------------------------------------- navigation helpers */
   window.showAssign = function () {
     switchTab("assign");
@@ -820,6 +1015,7 @@
     $("bedMap").innerHTML = emptyBox("Loading wards…");
     $("admTable").innerHTML = emptyRow(8, "Loading admissions…");
     setVal("#assignCard [name=admitted_at]", nowLocal());
+    if (!canManage()) $("addWardBtn").style.display = "none";
     if (!canEdit()) {
       ["assignBtn", "transferBtn"].forEach(function (id) {
         $(id).disabled = true;

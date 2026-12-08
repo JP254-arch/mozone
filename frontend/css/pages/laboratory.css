@@ -141,3 +141,38 @@ tr:hover td {
   color:var(--accent);
   font-family:'DM Mono',monospace;
 }
+
+/* rows are no longer clickable, so no pointer cursor on hover */
+tr:hover td { cursor: default; }
+
+/* test picker on the New order form */
+.pick-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+.pick-bar .srch { flex: 1; min-width: 200px; }
+.pick-summary { font-size: 12px; color: var(--muted); margin-left: auto; font-family: 'DM Mono', monospace; }
+.pick-group { margin-bottom: 14px; }
+.pick-cat { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 6px; font-family: 'DM Mono', monospace; }
+.pick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+@media (max-width: 900px) { .pick-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .pick-grid { grid-template-columns: 1fr; } }
+.pick { display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--r); cursor: pointer; font-size: 12px; background: var(--card2); }
+.pick:hover { border-color: var(--accent); }
+.pick input { accent-color: var(--accent); margin-top: 2px; }
+.pick small { display: block; color: var(--muted); font-size: 10px; margin-top: 2px; }
+.muted-note { color: var(--muted); font-size: 12px; padding: 10px 0; }
+
+/* result cards: action buttons */
+.result-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+
+/* enter / edit results modal */
+.rr-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.rr-table th { text-align: left; padding: 4px 6px; font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.rr-table td { padding: 3px 4px; }
+.rr-table input, .rr-table select {
+  width: 100%; padding: 6px 7px; font-size: 12px; border: 1px solid var(--border);
+  border-radius: var(--r); background: var(--card); color: inherit; font-family: inherit;
+}
+
+/* empty state (no results / loading / error) */
+.empty-state { text-align: center; padding: 48px 16px; color: var(--muted); }
+.empty-state i { font-size: 30px; color: var(--accent); }
+.empty-state p { margin: 8px 0 0; font-size: 12px; }
