@@ -1,146 +1,230 @@
 /* MediCore HMS — wards page styles (shared styles live in css/shared.css) */
 .sc .dl {
-  font-size:10px;
-  color:var(--muted);
-  margin-top:3px;
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 3px;
 }
 .legend {
-  display:flex;
-  gap:14px;
-  font-size:11px;
-  margin-bottom:14px;
-  flex-wrap:wrap;
+  display: flex;
+  gap: 14px;
+  font-size: 11px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
 }
 .legend-item {
-  display:flex;
-  align-items:center;
-  gap:5px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
 }
 .legend-dot {
-  width:10px;
-  height:10px;
-  border-radius:3px;
-  flex-shrink:0;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex-shrink: 0;
 }
 .ward-section {
-  margin-bottom:24px;
+  margin-bottom: 24px;
 }
 .ward-header {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  margin-bottom:10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
 }
 .ward-title {
-  font-size:13px;
-  font-weight:600;
+  font-size: 13px;
+  font-weight: 600;
 }
 .ward-meta {
-  font-size:11px;
-  color:var(--muted);
+  font-size: 11px;
+  color: var(--muted);
 }
 .occ-bar {
-  width:160px;
-  height:5px;
-  background:var(--card2);
-  border-radius:3px;
-  overflow:hidden;
-  display:inline-block;
-  vertical-align:middle;
-  margin-left:8px;
+  width: 160px;
+  height: 5px;
+  background: var(--card2);
+  border-radius: 3px;
+  overflow: hidden;
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 8px;
 }
 .occ-fill {
-  height:100%;
-  border-radius:3px;
+  height: 100%;
+  border-radius: 3px;
 }
 .bed-grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(100px,1fr));
-  gap:7px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 7px;
 }
 .bed {
-  border:1px solid var(--border);
-  border-radius:var(--r);
-  padding:9px 7px;
-  cursor:pointer;
-  text-align:center;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 9px 7px;
+  cursor: pointer;
+  text-align: center;
 }
 .bed:hover {
-  border-color:var(--accent);
+  border-color: var(--accent);
 }
 .bed.occupied {
-  background:var(--accent-lt);
-  border-color:var(--accent);
+  background: var(--accent-lt);
+  border-color: var(--accent);
 }
 .bed.critical {
-  background:var(--red-lt);
-  border-color:var(--red);
+  background: var(--red-lt);
+  border-color: var(--red);
 }
 .bed.available {
-  background:var(--green-lt);
-  border-color:#97C459;
+  background: var(--green-lt);
+  border-color: #97c459;
 }
 .bed.reserved {
-  background:var(--amber-lt);
-  border-color:var(--amber);
+  background: var(--amber-lt);
+  border-color: var(--amber);
 }
 .bed.maintenance {
-  background:var(--card2);
-  border-color:var(--hint);
+  background: var(--card2);
+  border-color: var(--hint);
 }
 .bed-num {
-  font-size:11px;
-  font-weight:700;
-  margin-bottom:3px;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 3px;
 }
 .bed-name {
-  font-size:10px;
-  overflow:hidden;
-  text-overflow:ellipsis;
-  white-space:nowrap;
+  font-size: 10px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .bed-detail {
-  font-size:10px;
-  color:var(--muted);
-  margin-top:2px;
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 2px;
 }
 .ward-summary {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:12px;
-  margin-bottom:20px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
 }
 .ws-card {
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:var(--r-lg);
-  padding:14px;
-  box-shadow:var(--shadow);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 14px;
+  box-shadow: var(--shadow);
 }
 .ws-name {
-  font-size:13px;
-  font-weight:600;
-  margin-bottom:3px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 3px;
 }
 .ws-dept {
-  font-size:11px;
-  color:var(--muted);
-  margin-bottom:10px;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 10px;
 }
 .ws-bar {
-  height:5px;
-  background:var(--card2);
-  border-radius:3px;
-  overflow:hidden;
-  margin-bottom:5px;
+  height: 5px;
+  background: var(--card2);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 5px;
 }
 .ws-fill {
-  height:100%;
-  border-radius:3px;
+  height: 100%;
+  border-radius: 3px;
 }
 .ws-nums {
-  display:flex;
-  justify-content:space-between;
-  font-size:11px;
-  color:var(--muted);
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* ---- Append this to css/pages/wards.css ---------------------------------- */
+
+/* six stat cards in one row (total, occupied, available, reserved, maintenance, critical) */
+.stats.six {
+  grid-template-columns: repeat(6, 1fr);
+}
+@media (max-width: 1200px) {
+  .stats.six {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 700px) {
+  .stats.six {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* per-ward sub-stats on the overview cards */
+.ws-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin: 10px 0 8px;
+}
+.ws-grid > div {
+  background: var(--card2);
+  border-radius: 6px;
+  padding: 6px 4px;
+  text-align: center;
+}
+.ws-grid b {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+}
+.ws-grid span {
+  font-size: 10px;
+  color: var(--muted);
+}
+.ws-docs {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 6px;
+  line-height: 1.4;
+}
+
+/* a bed marked occupied that has no open admission (data needs `php artisan hms:sync-beds`) */
+.bed.orphan {
+  border-style: dashed;
+  border-color: var(--red);
+}
+
+/* bed details modal */
+.bed-info {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 6px 10px;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+.bed-info .k {
+  color: var(--muted);
+}
+.bed-actions {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+/* empty state (no wards / loading / error) */
+.empty-state {
+  text-align: center;
+  padding: 48px 16px;
+  color: var(--muted);
+}
+.empty-state i {
+  font-size: 30px;
+  color: var(--accent);
+}
+.empty-state p {
+  margin: 8px 0 0;
+  font-size: 12px;
 }

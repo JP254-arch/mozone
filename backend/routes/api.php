@@ -88,6 +88,8 @@ Route::middleware('api.auth')->group(function () {
     // ===== Wards, beds & admissions =====
     Route::prefix('wards')->middleware('access:wards,view')->group(function () {
         Route::get('/', [WardController::class, 'index']);
+        Route::get('stats', [WardController::class, 'stats']);
+        Route::get('bedmap', [WardController::class, 'bedmap']);
         Route::get('admissions', [WardController::class, 'admissions']);
         Route::post('admissions', [WardController::class, 'admit'])->middleware('access:wards,edit');
         Route::put('admissions/{admission}', [WardController::class, 'updateAdmission'])->middleware('access:wards,edit');

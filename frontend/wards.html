@@ -24,10 +24,10 @@
       <div class="main">
         <div class="topbar">
           <h2>Wards & Beds</h2>
-          <button class="btn" onclick="switchTab('assign')">
+          <button class="btn" onclick="showTransfer()">
             <i class="ti ti-arrows-transfer-up"></i> Transfer Patient
           </button>
-          <button class="btn primary" onclick="switchTab('assign')">
+          <button class="btn primary" onclick="showAssign()">
             <i class="ti ti-plus"></i> Assign Bed
           </button>
           <div id="mc-topbar-controls"></div>
@@ -51,7 +51,8 @@
               Assign / Transfer
             </div>
           </div>
-          <div class="stats">
+
+          <div class="stats six">
             <div class="sc">
               <div class="ic" style="background: var(--accent-lt)">
                 <i
@@ -60,19 +61,19 @@
                 ></i>
               </div>
               <div class="lb">Total beds</div>
-              <div class="vl">240</div>
-              <div class="dl">across 6 wards</div>
+              <div class="vl" id="statTotal">–</div>
+              <div class="dl" id="statTotalSub"></div>
             </div>
             <div class="sc">
-              <div class="ic" style="background: var(--red-lt)">
+              <div class="ic" style="background: var(--accent-lt)">
                 <i
-                  class="ti ti-heart-rate-monitor"
-                  style="color: var(--red); font-size: 15px"
+                  class="ti ti-user-check"
+                  style="color: var(--accent); font-size: 15px"
                 ></i>
               </div>
               <div class="lb">Occupied</div>
-              <div class="vl">187</div>
-              <div class="dl">78% occupancy</div>
+              <div class="vl" id="statOccupied">–</div>
+              <div class="dl" id="statOccupiedSub"></div>
             </div>
             <div class="sc">
               <div class="ic" style="background: var(--green-lt)">
@@ -82,19 +83,41 @@
                 ></i>
               </div>
               <div class="lb">Available</div>
-              <div class="vl">43</div>
+              <div class="vl" id="statAvailable">–</div>
               <div class="dl">ready for admission</div>
             </div>
             <div class="sc">
               <div class="ic" style="background: var(--amber-lt)">
                 <i
-                  class="ti ti-tool"
+                  class="ti ti-bookmark"
                   style="color: var(--amber); font-size: 15px"
                 ></i>
               </div>
+              <div class="lb">Reserved</div>
+              <div class="vl" id="statReserved">–</div>
+              <div class="dl">held, not occupied</div>
+            </div>
+            <div class="sc">
+              <div class="ic" style="background: var(--card2)">
+                <i
+                  class="ti ti-tool"
+                  style="color: var(--muted); font-size: 15px"
+                ></i>
+              </div>
               <div class="lb">Maintenance</div>
-              <div class="vl">10</div>
+              <div class="vl" id="statMaint">–</div>
               <div class="dl">out of service</div>
+            </div>
+            <div class="sc">
+              <div class="ic" style="background: var(--red-lt)">
+                <i
+                  class="ti ti-heart-rate-monitor"
+                  style="color: var(--red); font-size: 15px"
+                ></i>
+              </div>
+              <div class="lb">Critical</div>
+              <div class="vl" id="statCritical">–</div>
+              <div class="dl">occupied by critical patients</div>
             </div>
           </div>
 
@@ -161,12 +184,16 @@
                   <tr>
                     <th>Ward</th>
                     <th>Department</th>
-                    <th>Total beds</th>
+                    <th>Total</th>
                     <th>Occupied</th>
                     <th>Available</th>
+                    <th>Reserved</th>
+                    <th>Maint.</th>
+                    <th>Critical</th>
                     <th>Occupancy</th>
                     <th>Head nurse</th>
-                    <th>Actions</th>
+                    <th>Attending doctors</th>
+                    <th>Beds</th>
                   </tr>
                 </thead>
                 <tbody id="wardTable"></tbody>
@@ -178,8 +205,8 @@
           <div class="section" id="sec-admissions">
             <div class="toolbar">
               <div class="srch">
-                <i class="ti ti-search"></i
-                ><input
+                <i class="ti ti-search"></i>
+                <input
                   type="text"
                   id="admSearch"
                   placeholder="Search patient, bed, doctor..."
@@ -192,12 +219,6 @@
                 onchange="filterAdmissions()"
               >
                 <option value="">All wards</option>
-                <option>Ward A</option>
-                <option>Ward B</option>
-                <option>Ward C</option>
-                <option>Ward D</option>
-                <option>Ward E</option>
-                <option>ICU</option>
               </select>
             </div>
             <div class="tbl-wrap">
@@ -219,9 +240,9 @@
             </div>
           </div>
 
-          <!-- ASSIGN -->
+          <!-- ASSIGN / TRANSFER -->
           <div class="section" id="sec-assign">
-            <div class="form-card">
+            <div class="form-card" id="assignCard">
               <h3>
                 <i
                   class="ti ti-bed"
@@ -231,64 +252,73 @@
               </h3>
               <div class="form-grid">
                 <div class="fg">
-                  <label>Patient *</label
-                  ><select>
-                    <option>Select patient</option>
-                    <option>Amira Khalil — #P-10041</option>
-                    <option>New admission</option>
+                  <label>Patient *</label>
+                  <select id="asPatient" name="patient_id">
+                    <option value="">Select patient</option>
                   </select>
                 </div>
                 <div class="fg">
-                  <label>Ward *</label
-                  ><select id="wardSelect" onchange="updateBeds()">
-                    <option>Select ward</option>
-                    <option>Ward A — General Medicine</option>
-                    <option>Ward B — Cardiology</option>
-                    <option>Ward C — Orthopaedics</option>
-                    <option>Ward D — Maternity</option>
-                    <option>Ward E — Paediatrics</option>
-                    <option>ICU</option>
+                  <label>Ward *</label>
+                  <select id="asWard" name="ward_id">
+                    <option value="">Select ward</option>
                   </select>
                 </div>
                 <div class="fg">
-                  <label>Available bed *</label
-                  ><select id="bedSelect">
-                    <option>Select ward first</option>
+                  <label>Available bed *</label>
+                  <select id="asBed" name="bed_id">
+                    <option value="">Select a ward first</option>
                   </select>
                 </div>
                 <div class="fg">
-                  <label>Assigned doctor *</label
-                  ><select>
-                    <option>Dr. Mensah — Cardiology</option>
-                    <option>Dr. Okafor — ICU</option>
-                    <option>Dr. Nair — Orthopaedics</option>
-                    <option>Dr. Kowalski — Maternity</option>
-                    <option>Dr. Pham — General Med.</option>
+                  <label>Assigned doctor *</label>
+                  <select id="asDoctor" name="doctor_id">
+                    <option value="">Select doctor</option>
+                  </select>
+                  <div class="fg-help" id="asDoctorHint"></div>
+                </div>
+                <div class="fg">
+                  <label>Admission type</label>
+                  <select name="admission_type">
+                    <option>Planned admission</option>
+                    <option>Emergency admission</option>
+                    <option>Transfer from another ward</option>
                   </select>
                 </div>
                 <div class="fg">
-                  <label>Admission date *</label
-                  ><input type="date" value="2026-05-07" />
+                  <label>Admission date &amp; time *</label>
+                  <input type="datetime-local" name="admitted_at" />
                 </div>
                 <div class="fg">
-                  <label>Expected stay (days)</label
-                  ><input type="number" placeholder="e.g. 3" />
+                  <label>Expected stay (days)</label>
+                  <input
+                    type="number"
+                    name="expected_stay_days"
+                    min="1"
+                    max="365"
+                    placeholder="e.g. 3"
+                  />
                 </div>
                 <div class="fg" style="grid-column: span 2">
-                  <label>Notes</label
-                  ><textarea
+                  <label>Notes</label>
+                  <textarea
+                    name="notes"
                     placeholder="Admission notes or special requirements..."
                   ></textarea>
                 </div>
               </div>
               <div class="action-row">
-                <button class="btn">Cancel</button
-                ><button class="btn primary">
+                <button class="btn" onclick="resetAssign()">Clear</button>
+                <button
+                  class="btn primary"
+                  id="assignBtn"
+                  onclick="assignBed(this)"
+                >
                   <i class="ti ti-check"></i> Assign bed
                 </button>
               </div>
             </div>
-            <div class="form-card">
+
+            <div class="form-card" id="transferCard">
               <h3>
                 <i
                   class="ti ti-arrows-transfer-up"
@@ -298,16 +328,15 @@
               </h3>
               <div class="form-grid">
                 <div class="fg">
-                  <label>Patient to transfer *</label
-                  ><select>
-                    <option>Amira Khalil — Ward B, Bed 14</option>
-                    <option>Fatima Al-Rashid — ICU, Bed 2</option>
-                    <option>Tom Hargreaves — Ward C, Bed 7</option>
+                  <label>Patient to transfer *</label>
+                  <select id="trAdmission" name="admission_id">
+                    <option value="">Select admitted patient</option>
                   </select>
+                  <div class="fg-help" id="trHint"></div>
                 </div>
                 <div class="fg">
-                  <label>Reason for transfer *</label
-                  ><select>
+                  <label>Reason for transfer *</label>
+                  <select name="reason">
                     <option>Change in condition</option>
                     <option>Ward upgrade</option>
                     <option>Doctor request</option>
@@ -315,32 +344,32 @@
                   </select>
                 </div>
                 <div class="fg">
-                  <label>Transfer to ward *</label
-                  ><select>
-                    <option>Ward A — General Medicine</option>
-                    <option>Ward B — Cardiology</option>
-                    <option>Ward C — Orthopaedics</option>
-                    <option>ICU</option>
+                  <label>Transfer to ward *</label>
+                  <select id="trWard" name="ward_id">
+                    <option value="">Select ward</option>
                   </select>
                 </div>
                 <div class="fg">
-                  <label>Transfer to bed *</label
-                  ><select>
-                    <option>Bed 2 (available)</option>
-                    <option>Bed 5 (available)</option>
-                    <option>Bed 11 (available)</option>
+                  <label>Transfer to bed *</label>
+                  <select id="trBed" name="bed_id">
+                    <option value="">Select a ward first</option>
                   </select>
                 </div>
                 <div class="fg" style="grid-column: span 2">
-                  <label>Transfer notes</label
-                  ><textarea
+                  <label>Transfer notes</label>
+                  <textarea
+                    name="notes"
                     placeholder="Clinical reason and notes..."
                   ></textarea>
                 </div>
               </div>
               <div class="action-row">
-                <button class="btn">Cancel</button
-                ><button class="btn success">
+                <button class="btn" onclick="resetTransfer()">Clear</button>
+                <button
+                  class="btn success"
+                  id="transferBtn"
+                  onclick="confirmTransfer(this)"
+                >
                   <i class="ti ti-check"></i> Confirm transfer
                 </button>
               </div>
