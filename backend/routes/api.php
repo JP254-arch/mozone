@@ -109,12 +109,17 @@ Route::middleware('api.auth')->group(function () {
         Route::post('orders', [LabController::class, 'storeOrder'])->middleware('access:laboratory,create');
         Route::put('orders/{order}', [LabController::class, 'updateOrder'])->middleware('access:laboratory,edit');
         Route::post('orders/{order}/result', [LabController::class, 'storeResult'])->middleware('access:laboratory,edit');
+        Route::delete('orders/{order}/result', [LabController::class, 'destroyResult'])->middleware('access:laboratory,delete');
         Route::delete('orders/{order}', [LabController::class, 'destroyOrder'])->middleware('access:laboratory,delete');
         Route::get('results', [LabController::class, 'results']);
         Route::get('catalogue', [LabController::class, 'catalogue']);
-        Route::post('catalogue', [LabController::class, 'storeTest'])->middleware('access:laboratory,manage');
-        Route::put('catalogue/{test}', [LabController::class, 'updateTest'])->middleware('access:laboratory,manage');
-        Route::delete('catalogue/{test}', [LabController::class, 'destroyTest'])->middleware('access:laboratory,manage');
+        Route::post('catalogue', [LabController::class, 'storeTest'])->middleware('access:laboratory,create');
+        Route::put('catalogue/{test}', [LabController::class, 'updateTest'])->middleware('access:laboratory,edit');
+        Route::delete('catalogue/{test}', [LabController::class, 'destroyTest'])->middleware('access:laboratory,delete');
+        Route::get('categories', [LabController::class, 'categories']);
+        Route::post('categories', [LabController::class, 'storeCategory'])->middleware('access:laboratory,create');
+        Route::put('categories/{category}', [LabController::class, 'updateCategory'])->middleware('access:laboratory,edit');
+        Route::delete('categories/{category}', [LabController::class, 'destroyCategory'])->middleware('access:laboratory,delete');
     });
 
     // ===== Pharmacy =====
