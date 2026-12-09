@@ -30,5 +30,5 @@ return [
     'hospital_name' => env('HMS_HOSPITAL_NAME', 'MediCore General Hospital'),
 
     'token_days' => (int) env('HMS_TOKEN_DAYS', 7),
-    'currency'   => env('HMS_CURRENCY', '€'),
+    'currency'   => env('HMS_CURRENCY', 'KES'),
 ];

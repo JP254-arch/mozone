@@ -1,4 +1,4 @@
-/* MediCore HMS — wards page styles (shared styles live in css/shared.css) */
+/* MediCore HMS — wards page */
 .sc .dl {
   font-size: 10px;
   color: var(--muted);
@@ -144,9 +144,6 @@
   font-size: 11px;
   color: var(--muted);
 }
-
-/* ---- Append this to css/pages/wards.css ---------------------------------- */
-
 /* six stat cards in one row (total, occupied, available, reserved, maintenance, critical) */
 .stats.six {
   grid-template-columns: repeat(6, 1fr);

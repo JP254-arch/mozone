@@ -1,4 +1,4 @@
-/* MediCore HMS — patients page styles (shared styles live in css/shared.css) */
+/* MediCore HMS — patients page  */
 .topbar {
   background: var(--card);
   border-bottom: 1px solid var(--border);
@@ -143,6 +143,7 @@ tr:hover td {
   color: var(--hint);
 }
 .timeline {
+
 }
 .tl-item {
   display: flex;
@@ -219,9 +220,7 @@ tr:hover td {
   font-size: 14px;
   margin: 0 2px;
 }
-/* ---- Append this to css/pages/patients.css ----------------------------------
-   Sample (placeholder) data: shown only while the system has no real patients.
-   Looks deliberately different from real data: monospace, italic, light weight, faded, not clickable. */
+
 .is-sample {
   font-family: "DM Mono", ui-monospace, monospace !important;
   font-style: italic;

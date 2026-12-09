@@ -1,4 +1,4 @@
-/* MediCore HMS — appointments page styles (shared styles live in css/shared.css) */
+/* MediCore HMS — appointments page */
 .cal-layout {
   display:grid;
   grid-template-columns:1fr 300px;

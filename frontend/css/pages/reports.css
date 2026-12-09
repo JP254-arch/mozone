@@ -1,4 +1,4 @@
-/* MediCore HMS — reports page styles (shared styles live in css/shared.css) */
+/* MediCore HMS — reports page */
 .kpi-strip {
   display:grid;
   grid-template-columns:repeat(5,1fr);
