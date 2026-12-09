@@ -72,3 +72,62 @@
   padding:4px 10px;
   font-size:11px;
 }
+
+/* low-stock banner at the top: hidden when nothing is low, with clickable medicine chips */
+.alert-banner[hidden] { display: none; }
+.low-text { flex: 1; }
+.low-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+.low-chip {
+  background: var(--card); border: 1px solid rgba(133, 79, 11, .35); color: var(--amber);
+  border-radius: 999px; padding: 3px 10px; font-size: 11px; cursor: pointer; font-family: inherit;
+}
+.low-chip:hover { border-color: var(--amber); }
+.low-more { font-size: 11px; align-self: center; }
+
+/* inventory table */
+.sub-line { font-size: 10px; color: var(--muted); margin-top: 2px; }
+.exp-soon { color: var(--amber); font-weight: 600; }
+.exp-expired { color: var(--red); font-weight: 600; }
+
+/* "+ New category" link beside the category label */
+.link-add { font-size: 11px; margin-left: 6px; color: var(--accent); text-decoration: none; font-weight: 500; }
+.link-add:hover { text-decoration: underline; }
+
+/* prescription cards */
+.rx-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.rx-drug small { color: var(--muted); }
+
+/* dispensing log */
+.date-filter {
+  font-size: 12px; padding: 7px 10px; border: 1px solid var(--border); border-radius: var(--r);
+  background: var(--card); color: var(--text); font-family: 'DM Sans', sans-serif;
+}
+.disp-summary { font-size: 12px; color: var(--muted); margin: 0 0 10px; font-family: 'DM Mono', monospace; }
+
+/* details / prescription modals */
+.info-list { display: grid; grid-template-columns: 130px 1fr; gap: 6px 12px; font-size: 12px; }
+.info-list .k { color: var(--muted); }
+
+/* new / edit prescription and dispense tables inside modals */
+.rx-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.rx-table th { text-align: left; padding: 4px 6px; font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.rx-table td { padding: 3px 4px; vertical-align: middle; }
+.rx-table input, .rx-table select {
+  width: 100%; padding: 6px 7px; font-size: 12px; border: 1px solid var(--border);
+  border-radius: var(--r); background: var(--card); color: inherit; font-family: inherit;
+}
+.rx-table .dl-qty { width: 90px; }
+.rx-note { color: var(--red); font-size: 10px; }
+.xr-note { font-size: 10px; white-space: nowrap; }
+.rx-warn { color: var(--red); font-weight: 600; }
+.rx-stock { color: var(--amber); }
+.rx-allergy {
+  background: var(--red-lt); border: 1px solid var(--red); color: var(--red);
+  border-radius: var(--r); padding: 8px 12px; font-size: 12px; margin-bottom: 12px;
+}
+.rx-allergy[hidden] { display: none; }
+
+/* empty state (no prescriptions / loading / error) */
+.empty-state { text-align: center; padding: 48px 16px; color: var(--muted); }
+.empty-state i { font-size: 30px; color: var(--accent); }
+.empty-state p { margin: 8px 0 0; font-size: 12px; }

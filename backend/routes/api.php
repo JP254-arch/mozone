@@ -124,7 +124,9 @@ Route::middleware('api.auth')->group(function () {
 
     // ===== Pharmacy =====
     Route::prefix('pharmacy')->middleware('access:pharmacy,view')->group(function () {
+        Route::get('stats', [PharmacyController::class, 'stats']);
         Route::get('inventory', [PharmacyController::class, 'inventory']);
+        Route::get('categories', [PharmacyController::class, 'categories']);
         Route::get('low-stock', [PharmacyController::class, 'lowStock']);
         Route::get('prescriptions', [PharmacyController::class, 'prescriptions']);
         Route::get('dispensing', [PharmacyController::class, 'dispensing']);
@@ -135,6 +137,9 @@ Route::middleware('api.auth')->group(function () {
         Route::put('inventory/{medicine}', [PharmacyController::class, 'updateMedicine'])->middleware('access:pharmacy,manage');
         Route::post('inventory/{medicine}/restock', [PharmacyController::class, 'restock'])->middleware('access:pharmacy,manage');
         Route::delete('inventory/{medicine}', [PharmacyController::class, 'destroyMedicine'])->middleware('access:pharmacy,manage');
+        Route::post('categories', [PharmacyController::class, 'storeCategory'])->middleware('access:pharmacy,manage');
+        Route::put('categories/{category}', [PharmacyController::class, 'updateCategory'])->middleware('access:pharmacy,manage');
+        Route::delete('categories/{category}', [PharmacyController::class, 'destroyCategory'])->middleware('access:pharmacy,manage');
     });
 
     // ===== Billing =====
