@@ -17,6 +17,8 @@ class Profession extends Model
 
     /** Starting set, created once when the list is empty. Everything is editable afterwards. */
     public const DEFAULTS = [
+        ['name' => 'Staff', 'title' => null, 'prefix' => 'S', 'treats_patients' => false],
+        ['name' => 'Intern', 'title' => 'Dr.', 'prefix' => 'D', 'treats_patients' => true],
         ['name' => 'Doctor', 'title' => 'Dr.', 'prefix' => 'D', 'treats_patients' => true],
         ['name' => 'Surgeon', 'title' => 'Dr.', 'prefix' => 'D', 'treats_patients' => true],
         ['name' => 'Specialist', 'title' => 'Dr.', 'prefix' => 'D', 'treats_patients' => true],
