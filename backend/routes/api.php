@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\{
     DashboardController,
     DoctorController,
     LabController,
+    LeaveController,
     LookupController,
     PatientController,
     PharmacyController,
@@ -15,6 +16,7 @@ use App\Http\Controllers\Api\{
     WardController
 };
 use Illuminate\Support\Facades\Route;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -76,12 +78,37 @@ Route::middleware('api.auth')->group(function () {
     // ===== Doctors & staff =====
     Route::prefix('doctors')->middleware('access:doctors,view')->group(function () {
         Route::get('/', [DoctorController::class, 'index']);
+        Route::get('stats', [DoctorController::class, 'stats']);
+        Route::get('me', [DoctorController::class, 'me']);
+        Route::get('rota', [DoctorController::class, 'rota']);
         Route::get('schedule', [DoctorController::class, 'schedule']);
         Route::get('availability', [DoctorController::class, 'availability']);
+        Route::get('accounts', [DoctorController::class, 'accounts'])->middleware('access:doctors,manage');
+
+        Route::get('professions', [DoctorController::class, 'professions']);
+        Route::post('professions', [DoctorController::class, 'storeProfession'])->middleware('access:doctors,manage');
+        Route::put('professions/{profession}', [DoctorController::class, 'updateProfession'])->middleware('access:doctors,manage');
+        Route::delete('professions/{profession}', [DoctorController::class, 'destroyProfession'])->middleware('access:doctors,manage');
+
+        Route::get('departments', [DoctorController::class, 'departments']);
+
+        Route::post('departments', [DoctorController::class, 'storeDepartment'])->middleware('access:doctors,manage');
+        Route::put('departments/{department}', [DoctorController::class, 'updateDepartment'])->middleware('access:doctors,manage');
+        Route::delete('departments/{department}', [DoctorController::class, 'destroyDepartment'])->middleware('access:doctors,manage');
+
+        Route::get('leaves', [LeaveController::class, 'index']);
+        Route::get('leaves/balance', [LeaveController::class, 'balance']);
+        Route::post('leaves', [LeaveController::class, 'store']);
+        Route::put('leaves/{leave}', [LeaveController::class, 'update']);
+        Route::post('leaves/{leave}/decision', [LeaveController::class, 'decide']);
+        Route::post('leaves/{leave}/cancel', [LeaveController::class, 'cancel']);
+        Route::delete('leaves/{leave}', [LeaveController::class, 'destroy'])->middleware('access:doctors,manage');
+
         Route::get('{doctor}', [DoctorController::class, 'show']);
         Route::post('/', [DoctorController::class, 'store'])->middleware('access:doctors,create');
         Route::put('{doctor}', [DoctorController::class, 'update'])->middleware('access:doctors,edit');
         Route::put('{doctor}/schedule', [DoctorController::class, 'updateSchedule'])->middleware('access:doctors,edit');
+
         Route::delete('{doctor}', [DoctorController::class, 'destroy'])->middleware('access:doctors,delete');
     });
 

@@ -17,6 +17,7 @@
     <script src="js/config.js"></script>
     <script src="js/api.js"></script>
     <script src="js/shared.js"></script>
+    <script src="js/combo.js"></script>
   </head>
   <body>
     <div class="app">
@@ -27,405 +28,373 @@
           <button class="btn" onclick="switchTab('staff')">
             <i class="ti ti-list"></i> Staff List
           </button>
-          <button class="btn primary" onclick="switchTab('add')">
+          <button class="btn warn" onclick="openLeaveTab()">
+            <i class="ti ti-calendar-off"></i> Leave requests
+            <span class="badge" id="leaveBadge" hidden>0</span>
+          </button>
+          <button class="btn primary" id="topAddBtn" onclick="startAddStaff()">
             <i class="ti ti-plus"></i> Add Staff Member
           </button>
           <div id="mc-topbar-controls"></div>
         </div>
+
         <div class="content">
-          <div class="tabs">
-            <div class="tab on" id="tab-cards" onclick="switchTab('cards')">
-              Staff directory
-            </div>
-            <div class="tab" id="tab-staff" onclick="switchTab('staff')">
-              Staff list
-            </div>
-            <div class="tab" id="tab-schedule" onclick="switchTab('schedule')">
-              Weekly schedule
-            </div>
-            <div class="tab" id="tab-add" onclick="switchTab('add')">
-              Add staff member
-            </div>
-          </div>
+          <!-- pinned: stats + tabs stay in place, only the lists below scroll -->
           <div class="stats">
             <div class="sc">
               <div class="ic" style="background: var(--accent-lt)">
-                <i
-                  class="ti ti-stethoscope"
-                  style="color: var(--accent); font-size: 15px"
-                ></i>
+                <i class="ti ti-stethoscope" style="color: var(--accent); font-size: 15px"></i>
               </div>
               <div class="lb">Total doctors</div>
-              <div class="vl">42</div>
-              <div class="dl">8 departments</div>
+              <div class="vl" id="stDoctors">–</div>
+              <div class="dl" id="stDoctorsSub"></div>
             </div>
             <div class="sc">
               <div class="ic" style="background: var(--teal-lt)">
-                <i
-                  class="ti ti-nurse"
-                  style="color: var(--teal); font-size: 15px"
-                ></i>
+                <i class="ti ti-nurse" style="color: var(--teal); font-size: 15px"></i>
               </div>
-              <div class="lb">Nurses & paramedics</div>
-              <div class="vl">118</div>
-              <div class="dl">3 shifts</div>
+              <div class="lb">Nurses & other staff</div>
+              <div class="vl" id="stOthers">–</div>
+              <div class="dl" id="stOthersSub"></div>
             </div>
             <div class="sc">
               <div class="ic" style="background: var(--green-lt)">
-                <i
-                  class="ti ti-user-check"
-                  style="color: var(--green); font-size: 15px"
-                ></i>
+                <i class="ti ti-user-check" style="color: var(--green); font-size: 15px"></i>
               </div>
               <div class="lb">On duty now</div>
-              <div class="vl">87</div>
-              <div class="dl">of 160 total staff</div>
+              <div class="vl" id="stDuty">–</div>
+              <div class="dl" id="stDutySub"></div>
             </div>
             <div class="sc">
               <div class="ic" style="background: var(--amber-lt)">
-                <i
-                  class="ti ti-calendar-off"
-                  style="color: var(--amber); font-size: 15px"
-                ></i>
+                <i class="ti ti-calendar-off" style="color: var(--amber); font-size: 15px"></i>
               </div>
               <div class="lb">On leave</div>
-              <div class="vl">9</div>
-              <div class="dl">3 on sick leave</div>
+              <div class="vl" id="stLeave">–</div>
+              <div class="dl" id="stLeaveSub"></div>
             </div>
           </div>
 
-          <!-- CARDS -->
+          <div class="tabs">
+            <div class="tab on" id="tab-cards" onclick="switchTab('cards')">Staff directory</div>
+            <div class="tab" id="tab-staff" onclick="switchTab('staff')">Staff list</div>
+            <div class="tab" id="tab-schedule" onclick="switchTab('schedule')">Weekly schedule</div>
+            <div class="tab" id="tab-leave" onclick="openLeaveTab()">Leave</div>
+            <div class="tab" id="tab-profile" onclick="switchTab('profile')">Profile</div>
+            <div class="tab" id="tab-add" onclick="switchTab('add')"><span id="tabAddLabel">Add staff member</span></div>
+            <div class="tab" id="tab-setup" onclick="switchTab('setup')">Setup</div>
+          </div>
+
+          <!-- DIRECTORY -->
           <div class="section on" id="sec-cards">
             <div class="toolbar">
               <div class="srch">
-                <i class="ti ti-search"></i
-                ><input
-                  type="text"
-                  id="cardSearch"
-                  placeholder="Search by name, department, specialty..."
-                  oninput="filterCards()"
-                />
+                <i class="ti ti-search"></i>
+                <input type="text" id="cardSearch" placeholder="Search by name, department, specialty..." oninput="filterCards()" />
               </div>
-              <select
-                class="filter"
-                id="deptCardFilter"
-                onchange="filterCards()"
-              >
-                <option value="">All departments</option>
-                <option>Cardiology</option>
-                <option>ICU</option>
-                <option>Orthopaedics</option>
-                <option>Maternity</option>
-                <option>General Medicine</option>
-                <option>Neurology</option>
-                <option>Paediatrics</option>
+              <select class="filter" id="cardDept" onchange="filterCards()"><option value="">All departments</option></select>
+              <select class="filter" id="cardProf" onchange="filterCards()"><option value="">All professions</option></select>
+              <select class="filter" id="cardStatus" onchange="filterCards()">
+                <option value="">All active staff</option>
+                <option>On Duty</option>
+                <option>On Call</option>
+                <option>Off Duty</option>
+                <option>On Leave</option>
+                <option>Inactive</option>
               </select>
-              <select class="filter" id="roleFilter" onchange="filterCards()">
-                <option value="">All roles</option>
-                <option>Doctor</option>
-                <option>Nurse</option>
-                <option>Surgeon</option>
-                <option>Specialist</option>
+              <select class="filter" id="cardGroup" onchange="filterCards()">
+                <option value="profession">Group by profession</option>
+                <option value="department">Group by department</option>
+                <option value="">No grouping</option>
               </select>
             </div>
-            <div class="staff-grid" id="staffGrid"></div>
+            <div class="scroll-area"><div class="staff-grid" id="staffGrid"></div></div>
+            <div class="pager" id="pagerCards"></div>
           </div>
 
           <!-- LIST -->
           <div class="section" id="sec-staff">
             <div class="toolbar">
               <div class="srch">
-                <i class="ti ti-search"></i
-                ><input
-                  type="text"
-                  id="listSearch"
-                  placeholder="Search staff..."
-                  oninput="filterList()"
-                />
+                <i class="ti ti-search"></i>
+                <input type="text" id="listSearch" placeholder="Search staff..." oninput="filterList()" />
               </div>
-              <select
-                class="filter"
-                id="deptListFilter"
-                onchange="filterList()"
-              >
-                <option value="">All departments</option>
-                <option>Cardiology</option>
-                <option>ICU</option>
-                <option>Orthopaedics</option>
-                <option>Maternity</option>
-                <option>General Medicine</option>
-                <option>Neurology</option>
-                <option>Paediatrics</option>
-              </select>
-              <select
-                class="filter"
-                id="statusListFilter"
-                onchange="filterList()"
-              >
-                <option value="">All statuses</option>
+              <select class="filter" id="listDept" onchange="filterList()"><option value="">All departments</option></select>
+              <select class="filter" id="listProf" onchange="filterList()"><option value="">All professions</option></select>
+              <select class="filter" id="listStatus" onchange="filterList()">
+                <option value="">All active staff</option>
                 <option>On Duty</option>
+                <option>On Call</option>
                 <option>Off Duty</option>
                 <option>On Leave</option>
+                <option>Inactive</option>
               </select>
+              <button class="btn" onclick="printStaffList()"><i class="ti ti-printer"></i> Print list</button>
             </div>
-            <div class="tbl-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Staff ID</th>
-                    <th>Name</th>
-                    <th>Role</th>
-                    <th>Department</th>
-                    <th>Shift</th>
-                    <th>Patients today</th>
-                    <th>Phone</th>
-                    <th>Status</th>
-                    <th>Actions</th>
-                  </tr>
-                </thead>
-                <tbody id="staffTable"></tbody>
-              </table>
+            <div class="scroll-area">
+              <div class="tbl-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Staff ID</th>
+                      <th>Name</th>
+                      <th>Profession</th>
+                      <th>Department</th>
+                      <th>Shift</th>
+                      <th>Patients today</th>
+                      <th>Phone</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="staffTable"></tbody>
+                </table>
+              </div>
             </div>
+            <div class="pager" id="pagerList"></div>
           </div>
 
-          <!-- SCHEDULE -->
+          <!-- WEEKLY SCHEDULE -->
           <div class="section" id="sec-schedule">
-            <div
-              style="
-                margin-bottom: 14px;
-                display: flex;
-                align-items: center;
-                gap: 12px;
-              "
-            >
-              <span style="font-size: 13px; font-weight: 600"
-                >Week of 7–13 May 2026</span
-              >
-              <button class="btn" style="padding: 5px 10px; font-size: 11px">
-                <i class="ti ti-chevron-left"></i> Prev
-              </button>
-              <button class="btn" style="padding: 5px 10px; font-size: 11px">
-                Next <i class="ti ti-chevron-right"></i>
-              </button>
-              <div
-                style="
-                  margin-left: auto;
-                  display: flex;
-                  gap: 12px;
-                  font-size: 11px;
-                  align-items: center;
-                "
-              >
-                <span style="display: flex; align-items: center; gap: 4px"
-                  ><span
-                    style="
-                      width: 10px;
-                      height: 10px;
-                      background: var(--green-lt);
-                      border: 1px solid #97c459;
-                      border-radius: 2px;
-                      display: inline-block;
-                    "
-                  ></span
-                  >On duty</span
-                >
-                <span style="display: flex; align-items: center; gap: 4px"
-                  ><span
-                    style="
-                      width: 10px;
-                      height: 10px;
-                      background: var(--amber-lt);
-                      border: 1px solid var(--amber);
-                      border-radius: 2px;
-                      display: inline-block;
-                    "
-                  ></span
-                  >On call</span
-                >
-                <span style="display: flex; align-items: center; gap: 4px"
-                  ><span
-                    style="
-                      width: 10px;
-                      height: 10px;
-                      background: var(--card2);
-                      border: 1px solid var(--border);
-                      border-radius: 2px;
-                      display: inline-block;
-                    "
-                  ></span
-                  >Off</span
-                >
-                <span style="display: flex; align-items: center; gap: 4px"
-                  ><span
-                    style="
-                      width: 10px;
-                      height: 10px;
-                      background: var(--red-lt);
-                      border: 1px solid var(--red);
-                      border-radius: 2px;
-                      display: inline-block;
-                    "
-                  ></span
-                  >Leave</span
-                >
+            <div class="toolbar">
+              <div class="srch">
+                <i class="ti ti-search"></i>
+                <input type="text" id="schedSearch" placeholder="Search staff..." oninput="filterRota()" />
               </div>
+              <select class="filter" id="schedDept" onchange="filterRota()"><option value="">All departments</option></select>
+              <select class="filter" id="schedProf" onchange="filterRota()"><option value="">All professions</option></select>
+              <button class="btn" style="padding: 5px 10px" onclick="shiftWeek(-1)"><i class="ti ti-chevron-left"></i> Prev</button>
+              <span id="weekLabel" style="font-size: 13px; font-weight: 600; min-width: 150px; text-align: center"></span>
+              <button class="btn" style="padding: 5px 10px" onclick="shiftWeek(1)">Next <i class="ti ti-chevron-right"></i></button>
+              <button class="btn" style="padding: 5px 10px" onclick="shiftWeek(0)">This week</button>
+              <button class="btn" onclick="printRota()"><i class="ti ti-printer"></i> Print</button>
             </div>
-            <div class="schedule-grid" id="scheduleGrid"></div>
+            <div class="legend">
+              <span><i class="lg" style="background: var(--green-lt); border-color: #97c459"></i>On duty</span>
+              <span><i class="lg" style="background: var(--amber-lt); border-color: var(--amber)"></i>On call</span>
+              <span><i class="lg" style="background: var(--card2); border-color: var(--border)"></i>Off</span>
+              <span><i class="lg" style="background: var(--red-lt); border-color: var(--red)"></i>Leave</span>
+              <span><i class="lg dashed"></i>Leave request pending</span>
+              <span class="legend-note">Recurring weekly schedule. Approved leave shows on its dates. Click a row to edit someone's schedule.</span>
+            </div>
+            <div class="scroll-area"><div class="schedule-grid" id="scheduleGrid"></div></div>
+            <div class="pager" id="pagerSched"></div>
           </div>
 
-          <!-- ADD STAFF -->
+          <!-- LEAVE -->
+          <div class="section" id="sec-leave">
+            <div class="leave-summary" id="leaveSummary"></div>
+            <div class="toolbar">
+              <select class="filter" id="leaveScope" onchange="loadLeaves()">
+                <option value="mine">My requests</option>
+              </select>
+              <select class="filter" id="leaveStatus" onchange="filterLeaves()">
+                <option value="">All statuses</option>
+                <option>Pending</option>
+                <option>Approved</option>
+                <option>Denied</option>
+                <option>Revision requested</option>
+                <option>Cancelled</option>
+              </select>
+              <div class="srch">
+                <i class="ti ti-search"></i>
+                <input type="text" id="leaveSearch" placeholder="Search staff, type, ID..." oninput="filterLeaves()" />
+              </div>
+              <button class="btn primary" id="newLeaveBtn" onclick="newLeave()"><i class="ti ti-plus"></i> Request leave</button>
+            </div>
+            <div class="scroll-area">
+              <div class="tbl-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Request</th>
+                      <th>Staff</th>
+                      <th>Type</th>
+                      <th>Dates</th>
+                      <th>Days</th>
+                      <th>Status</th>
+                      <th>Decision / waiting for</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="leaveTable"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="pager" id="pagerLeave"></div>
+          </div>
+
+          <!-- PROFILE -->
+          <div class="section" id="sec-profile">
+            <div class="scroll-area"><div id="profileBody"></div></div>
+          </div>
+
+          <!-- ADD / EDIT STAFF -->
           <div class="section" id="sec-add">
-            <div class="form-card">
-              <h3>
-                <i
-                  class="ti ti-user-plus"
-                  style="margin-right: 6px; color: var(--accent)"
-                ></i
-                >Personal information
-              </h3>
-              <div class="form-grid">
-                <div class="fg">
-                  <label>First name *</label
-                  ><input type="text" placeholder="First name" />
+            <div class="scroll-area">
+              <div id="staffForm">
+                <div class="form-card">
+                  <h3><i class="ti ti-user-plus" style="margin-right: 6px; color: var(--accent)"></i>Personal information</h3>
+                  <div class="form-grid">
+                    <div class="fg"><label>First name *</label><input type="text" name="first_name" placeholder="First name" /></div>
+                    <div class="fg"><label>Last name *</label><input type="text" name="last_name" placeholder="Last name" /></div>
+                    <div class="fg"><label>Date of birth *</label><input type="date" name="dob" /></div>
+                    <div class="fg">
+                      <label>Gender *</label>
+                      <select name="gender">
+                        <option value="">Select gender</option>
+                        <option>Male</option>
+                        <option>Female</option>
+                        <option>Other</option>
+                      </select>
+                    </div>
+                    <div class="fg"><label>Phone *</label><input type="tel" name="phone" placeholder="+254 7XX XXX XXX" /></div>
+                    <div class="fg"><label>Email *</label><input type="email" name="email" placeholder="name@hospital.com" /></div>
+                    <div class="fg" style="grid-column: span 2">
+                      <label>Address</label><input type="text" name="address" placeholder="Home address" />
+                    </div>
+                  </div>
                 </div>
-                <div class="fg">
-                  <label>Last name *</label
-                  ><input type="text" placeholder="Last name" />
+
+                <div class="form-card">
+                  <h3><i class="ti ti-stethoscope" style="margin-right: 6px; color: var(--accent)"></i>Professional details</h3>
+                  <div class="form-grid">
+                    <div class="fg">
+                      <label>Profession * <a href="#" class="link-add" onclick="professionModal(null); return false;">+ New</a>
+                        <a href="#" class="link-add" onclick="switchTab('setup'); return false;">Manage</a></label>
+                      <select id="staffProfession" name="profession"><option value="">Select profession</option></select>
+                    </div>
+                    <div class="fg">
+                      <label>Department * <a href="#" class="link-add" onclick="departmentModal(null); return false;">+ New</a>
+                        <a href="#" class="link-add" onclick="switchTab('setup'); return false;">Manage</a></label>
+                      <select id="staffDept" name="department_id"><option value="">Select department</option></select>
+                    </div>
+                    <div class="fg">
+                      <label>Job title / specialty</label>
+                      <input type="text" name="role" placeholder="e.g. Interventional Cardiologist" />
+                    </div>
+                    <div class="fg">
+                      <label>License number</label>
+                      <input type="text" name="license_number" placeholder="Medical license #" />
+                    </div>
+                    <div class="fg"><label>Qualification</label><input type="text" name="qualification" placeholder="e.g. MBChB, MMed" /></div>
+                    <div class="fg"><label>Years of experience</label><input type="number" name="experience_years" min="0" placeholder="e.g. 12" /></div>
+                    <div class="fg">
+                      <label>Employment type</label>
+                      <select name="employment_type">
+                        <option value="">Not specified</option>
+                        <option>Full-time</option>
+                        <option>Part-time</option>
+                        <option>Locum</option>
+                        <option>Consultant</option>
+                      </select>
+                    </div>
+                    <div class="fg"><label>Start date</label><input type="date" name="start_date" /></div>
+                    <div class="fg">
+                      <label>Annual leave days</label>
+                      <input type="number" name="annual_leave_days" min="0" max="120" placeholder="21 (default)" />
+                    </div>
+                  </div>
+                  <div class="fg" style="margin-top: 12px">
+                    <label>Bio / notes</label>
+                    <textarea name="bio" placeholder="Brief professional biography..."></textarea>
+                  </div>
                 </div>
-                <div class="fg">
-                  <label>Date of birth *</label><input type="date" />
+
+                <div class="form-card">
+                  <h3><i class="ti ti-clock" style="margin-right: 6px; color: var(--accent)"></i>Default shift schedule</h3>
+                  <div class="form-grid three">
+                    <div class="fg">
+                      <label>Shift type</label>
+                      <select name="shift">
+                        <option value="Morning">Morning (07:00–15:00)</option>
+                        <option value="Afternoon">Afternoon (15:00–23:00)</option>
+                        <option value="Night">Night (23:00–07:00)</option>
+                        <option value="Rotating">Rotating (all day)</option>
+                      </select>
+                    </div>
+                    <div class="fg">
+                      <label>Working days</label>
+                      <select name="working_days">
+                        <option value="Mon-Fri">Mon–Fri</option>
+                        <option value="Mon-Sat">Mon–Sat</option>
+                        <option value="Every day">Every day</option>
+                      </select>
+                    </div>
+                    <div class="fg">
+                      <label>Max patients per day</label>
+                      <input type="number" name="max_patients" min="1" max="200" placeholder="e.g. 20" />
+                    </div>
+                  </div>
+                  <div class="form-grid" style="margin-top: 12px" id="editOnly" hidden>
+                    <div class="fg">
+                      <label>Status</label>
+                      <select name="active">
+                        <option value="true">Active</option>
+                        <option value="false">Inactive (kept for the records)</option>
+                      </select>
+                    </div>
+                    <div class="fg">
+                      <label class="mc-check" style="margin-top: 22px">
+                        <input type="checkbox" name="reset_schedule" /> Rebuild the weekly schedule from the shift and working days above
+                      </label>
+                    </div>
+                  </div>
                 </div>
-                <div class="fg">
-                  <label>Gender *</label
-                  ><select>
-                    <option>Male</option>
-                    <option>Female</option>
-                    <option>Other</option>
-                  </select>
+
+                <div class="form-card" id="accountCard" hidden>
+                  <h3><i class="ti ti-key" style="margin-right: 6px; color: var(--accent)"></i>Login account</h3>
+                  <div class="form-grid">
+                    <div class="fg">
+                      <label>Linked login account</label>
+                      <select id="staffAccount" name="user_id"><option value="">Not linked</option></select>
+                      <div class="fg-help">Linking lets this person request leave for themselves and be recognised as a department head.</div>
+                    </div>
+                  </div>
                 </div>
-                <div class="fg">
-                  <label>Phone *</label
-                  ><input type="tel" placeholder="+31 6 ..." />
-                </div>
-                <div class="fg">
-                  <label>Email *</label
-                  ><input type="email" placeholder="doctor@medicore.nl" />
-                </div>
-                <div class="fg" style="grid-column: span 2">
-                  <label>Address</label
-                  ><input type="text" placeholder="Home address" />
-                </div>
+              </div>
+              <div class="action-row">
+                <button class="btn" onclick="cancelStaffForm()">Cancel</button>
+                <button class="btn primary" id="staffSubmitBtn" onclick="submitStaff(this)">
+                  <i class="ti ti-check"></i> <span id="staffSubmitLabel">Add staff member</span>
+                </button>
               </div>
             </div>
-            <div class="form-card">
-              <h3>
-                <i
-                  class="ti ti-stethoscope"
-                  style="margin-right: 6px; color: var(--accent)"
-                ></i
-                >Professional details
-              </h3>
-              <div class="form-grid">
-                <div class="fg">
-                  <label>Role *</label
-                  ><select>
-                    <option>Doctor</option>
-                    <option>Surgeon</option>
-                    <option>Specialist</option>
-                    <option>Nurse</option>
-                    <option>Paramedic</option>
-                    <option>Lab Technician</option>
-                    <option>Pharmacist</option>
-                  </select>
+          </div>
+
+          <!-- SETUP: professions & departments -->
+          <div class="section" id="sec-setup">
+            <div class="scroll-area">
+              <div class="form-card">
+                <div class="card-line">
+                  <h3><i class="ti ti-id-badge-2" style="margin-right: 6px; color: var(--accent)"></i>Professions</h3>
+                  <button class="btn primary" id="addProfBtn" onclick="professionModal(null)"><i class="ti ti-plus"></i> Add profession</button>
                 </div>
-                <div class="fg">
-                  <label>Department *</label
-                  ><select>
-                    <option>Cardiology</option>
-                    <option>General Medicine</option>
-                    <option>ICU</option>
-                    <option>Orthopaedics</option>
-                    <option>Maternity</option>
-                    <option>Paediatrics</option>
-                    <option>Neurology</option>
-                  </select>
-                </div>
-                <div class="fg">
-                  <label>Specialty</label
-                  ><input
-                    type="text"
-                    placeholder="e.g. Interventional Cardiology"
-                  />
-                </div>
-                <div class="fg">
-                  <label>License number *</label
-                  ><input type="text" placeholder="Medical license #" />
-                </div>
-                <div class="fg">
-                  <label>Qualification</label
-                  ><input type="text" placeholder="e.g. MBChB, MRCP, PhD" />
-                </div>
-                <div class="fg">
-                  <label>Years of experience</label
-                  ><input type="number" placeholder="e.g. 12" />
-                </div>
-                <div class="fg">
-                  <label>Employment type</label
-                  ><select>
-                    <option>Full-time</option>
-                    <option>Part-time</option>
-                    <option>Locum</option>
-                    <option>Consultant</option>
-                  </select>
-                </div>
-                <div class="fg">
-                  <label>Start date</label><input type="date" />
+                <div class="hint">A profession marked as a doctor appears in the "choose a doctor" lists of every other module. Its title is put in front of staff names.</div>
+                <div class="tbl-wrap">
+                  <table>
+                    <thead>
+                      <tr><th>Profession</th><th>Title</th><th>ID letter</th><th>Appears as doctor</th><th>Staff</th><th>Actions</th></tr>
+                    </thead>
+                    <tbody id="profTable"></tbody>
+                  </table>
                 </div>
               </div>
-              <div class="fg" style="margin-top: 12px">
-                <label>Bio / notes</label
-                ><textarea
-                  placeholder="Brief professional biography..."
-                ></textarea>
-              </div>
-            </div>
-            <div class="form-card">
-              <h3>
-                <i
-                  class="ti ti-clock"
-                  style="margin-right: 6px; color: var(--accent)"
-                ></i
-                >Default shift schedule
-              </h3>
-              <div class="form-grid three">
-                <div class="fg">
-                  <label>Shift type</label
-                  ><select>
-                    <option>Morning (07:00–15:00)</option>
-                    <option>Afternoon (15:00–23:00)</option>
-                    <option>Night (23:00–07:00)</option>
-                    <option>Custom</option>
-                  </select>
+              <div class="form-card">
+                <div class="card-line">
+                  <h3><i class="ti ti-building-hospital" style="margin-right: 6px; color: var(--accent)"></i>Departments</h3>
+                  <button class="btn primary" id="addDeptBtn" onclick="departmentModal(null)"><i class="ti ti-plus"></i> Add department</button>
                 </div>
-                <div class="fg">
-                  <label>Working days</label
-                  ><select>
-                    <option>Mon–Fri</option>
-                    <option>Mon–Sat</option>
-                    <option>Rotating</option>
-                  </select>
-                </div>
-                <div class="fg">
-                  <label>Max patients/day</label
-                  ><input type="number" placeholder="e.g. 20" />
+                <div class="hint">The department head receives that department's leave requests, together with the administrators.</div>
+                <div class="tbl-wrap">
+                  <table>
+                    <thead>
+                      <tr><th>Department</th><th>Head</th><th>Staff</th><th>Wards</th><th>Beds</th><th>Status</th><th>Actions</th></tr>
+                    </thead>
+                    <tbody id="deptTable"></tbody>
+                  </table>
                 </div>
               </div>
-            </div>
-            <div class="action-row">
-              <button class="btn" onclick="switchTab('cards')">Cancel</button>
-              <button class="btn primary">
-                <i class="ti ti-check"></i> Add staff member
-              </button>
             </div>
           </div>
         </div>

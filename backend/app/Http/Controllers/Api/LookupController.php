@@ -11,10 +11,11 @@ class LookupController extends ApiController
     {
         return [
             'departments' => Department::orderBy('name')->get(['id', 'name']),
-            'doctors' => Doctor::with('department')->orderBy('name')->get()->map(fn ($d) => [
+            // Only active staff whose profession is marked "can be chosen as a doctor" (see Doctors & Staff → Setup).
+            'doctors' => Doctor::clinicians()->map(fn ($d) => [
                 'id' => $d->id, 'name' => $d->name, 'short' => $d->short(), 'department_id' => $d->department_id,
                 'dept' => $d->department?->name, 'label' => $d->short() . ' — ' . ($d->department?->name ?? 'General'),
-            ]),
+            ])->values(),
             'wards' => Ward::with('department')->orderBy('name')->get()->map(fn ($w) => [
                 'id' => $w->id, 'name' => $w->name, 'department_id' => $w->department_id,
                 'label' => $w->name . ' — ' . ($w->department?->name ?? 'General'),
