@@ -467,7 +467,7 @@ class DoctorController extends ApiController
 
     // ====================================================================== departments
 
-    private function departmentView(Department $d): array
+    private function departmentView(object $d): array
     {
         $head = $d->head_id ? Doctor::find($d->head_id) : null;
         return [
@@ -481,7 +481,7 @@ class DoctorController extends ApiController
     public function departments()
     {
         $this->ensureSetup();
-        return Department::orderBy('name')->get()->map(fn ($d) => $this->departmentView($d));
+        return Department::orderBy('name')->get()->map($this->departmentView(...));
     }
 
     private function departmentRules(): array

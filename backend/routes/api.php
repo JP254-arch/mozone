@@ -67,6 +67,10 @@ Route::middleware('api.auth')->group(function () {
     // ===== Appointments =====
     Route::prefix('appointments')->middleware('access:appointments,view')->group(function () {
         Route::get('/', [AppointmentController::class, 'index']);
+        Route::get('patient/{patient}', [AppointmentController::class, 'forPatient']);
+        Route::get('patient', [AppointmentController::class, 'forPatient']);
+        Route::get('doctor/{doctor}', [AppointmentController::class, 'forDoctor']);
+        Route::get('department/{department}', [AppointmentController::class, 'forDepartment']);
         Route::get('stats', [AppointmentController::class, 'stats']);
         Route::get('calendar', [AppointmentController::class, 'calendar']);
         Route::get('availability', [DoctorController::class, 'availability']);
