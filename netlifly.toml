@@ -1,0 +1,19 @@
+# Put this file in the ROOT of the project (D:\Mozone\netlify.toml), next to the "frontend" and "backend" folders.
+# The pages are plain HTML, CSS and JavaScript, so there is nothing to build: Netlify just publishes the frontend folder.
+
+[build]
+  publish = "frontend"
+
+# Opening the bare address goes to the sign-in page (only used when there is no index.html).
+[[redirects]]
+  from = "/"
+  to = "/login.html"
+  status = 302
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
