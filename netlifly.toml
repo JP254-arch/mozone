@@ -1,4 +1,3 @@
-# Put this file in the ROOT of the project (D:\Mozone\netlify.toml), next to the "frontend" and "backend" folders.
 # The pages are plain HTML, CSS and JavaScript, so there is nothing to build: Netlify just publishes the frontend folder.
 
 [build]
