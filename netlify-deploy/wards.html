@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-accent="blue">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wards & Beds — Mozone Healthcare</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/shared.css" />
+    <link rel="stylesheet" href="css/pages/wards.css" />
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/shared.js"></script>
+  </head>
+  <body>
+    <div class="app">
+      <div id="mc-sidebar" data-active="wards"></div>
+      <div class="main">
+        <div class="topbar">
+          <h2>Wards & Beds</h2>
+          <button class="btn" id="addWardBtn" onclick="addWard()">
+            <i class="ti ti-building-hospital"></i> Add Ward
+          </button>
+          <button class="btn" onclick="showTransfer()">
+            <i class="ti ti-arrows-transfer-up"></i> Transfer Patient
+          </button>
+          <button class="btn primary" onclick="showAssign()">
+            <i class="ti ti-plus"></i> Assign Bed
+          </button>
+          <div id="mc-topbar-controls"></div>
+        </div>
+        <div class="content">
+          <div class="tabs">
+            <div class="tab on" id="tab-map" onclick="switchTab('map')">
+              Bed map
+            </div>
+            <div class="tab" id="tab-overview" onclick="switchTab('overview')">
+              Ward overview
+            </div>
+            <div
+              class="tab"
+              id="tab-admissions"
+              onclick="switchTab('admissions')"
+            >
+              Current admissions
+            </div>
+            <div class="tab" id="tab-assign" onclick="switchTab('assign')">
+              Assign / Transfer
+            </div>
+          </div>
+
+          <div class="stats six">
+            <div class="sc">
+              <div class="ic" style="background: var(--accent-lt)">
+                <i
+                  class="ti ti-bed"
+                  style="color: var(--accent); font-size: 15px"
+                ></i>
+              </div>
+              <div class="lb">Total beds</div>
+              <div class="vl" id="statTotal">–</div>
+              <div class="dl" id="statTotalSub"></div>
+            </div>
+            <div class="sc">
+              <div class="ic" style="background: var(--accent-lt)">
+                <i
+                  class="ti ti-user-check"
+                  style="color: var(--accent); font-size: 15px"
+                ></i>
+              </div>
+              <div class="lb">Occupied</div>
+              <div class="vl" id="statOccupied">–</div>
+              <div class="dl" id="statOccupiedSub"></div>
+            </div>
+            <div class="sc">
+              <div class="ic" style="background: var(--green-lt)">
+                <i
+                  class="ti ti-check"
+                  style="color: var(--green); font-size: 15px"
+                ></i>
+              </div>
+              <div class="lb">Available</div>
+              <div class="vl" id="statAvailable">–</div>
+              <div class="dl">ready for admission</div>
+            </div>
+            <div class="sc">
+              <div class="ic" style="background: var(--amber-lt)">
+                <i
+                  class="ti ti-bookmark"
+                  style="color: var(--amber); font-size: 15px"
+                ></i>
+              </div>
+              <div class="lb">Reserved</div>
+              <div class="vl" id="statReserved">–</div>
+              <div class="dl">held, not occupied</div>
+            </div>
+            <div class="sc">
+              <div class="ic" style="background: var(--card2)">
+                <i
+                  class="ti ti-tool"
+                  style="color: var(--muted); font-size: 15px"
+                ></i>
+              </div>
+              <div class="lb">Maintenance</div>
+              <div class="vl" id="statMaint">–</div>
+              <div class="dl">out of service</div>
+            </div>
+            <div class="sc">
+              <div class="ic" style="background: var(--red-lt)">
+                <i
+                  class="ti ti-heart-rate-monitor"
+                  style="color: var(--red); font-size: 15px"
+                ></i>
+              </div>
+              <div class="lb">Critical</div>
+              <div class="vl" id="statCritical">–</div>
+              <div class="dl">occupied by critical patients</div>
+            </div>
+          </div>
+
+          <!-- BED MAP -->
+          <div class="section on" id="sec-map">
+            <div class="legend">
+              <div class="legend-item">
+                <div
+                  class="legend-dot"
+                  style="
+                    background: var(--accent-lt);
+                    border: 1px solid var(--accent);
+                  "
+                ></div>
+                Occupied
+              </div>
+              <div class="legend-item">
+                <div
+                  class="legend-dot"
+                  style="
+                    background: var(--red-lt);
+                    border: 1px solid var(--red);
+                  "
+                ></div>
+                Critical
+              </div>
+              <div class="legend-item">
+                <div
+                  class="legend-dot"
+                  style="background: var(--green-lt); border: 1px solid #97c459"
+                ></div>
+                Available
+              </div>
+              <div class="legend-item">
+                <div
+                  class="legend-dot"
+                  style="
+                    background: var(--amber-lt);
+                    border: 1px solid var(--amber);
+                  "
+                ></div>
+                Reserved
+              </div>
+              <div class="legend-item">
+                <div
+                  class="legend-dot"
+                  style="
+                    background: var(--card2);
+                    border: 1px solid var(--hint);
+                  "
+                ></div>
+                Maintenance
+              </div>
+            </div>
+            <div id="bedMap"></div>
+          </div>
+
+          <!-- WARD OVERVIEW -->
+          <div class="section" id="sec-overview">
+            <div class="ward-summary" id="wardSummary"></div>
+            <div class="tbl-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Ward</th>
+                    <th>Department</th>
+                    <th>Total</th>
+                    <th>Occupied</th>
+                    <th>Available</th>
+                    <th>Reserved</th>
+                    <th>Maint.</th>
+                    <th>Critical</th>
+                    <th>Occupancy</th>
+                    <th>Head nurse</th>
+                    <th>Attending doctors</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="wardTable"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- ADMISSIONS -->
+          <div class="section" id="sec-admissions">
+            <div class="toolbar">
+              <div class="srch">
+                <i class="ti ti-search"></i>
+                <input
+                  type="text"
+                  id="admSearch"
+                  placeholder="Search patient, bed, doctor..."
+                  oninput="filterAdmissions()"
+                />
+              </div>
+              <select
+                class="filter"
+                id="wardFilter"
+                onchange="filterAdmissions()"
+              >
+                <option value="">All wards</option>
+              </select>
+            </div>
+            <div class="tbl-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Patient</th>
+                    <th>Ward / Bed</th>
+                    <th>Department</th>
+                    <th>Doctor</th>
+                    <th>Admitted</th>
+                    <th>Days</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admTable"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- ASSIGN / TRANSFER -->
+          <div class="section" id="sec-assign">
+            <div class="form-card" id="assignCard">
+              <h3>
+                <i
+                  class="ti ti-bed"
+                  style="margin-right: 6px; color: var(--accent)"
+                ></i
+                >Assign bed to patient
+              </h3>
+              <div class="form-grid">
+                <div class="fg">
+                  <label>Patient *</label>
+                  <select id="asPatient" name="patient_id">
+                    <option value="">Select patient</option>
+                  </select>
+                </div>
+                <div class="fg">
+                  <label>Ward *</label>
+                  <select id="asWard" name="ward_id">
+                    <option value="">Select ward</option>
+                  </select>
+                </div>
+                <div class="fg">
+                  <label>Available bed *</label>
+                  <select id="asBed" name="bed_id">
+                    <option value="">Select a ward first</option>
+                  </select>
+                </div>
+                <div class="fg">
+                  <label>Assigned doctor *</label>
+                  <select id="asDoctor" name="doctor_id">
+                    <option value="">Select doctor</option>
+                  </select>
+                  <div class="fg-help" id="asDoctorHint"></div>
+                </div>
+                <div class="fg">
+                  <label>Admission type</label>
+                  <select name="admission_type">
+                    <option>Planned admission</option>
+                    <option>Emergency admission</option>
+                    <option>Transfer from another ward</option>
+                  </select>
+                </div>
+                <div class="fg">
+                  <label>Admission date &amp; time *</label>
+                  <input type="datetime-local" name="admitted_at" />
+                </div>
+                <div class="fg">
+                  <label>Expected stay (days)</label>
+                  <input
+                    type="number"
+                    name="expected_stay_days"
+                    min="1"
+                    max="365"
+                    placeholder="e.g. 3"
+                  />
+                </div>
+                <div class="fg" style="grid-column: span 2">
+                  <label>Notes</label>
+                  <textarea
+                    name="notes"
+                    placeholder="Admission notes or special requirements..."
+                  ></textarea>
+                </div>
+              </div>
+              <div class="action-row">
+                <button class="btn" onclick="resetAssign()">Clear</button>
+                <button
+                  class="btn primary"
+                  id="assignBtn"
+                  onclick="assignBed(this)"
+                >
+                  <i class="ti ti-check"></i> Assign bed
+                </button>
+              </div>
+            </div>
+
+            <div class="form-card" id="transferCard">
+              <h3>
+                <i
+                  class="ti ti-arrows-transfer-up"
+                  style="margin-right: 6px; color: var(--accent)"
+                ></i
+                >Transfer patient
+              </h3>
+              <div class="form-grid">
+                <div class="fg">
+                  <label>Patient to transfer *</label>
+                  <select id="trAdmission" name="admission_id">
+                    <option value="">Select admitted patient</option>
+                  </select>
+                  <div class="fg-help" id="trHint"></div>
+                </div>
+                <div class="fg">
+                  <label>Reason for transfer *</label>
+                  <select name="reason">
+                    <option>Change in condition</option>
+                    <option>Ward upgrade</option>
+                    <option>Doctor request</option>
+                    <option>Bed required for emergency</option>
+                  </select>
+                </div>
+                <div class="fg">
+                  <label>Transfer to ward *</label>
+                  <select id="trWard" name="ward_id">
+                    <option value="">Select ward</option>
+                  </select>
+                </div>
+                <div class="fg">
+                  <label>Transfer to bed *</label>
+                  <select id="trBed" name="bed_id">
+                    <option value="">Select a ward first</option>
+                  </select>
+                </div>
+                <div class="fg" style="grid-column: span 2">
+                  <label>Transfer notes</label>
+                  <textarea
+                    name="notes"
+                    placeholder="Clinical reason and notes..."
+                  ></textarea>
+                </div>
+              </div>
+              <div class="action-row">
+                <button class="btn" onclick="resetTransfer()">Clear</button>
+                <button
+                  class="btn success"
+                  id="transferBtn"
+                  onclick="confirmTransfer(this)"
+                >
+                  <i class="ti ti-check"></i> Confirm transfer
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="js/pages/wards.js"></script>
+  </body>
+</html>

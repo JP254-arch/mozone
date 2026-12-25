@@ -1,0 +1,1 @@
+{"indexes":[{"v":{"$numberInt":"2"},"key":{"_id":{"$numberInt":"1"}},"name":"_id_"}],"uuid":"9a39f7bff24a46a48c3e4ccb9564caa9","collectionName":"insurance_claims","type":"collection"}

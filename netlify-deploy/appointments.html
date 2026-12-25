@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-accent="blue">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Appointments — Mozone Healthcare</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/shared.css" />
+    <link rel="stylesheet" href="css/pages/appointments.css" />
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/shared.js"></script>
+    <script src="js/combo.js"></script>
+  </head>
+  <body>
+    <div class="app">
+      <div id="mc-sidebar" data-active="appointments"></div>
+      <div class="main">
+        <div class="topbar">
+          <h2>Appointments & Scheduling</h2>
+          <button class="btn" onclick="switchTab('list')"><i class="ti ti-list"></i> List view</button>
+          <button class="btn" onclick="openAvailability()"><i class="ti ti-clock"></i> Doctor availability</button>
+          <button class="btn primary" id="topBookBtn" onclick="startBook()"><i class="ti ti-plus"></i> Book appointment</button>
+          <div id="mc-topbar-controls"></div>
+        </div>
+
+        <div class="content">
+          <!-- pinned: stats + tabs stay in place, only the lists below scroll -->
+          <div class="stats">
+            <div class="sc">
+              <div class="ic" style="background: var(--accent-lt)">
+                <i class="ti ti-calendar-stats" style="color: var(--accent); font-size: 16px"></i>
+              </div>
+              <div class="lb">Total appointments</div>
+              <div class="vl" id="stTotal">–</div>
+              <div class="dl" id="stTotalSub"></div>
+            </div>
+            <div class="sc">
+              <div class="ic" style="background: var(--green-lt)">
+                <i class="ti ti-calendar-event" style="color: var(--green); font-size: 16px"></i>
+              </div>
+              <div class="lb">Today's appointments</div>
+              <div class="vl" id="stToday">–</div>
+              <div class="dl" id="stTodaySub"></div>
+            </div>
+            <div class="sc">
+              <div class="ic" style="background: var(--accent-lt)">
+                <i class="ti ti-check" style="color: var(--accent); font-size: 16px"></i>
+              </div>
+              <div class="lb">Confirmed today</div>
+              <div class="vl" id="stConfirmed">–</div>
+              <div class="dl" id="stConfirmedSub"></div>
+            </div>
+            <div class="sc">
+              <div class="ic" style="background: var(--amber-lt)">
+                <i class="ti ti-clock" style="color: var(--amber); font-size: 16px"></i>
+              </div>
+              <div class="lb">Pending confirmation</div>
+              <div class="vl" id="stPending">–</div>
+              <div class="dl" id="stPendingSub"></div>
+            </div>
+          </div>
+
+          <div class="tabs">
+            <div class="tab on" id="tab-calendar" onclick="switchTab('calendar')">Calendar view</div>
+            <div class="tab" id="tab-list" onclick="switchTab('list')">List view</div>
+            <div class="tab" id="tab-book" onclick="switchTab('book')"><span id="bookTabLabel">Book appointment</span></div>
+            <div class="tab" id="tab-availability" onclick="openAvailability()">Doctor availability</div>
+          </div>
+
+          <!-- CALENDAR -->
+          <div class="section on" id="sec-calendar">
+            <div class="toolbar">
+              <button class="cal-nav-btn" onclick="changeMonth(-1)" title="Previous month"><i class="ti ti-chevron-left"></i></button>
+              <h3 id="calTitle" style="font-size: 15px; font-weight: 600; min-width: 140px; text-align: center"></h3>
+              <button class="cal-nav-btn" onclick="changeMonth(1)" title="Next month"><i class="ti ti-chevron-right"></i></button>
+              <button class="btn" onclick="calToday()">Today</button>
+              <select class="filter" id="calDept" onchange="reloadCalendar()"><option value="">All departments</option></select>
+              <select class="filter" id="calDoctor" onchange="reloadCalendar()"><option value="">All doctors</option></select>
+              <div class="cal-legend">
+                <span><i class="lg" style="background: var(--accent-lt); border-color: var(--accent)"></i>Confirmed</span>
+                <span><i class="lg" style="background: var(--amber-lt); border-color: var(--amber)"></i>Pending</span>
+                <span><i class="lg" style="background: var(--red-lt); border-color: var(--red)"></i>Cancelled</span>
+                <span><i class="lg" style="background: var(--card2); border-color: var(--border)"></i>Doctor not available</span>
+              </div>
+            </div>
+            <div class="scroll-area">
+              <div class="cal-layout">
+                <div>
+                  <div class="cal-grid">
+                    <div class="cal-days-header">
+                      <div class="cal-dh">Sun</div>
+                      <div class="cal-dh">Mon</div>
+                      <div class="cal-dh">Tue</div>
+                      <div class="cal-dh">Wed</div>
+                      <div class="cal-dh">Thu</div>
+                      <div class="cal-dh">Fri</div>
+                      <div class="cal-dh">Sat</div>
+                    </div>
+                    <div class="cal-days" id="calGrid"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="panel" id="dayPanel"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- LIST -->
+          <div class="section" id="sec-list">
+            <div class="toolbar">
+              <div class="srch">
+                <i class="ti ti-search"></i>
+                <input type="text" id="listSearch" placeholder="Search patient, doctor, appointment ID..." oninput="filterList()" />
+              </div>
+              <select class="filter" id="listRange" onchange="filterList(true)">
+                <option value="upcoming">Upcoming</option>
+                <option value="today">Today</option>
+                <option value="week">This week</option>
+                <option value="past">Past</option>
+                <option value="all">All</option>
+              </select>
+              <select class="filter" id="listStatus" onchange="filterList(true)">
+                <option value="">All statuses</option>
+                <option>Pending</option>
+                <option>Confirmed</option>
+                <option>In Progress</option>
+                <option>Completed</option>
+                <option>Cancelled</option>
+              </select>
+              <select class="filter" id="listDept" onchange="filterList(true)"><option value="">All departments</option></select>
+              <select class="filter" id="listDoctor" onchange="filterList(true)"><option value="">All doctors</option></select>
+              <input type="date" class="filter" id="listDate" onchange="filterList(true)" title="One specific day" />
+            </div>
+            <div class="scroll-area">
+              <div class="tbl-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Appt. ID</th>
+                      <th>Patient</th>
+                      <th>Doctor</th>
+                      <th>Department</th>
+                      <th>Date & Time</th>
+                      <th>Type</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="apptTable"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="pager" id="pagerList"></div>
+          </div>
+
+          <!-- BOOK / EDIT -->
+          <div class="section" id="sec-book">
+            <div class="scroll-area">
+              <div id="bookForm">
+                <div class="form-card">
+                  <h3><i class="ti ti-users"></i>Patient & doctor details</h3>
+                  <div class="form-grid" style="margin-bottom: 14px">
+                    <div class="fg">
+                      <label>Patient * <span class="fg-note">search by name, ID or phone</span></label>
+                      <div class="pp" id="patientPicker">
+                        <input type="text" id="ppInput" autocomplete="off" placeholder="Start typing a patient name, ID or phone..." />
+                        <div class="pp-list" id="ppList" hidden></div>
+                        <input type="hidden" name="patient_id" id="ppValue" />
+                      </div>
+                      <div class="pp-chosen" id="ppChosen" hidden></div>
+                    </div>
+                    <div class="fg">
+                      <label>Department</label>
+                      <select id="bkDept" name="department_id"><option value="">All departments</option></select>
+                    </div>
+                    <div class="fg">
+                      <label>Doctor *</label>
+                      <select id="bkDoctor" name="doctor_id"><option value="">Select doctor</option></select>
+                    </div>
+                    <div class="fg">
+                      <label>Appointment type *</label>
+                      <select name="type">
+                        <option>Consultation</option>
+                        <option>Follow-up</option>
+                        <option>Procedure</option>
+                        <option>Emergency</option>
+                        <option>Routine check-up</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-card">
+                  <h3><i class="ti ti-clock"></i>Date & time</h3>
+                  <div class="fg" style="margin-bottom: 12px">
+                    <label>Appointment date *</label>
+                    <input type="date" name="date" id="bkDate" style="max-width: 220px" />
+                  </div>
+                  <div class="strip-wrap" id="stripWrap" hidden>
+                    <button class="btn strip-nav" type="button" onclick="shiftStrip(-1)" title="Earlier days"><i class="ti ti-chevron-left"></i></button>
+                    <div class="day-strip" id="dayStrip"></div>
+                    <button class="btn strip-nav" type="button" onclick="shiftStrip(1)" title="Later days"><i class="ti ti-chevron-right"></i></button>
+                  </div>
+                  <div class="slot-banner" id="slotBanner"></div>
+                  <div class="fg">
+                    <label>Time slot *</label>
+                    <div class="slot-grid" id="slotGrid"></div>
+                    <input type="hidden" name="time" id="bkTime" />
+                  </div>
+                  <div class="form-grid" style="margin-top: 12px">
+                    <div class="fg">
+                      <label>Duration</label>
+                      <select name="duration_minutes">
+                        <option value="15">15 minutes</option>
+                        <option value="30" selected>30 minutes</option>
+                        <option value="45">45 minutes</option>
+                        <option value="60">60 minutes</option>
+                        <option value="90">90 minutes</option>
+                      </select>
+                    </div>
+                    <div class="fg">
+                      <label>Status</label>
+                      <select name="status">
+                        <option>Confirmed</option>
+                        <option>Pending</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-card">
+                  <h3><i class="ti ti-notes"></i>Additional information</h3>
+                  <div class="form-grid">
+                    <div class="fg">
+                      <label>Priority</label>
+                      <select name="priority">
+                        <option>Normal</option>
+                        <option>High</option>
+                        <option>Urgent</option>
+                      </select>
+                    </div>
+                    <div class="fg">
+                      <label>Referral source</label>
+                      <select name="referral">
+                        <option value="">Not specified</option>
+                        <option>Walk-in</option>
+                        <option>GP referral</option>
+                        <option>Specialist referral</option>
+                        <option>Emergency</option>
+                      </select>
+                    </div>
+                    <div class="fg">
+                      <label>Room</label>
+                      <input type="text" name="room" placeholder="e.g. Room 101" />
+                    </div>
+                    <div class="fg">
+                      <label>Reason for visit</label>
+                      <input type="text" name="reason" placeholder="Main complaint or purpose" />
+                    </div>
+                    <div class="fg" style="grid-column: span 2">
+                      <label>Notes for doctor</label>
+                      <textarea name="notes" placeholder="Any pre-appointment notes, symptoms, patient requests..."></textarea>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="action-row">
+                <button class="btn" onclick="cancelBook()">Cancel</button>
+                <button class="btn primary" id="bookSubmitBtn" onclick="submitBook(this)">
+                  <i class="ti ti-check"></i> <span id="bookSubmitLabel">Book appointment</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- AVAILABILITY -->
+          <div class="section" id="sec-availability">
+            <div class="toolbar">
+              <div class="srch">
+                <i class="ti ti-search"></i>
+                <input type="text" id="avSearch" placeholder="Search doctor..." oninput="renderAvailability(true)" />
+              </div>
+              <select class="filter" id="avDept" onchange="loadAvailabilityNow()"><option value="">All departments</option></select>
+              <div class="seg">
+                <button class="btn on" id="avDayBtn" onclick="setAvView('day')">Day</button>
+                <button class="btn" id="avWeekBtn" onclick="setAvView('week')">Week</button>
+              </div>
+              <button class="btn" style="padding: 5px 10px" onclick="shiftAv(-1)"><i class="ti ti-chevron-left"></i></button>
+              <input type="date" class="filter" id="avDate" onchange="loadAvailabilityNow()" />
+              <button class="btn" style="padding: 5px 10px" onclick="shiftAv(1)"><i class="ti ti-chevron-right"></i></button>
+              <button class="btn" onclick="avToday()">Today</button>
+              <label class="avwork"><input type="checkbox" id="avOnlyWork" checked onchange="renderAvailability(true)" /> Only doctors at work</label>
+            </div>
+            <div class="av-legend" id="avLegend"></div>
+            <div class="scroll-area"><div id="avBody"></div></div>
+            <div class="pager" id="pagerAvail"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="js/pages/appointments.js"></script>
+  </body>
+</html>

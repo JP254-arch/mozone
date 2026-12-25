@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-accent="blue">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Laboratory — Mozone Healthcare</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/shared.css" />
+    <link rel="stylesheet" href="css/pages/laboratory.css" />
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/shared.js"></script>
+  </head>
+  <body>
+    <div class="app">
+      <div id="mc-sidebar" data-active="laboratory"></div>
+      <div class="main">
+        <div class="topbar">
+          <h2>Laboratory</h2>
+          <button class="btn warn" onclick="switchTab('pending')">
+            <i class="ti ti-clock"></i> Pending (<span id="pendCount">0</span>)
+          </button>
+          <button class="btn success" onclick="switchTab('results')">
+            <i class="ti ti-clipboard-check"></i> Results ready (<span
+              id="readyCount"
+              >0</span
+            >)
+          </button>
+          <button class="btn primary" onclick="switchTab('order')">
+            <i class="ti ti-plus"></i> New Test Order
+          </button>
+          <div id="mc-topbar-controls"></div>
+        </div>
+        <div class="content">
+          <div class="stats">
+            <div class="sc accent">
+              <div class="ic" style="background: var(--accent-lt)">
+                <i
+                  class="ti ti-test-pipe"
+                  style="color: var(--accent); font-size: 15px"
+                ></i>
+              </div>
+              <div class="lb">Tests today</div>
+              <div class="vl" id="stToday">–</div>
+              <div class="dl" id="stTodaySub"></div>
+            </div>
+            <div class="sc amber">
+              <div class="ic" style="background: var(--amber-lt)">
+                <i
+                  class="ti ti-clock"
+                  style="color: var(--amber); font-size: 15px"
+                ></i>
+              </div>
+              <div class="lb">In progress</div>
+              <div class="vl" id="stPending">–</div>
+              <div class="dl" id="stPendingSub"></div>
+            </div>
+            <div class="sc green">
+              <div class="ic" style="background: var(--green-lt)">
+                <i
+                  class="ti ti-clipboard-check"
+                  style="color: var(--green); font-size: 15px"
+                ></i>
+              </div>
+              <div class="lb">Results ready</div>
+              <div class="vl" id="stReady">–</div>
+              <div class="dl">Awaiting delivery</div>
+            </div>
+            <div class="sc red">
+              <div class="ic" style="background: var(--red-lt)">
+                <i
+                  class="ti ti-alert-triangle"
+                  style="color: var(--red); font-size: 15px"
+                ></i>
+              </div>
+              <div class="lb">Critical flags</div>
+              <div class="vl" id="stCritical">–</div>
+              <div class="dl" id="stCriticalSub"></div>
+            </div>
+          </div>
+
+          <div class="tabs">
+            <div class="tab on" id="tab-orders" onclick="switchTab('orders')">
+              All orders
+            </div>
+            <div class="tab" id="tab-pending" onclick="switchTab('pending')">
+              Pending
+            </div>
+            <div class="tab" id="tab-results" onclick="switchTab('results')">
+              Results
+            </div>
+            <div class="tab" id="tab-order" onclick="switchTab('order')">
+              New order
+            </div>
+            <div class="tab" id="tab-tests" onclick="switchTab('tests')">
+              Test catalogue
+            </div>
+            <div
+              class="tab"
+              id="tab-categories"
+              onclick="switchTab('categories')"
+            >
+              Categories
+            </div>
+          </div>
+
+          <!-- ALL ORDERS -->
+          <div class="section on" id="sec-orders">
+            <div class="toolbar">
+              <div class="srch">
+                <i class="ti ti-search"></i>
+                <input
+                  type="text"
+                  placeholder="Search patient, test, doctor, ID..."
+                  id="ordSearch"
+                  oninput="filterOrders()"
+                />
+              </div>
+              <select class="filter" id="typeFilter" onchange="filterOrders()">
+                <option value="">All test types</option>
+              </select>
+              <select
+                class="filter"
+                id="statusFilter"
+                onchange="filterOrders()"
+              >
+                <option value="">All statuses</option>
+                <option>Ordered</option>
+                <option>Sample collected</option>
+                <option>Processing</option>
+                <option>Ready</option>
+                <option>Delivered</option>
+              </select>
+              <select
+                class="filter"
+                id="priorityFilter"
+                onchange="filterOrders()"
+              >
+                <option value="">All priorities</option>
+                <option>Routine</option>
+                <option>Urgent</option>
+                <option>STAT</option>
+              </select>
+            </div>
+            <div class="tbl-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Patient</th>
+                    <th>Test name</th>
+                    <th>Type</th>
+                    <th>Ordered by</th>
+                    <th>Date</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="ordTable"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- PENDING -->
+          <div class="section" id="sec-pending">
+            <div class="tbl-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Patient</th>
+                    <th>Test</th>
+                    <th>Priority</th>
+                    <th>Ordered</th>
+                    <th>Turnaround</th>
+                    <th>Status</th>
+                    <th>Next step</th>
+                  </tr>
+                </thead>
+                <tbody id="pendTable"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- RESULTS -->
+          <div class="section" id="sec-results">
+            <div id="resultsList"></div>
+          </div>
+
+          <!-- NEW ORDER -->
+          <div class="section" id="sec-order">
+            <div id="orderForm">
+              <div class="form-card">
+                <h3>// Patient &amp; request details</h3>
+                <div class="form-grid" style="margin-bottom: 12px">
+                  <div class="fg">
+                    <label>Patient *</label>
+                    <select id="ordPatient" name="patient_id">
+                      <option value="">Select patient</option>
+                    </select>
+                  </div>
+                  <div class="fg">
+                    <label>Requesting doctor *</label>
+                    <select id="ordDoctor" name="doctor_id">
+                      <option value="">Select doctor</option>
+                    </select>
+                  </div>
+                  <div class="fg">
+                    <label>Priority *</label>
+                    <select name="priority">
+                      <option value="Routine">Routine</option>
+                      <option value="Urgent">Urgent</option>
+                      <option value="STAT">STAT (Immediate)</option>
+                    </select>
+                  </div>
+                  <div class="fg">
+                    <label>Sample collection date/time</label>
+                    <input type="datetime-local" name="collected_at" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-card">
+                <h3>// Select tests</h3>
+                <div class="pick-bar">
+                  <div class="srch">
+                    <i class="ti ti-search"></i>
+                    <input
+                      type="text"
+                      id="testSearch"
+                      placeholder="Search tests..."
+                      oninput="filterPicker()"
+                    />
+                  </div>
+                  <button
+                    class="btn"
+                    id="addOrderTestBtn"
+                    type="button"
+                    onclick="addTestFromOrder()"
+                  >
+                    <i class="ti ti-plus"></i> Add new test
+                  </button>
+                  <div class="pick-summary" id="testSummary"></div>
+                </div>
+                <div id="testCheckboxes"></div>
+              </div>
+
+              <div class="form-card">
+                <h3>// Clinical notes</h3>
+                <div class="form-grid">
+                  <div class="fg">
+                    <label>Diagnosis / ICD code</label>
+                    <input
+                      type="text"
+                      name="diagnosis"
+                      placeholder="e.g. I10 — Hypertension"
+                    />
+                  </div>
+                  <div class="fg"></div>
+                  <div class="fg" style="grid-column: span 2">
+                    <label>Clinical notes for lab</label>
+                    <textarea
+                      name="notes"
+                      placeholder="Relevant clinical information, medications, symptoms..."
+                    ></textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="action-row">
+              <button
+                class="btn"
+                onclick="
+                  resetOrder();
+                  switchTab('orders');
+                "
+              >
+                Cancel
+              </button>
+              <button
+                class="btn primary"
+                id="submitOrderBtn"
+                onclick="submitOrder(this)"
+              >
+                <i class="ti ti-send"></i> Submit order
+              </button>
+            </div>
+          </div>
+
+          <!-- TEST CATALOGUE -->
+          <div class="section" id="sec-tests">
+            <div class="toolbar">
+              <div class="srch">
+                <i class="ti ti-search"></i>
+                <input
+                  type="text"
+                  id="catSearch"
+                  placeholder="Search test name..."
+                  oninput="filterCatalogue()"
+                />
+              </div>
+              <select
+                class="filter"
+                id="catFilter"
+                onchange="filterCatalogue()"
+              >
+                <option value="">All categories</option>
+              </select>
+              <button class="btn primary" id="addTestBtn" onclick="addTest()">
+                <i class="ti ti-plus"></i> Add test
+              </button>
+            </div>
+            <div class="tbl-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Test name</th>
+                    <th>Category</th>
+                    <th>Sample type</th>
+                    <th>Turnaround</th>
+                    <th>Reference range</th>
+                    <th>Price (KSh)</th>
+                    <th>Orders</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="catTable"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- CATEGORIES -->
+          <div class="section" id="sec-categories">
+            <div class="toolbar">
+              <div style="flex: 1; font-size: 12px; color: var(--muted)">
+                Categories group the tests in the catalogue. Renaming a category
+                renames it on all of its tests.
+              </div>
+              <button
+                class="btn primary"
+                id="addCategoryBtn"
+                onclick="addCategory()"
+              >
+                <i class="ti ti-plus"></i> Add category
+              </button>
+            </div>
+            <div class="tbl-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Category</th>
+                    <th>Description</th>
+                    <th>Tests</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="categoryTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="js/pages/laboratory.js"></script>
+  </body>
+</html>

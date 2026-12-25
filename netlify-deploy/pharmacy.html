@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-accent="blue">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pharmacy — Mozone Healthcare</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/shared.css" />
+    <link rel="stylesheet" href="css/pages/pharmacy.css" />
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/shared.js"></script>
+  </head>
+  <body>
+    <div class="app">
+      <div id="mc-sidebar" data-active="pharmacy"></div>
+      <div class="main">
+        <div class="topbar">
+          <h2>Pharmacy</h2>
+          <button class="btn warn" onclick="switchTab('lowstock')">
+            <i class="ti ti-alert-triangle"></i> Low Stock (<span id="lowCount">0</span>)
+          </button>
+          <button class="btn" onclick="switchTab('prescriptions')">
+            <i class="ti ti-file-text"></i> Prescriptions (<span id="rxPendingCount">0</span> pending)
+          </button>
+          <button class="btn primary" id="topAddBtn" onclick="startAddMedicine()">
+            <i class="ti ti-plus"></i> Add Medicine
+          </button>
+          <div id="mc-topbar-controls"></div>
+        </div>
+        <div class="content">
+          <div class="alert-banner" id="lowBanner" hidden></div>
+
+          <div class="stats">
+            <div class="sc">
+              <div class="ic" style="background: var(--accent-lt)">
+                <i class="ti ti-pill" style="color: var(--accent); font-size: 15px"></i>
+              </div>
+              <div class="lb">Total medicines</div>
+              <div class="vl" id="stTotal">–</div>
+              <div class="dl" id="stTotalSub"></div>
+            </div>
+            <div class="sc">
+              <div class="ic" style="background: var(--green-lt)">
+                <i class="ti ti-file-text" style="color: var(--green); font-size: 15px"></i>
+              </div>
+              <div class="lb">Prescriptions today</div>
+              <div class="vl" id="stRx">–</div>
+              <div class="dl" id="stRxSub"></div>
+            </div>
+            <div class="sc">
+              <div class="ic" style="background: var(--amber-lt)">
+                <i class="ti ti-alert-circle" style="color: var(--amber); font-size: 15px"></i>
+              </div>
+              <div class="lb">Low stock items</div>
+              <div class="vl" id="stLow">–</div>
+              <div class="dl" id="stLowSub"></div>
+            </div>
+            <div class="sc">
+              <div class="ic" style="background: var(--red-lt)">
+                <i class="ti ti-calendar-x" style="color: var(--red); font-size: 15px"></i>
+              </div>
+              <div class="lb">Expiring soon</div>
+              <div class="vl" id="stExpiring">–</div>
+              <div class="dl" id="stExpiringSub"></div>
+            </div>
+          </div>
+
+          <div class="tabs">
+            <div class="tab on" id="tab-inventory" onclick="switchTab('inventory')">Inventory</div>
+            <div class="tab" id="tab-prescriptions" onclick="switchTab('prescriptions')">Prescriptions</div>
+            <div class="tab" id="tab-dispensing" onclick="switchTab('dispensing')">Dispensing log</div>
+            <div class="tab" id="tab-lowstock" onclick="switchTab('lowstock')">Low stock</div>
+            <div class="tab" id="tab-add" onclick="switchTab('add')">Add medicine</div>
+            <div class="tab" id="tab-categories" onclick="switchTab('categories')">Categories</div>
+          </div>
+
+          <!-- INVENTORY -->
+          <div class="section on" id="sec-inventory">
+            <div class="toolbar">
+              <div class="srch">
+                <i class="ti ti-search"></i>
+                <input type="text" placeholder="Search medicine name, category..." id="invSearch" oninput="filterInventory()" />
+              </div>
+              <select class="filter" id="catFilter" onchange="filterInventory()">
+                <option value="">All categories</option>
+              </select>
+              <select class="filter" id="stockFilter" onchange="filterInventory()">
+                <option value="">All stock levels</option>
+                <option>In Stock</option>
+                <option>Low Stock</option>
+                <option>Out of Stock</option>
+              </select>
+              <select class="filter" id="expiryFilter" onchange="filterInventory()">
+                <option value="">Any expiry</option>
+                <option value="soon">Expiring within 30 days</option>
+                <option value="expired">Expired</option>
+              </select>
+            </div>
+            <div class="tbl-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Medicine</th>
+                    <th>Category</th>
+                    <th>Dosage</th>
+                    <th>Stock</th>
+                    <th>Level</th>
+                    <th>Reorder at</th>
+                    <th>Expiry</th>
+                    <th>Unit price</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="invTable"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- PRESCRIPTIONS -->
+          <div class="section" id="sec-prescriptions">
+            <div class="toolbar">
+              <div class="srch">
+                <i class="ti ti-search"></i>
+                <input type="text" id="rxSearch" placeholder="Search patient, doctor, prescription ID..." oninput="filterRx()" />
+              </div>
+              <select class="filter" id="rxStatus" onchange="filterRx()">
+                <option value="">All statuses</option>
+                <option>Pending</option>
+                <option>Partially dispensed</option>
+                <option>Dispensed</option>
+                <option>Cancelled</option>
+              </select>
+              <button class="btn primary" id="newRxBtn" onclick="newPrescription()">
+                <i class="ti ti-plus"></i> New prescription
+              </button>
+            </div>
+            <div id="rxList"></div>
+          </div>
+
+          <!-- DISPENSING -->
+          <div class="section" id="sec-dispensing">
+            <div class="toolbar">
+              <div class="srch">
+                <i class="ti ti-search"></i>
+                <input type="text" id="dispSearch" placeholder="Search patient, medicine, reference..." oninput="filterDisp()" />
+              </div>
+              <input type="date" id="dispDate" class="date-filter" onchange="filterDisp()" />
+              <button class="btn" onclick="dispToday()">Today</button>
+              <button class="btn" onclick="dispClear()">All dates</button>
+            </div>
+            <div class="disp-summary" id="dispSummary"></div>
+            <div class="tbl-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Ref #</th>
+                    <th>Patient</th>
+                    <th>Medicine</th>
+                    <th>Qty</th>
+                    <th>Dispensed by</th>
+                    <th>Doctor</th>
+                    <th>Date / time</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="dispTable"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- LOW STOCK -->
+          <div class="section" id="sec-lowstock">
+            <div class="tbl-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Medicine</th>
+                    <th>Category</th>
+                    <th>Current stock</th>
+                    <th>Reorder level</th>
+                    <th>Deficit</th>
+                    <th>Suggested order</th>
+                    <th>Supplier</th>
+                    <th>Last restocked</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="lowTable"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- ADD / EDIT MEDICINE -->
+          <div class="section" id="sec-add">
+            <div id="medForm">
+              <div class="form-card">
+                <h3>
+                  <i class="ti ti-pill" style="margin-right: 6px; color: var(--accent)"></i
+                  ><span id="medFormTitle">Medicine details</span>
+                </h3>
+                <div class="form-grid">
+                  <div class="fg">
+                    <label>Medicine name *</label>
+                    <input type="text" name="name" placeholder="e.g. Paracetamol" />
+                  </div>
+                  <div class="fg">
+                    <label>Generic name</label>
+                    <input type="text" name="generic_name" placeholder="e.g. Acetaminophen" />
+                  </div>
+                  <div class="fg">
+                    <label>Category * <a href="#" class="link-add" onclick="addCategoryFromForm(); return false;">+ New category</a></label>
+                    <select id="medCategory" name="category"><option value="">Select category</option></select>
+                  </div>
+                  <div class="fg">
+                    <label>Dosage form *</label>
+                    <select name="dosage_form">
+                      <option value="">Select form</option>
+                      <option>Tablet</option>
+                      <option>Capsule</option>
+                      <option>Syrup</option>
+                      <option>Injection</option>
+                      <option>Cream / Ointment</option>
+                      <option>Inhaler</option>
+                      <option>Drops</option>
+                      <option>Suppository</option>
+                      <option>Other</option>
+                    </select>
+                  </div>
+                  <div class="fg">
+                    <label>Strength / Dosage *</label>
+                    <input type="text" name="strength" placeholder="e.g. 500mg" />
+                  </div>
+                  <div class="fg">
+                    <label>Manufacturer</label>
+                    <input type="text" name="manufacturer" placeholder="Manufacturer name" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-card">
+                <h3>
+                  <i class="ti ti-box" style="margin-right: 6px; color: var(--accent)"></i>Stock &amp; pricing
+                </h3>
+                <div class="form-grid three">
+                  <div class="fg">
+                    <label>Stock (units) *</label>
+                    <input type="number" name="stock" min="0" placeholder="0" />
+                  </div>
+                  <div class="fg">
+                    <label>Reorder level *</label>
+                    <input type="number" name="reorder_level" min="0" placeholder="e.g. 50" />
+                  </div>
+                  <div class="fg">
+                    <label>Maximum stock</label>
+                    <input type="number" name="max_stock" min="0" placeholder="e.g. 500" />
+                  </div>
+                  <div class="fg">
+                    <label>Unit purchase price (KSh) *</label>
+                    <input type="number" name="purchase_price" min="0" placeholder="0.00" step="0.01" />
+                  </div>
+                  <div class="fg">
+                    <label>Unit selling price (KSh) *</label>
+                    <input type="number" name="unit_price" min="0" placeholder="0.00" step="0.01" />
+                  </div>
+                  <div class="fg">
+                    <label>Batch number</label>
+                    <input type="text" name="batch_number" placeholder="e.g. BT-20260312" />
+                  </div>
+                  <div class="fg">
+                    <label>Manufacture date</label>
+                    <input type="date" name="manufactured_on" />
+                  </div>
+                  <div class="fg">
+                    <label>Expiry date *</label>
+                    <input type="date" name="expiry" />
+                  </div>
+                  <div class="fg">
+                    <label>Storage</label>
+                    <select name="storage">
+                      <option value="">Not specified</option>
+                      <option>Room temperature</option>
+                      <option>Refrigerated (2–8°C)</option>
+                      <option>Frozen</option>
+                      <option>Cool &amp; dry</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-card">
+                <h3>
+                  <i class="ti ti-truck" style="margin-right: 6px; color: var(--accent)"></i>Supplier information
+                </h3>
+                <div class="form-grid">
+                  <div class="fg">
+                    <label>Supplier name</label>
+                    <input type="text" name="supplier" placeholder="Supplier / distributor name" />
+                  </div>
+                  <div class="fg">
+                    <label>Supplier contact</label>
+                    <input type="text" name="supplier_contact" placeholder="Phone or email" />
+                  </div>
+                  <div class="fg" style="grid-column: span 2">
+                    <label>Notes</label>
+                    <textarea name="notes" placeholder="Any additional notes..."></textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="action-row">
+              <button class="btn" onclick="cancelMedForm()">Cancel</button>
+              <button class="btn primary" id="medSubmitBtn" onclick="submitMedicine(this)">
+                <i class="ti ti-check"></i> <span id="medSubmitLabel">Add to inventory</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- CATEGORIES -->
+          <div class="section" id="sec-categories">
+            <div class="toolbar">
+              <div style="flex: 1; font-size: 12px; color: var(--muted)">
+                Categories group the medicines in the inventory. Renaming a category renames it on all of its medicines.
+              </div>
+              <button class="btn primary" id="addCategoryBtn" onclick="addCategory()">
+                <i class="ti ti-plus"></i> Add category
+              </button>
+            </div>
+            <div class="tbl-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Category</th>
+                    <th>Description</th>
+                    <th>Medicines</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="categoryTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="js/pages/pharmacy.js"></script>
+  </body>
+</html>

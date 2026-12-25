@@ -1,0 +1,1 @@
+{"indexes":[{"v":{"$numberInt":"2"},"key":{"_id":{"$numberInt":"1"}},"name":"_id_"}],"uuid":"975f409795534202a8aff30aa4696c29","collectionName":"medicine_categories","type":"collection"}
