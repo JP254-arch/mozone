@@ -279,6 +279,13 @@
       "</aside>";
     const lo = document.getElementById("mc-logout");
     if (lo) lo.addEventListener("click", mcLogout);
+    // Phones: keep the current page's icon visible in the bottom bar
+    const nav = host.querySelector(".sb-nav");
+    const current = host.querySelector(".sb-link.on");
+    if (nav && current) {
+      nav.scrollLeft =
+        current.offsetLeft - (nav.clientWidth - current.offsetWidth) / 2;
+    }
   }
 
   async function mcLogout() {

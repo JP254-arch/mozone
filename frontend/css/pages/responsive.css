@@ -1,0 +1,165 @@
+/* ==========================================================================
+   MediCore HMS: responsive layer.
+   ========================================================================== */
+
+/* ---------- All sizes: stop anything forcing sideways page scroll ---------- */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+.main, .content, .section, .settings-content { min-width: 0; }
+.mid-grid > *, .bottom-grid > *, .chart-grid-2 > *, .chart-grid-3 > *,
+.summary-grid > *, .form-grid > *, .form-row > *, .cal-layout > *, .stats > * { min-width: 0; }
+img, canvas { max-width: 100%; }
+
+.tbl-wrap,
+.card:has(> table),
+.form-card:has(> table),
+.result-card,
+.invoice-preview { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+.tabs { max-width: 100%; overflow-x: auto; overflow-y: hidden; flex-shrink: 0; scrollbar-width: thin; }
+.tab { white-space: nowrap; flex-shrink: 0; }
+.toolbar, .action-row, .bed-actions, .card-line, .ward-header { flex-wrap: wrap; }
+.srch { flex: 1 1 220px; }
+
+/* ---------- Big screens ---------- */
+@media (min-width: 1600px) {
+  .content { width: 100%; max-width: 1760px; margin-inline: auto; padding: 28px 32px; }
+  .settings-content > .panel { max-width: 1100px; margin-inline: auto; }
+  .cal-layout { grid-template-columns: minmax(0, 1fr) 360px; }
+  .staff-grid, .doc-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  .bed-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+  .cal-day { min-height: 110px; }
+}
+@media (min-width: 2200px) {
+  :root { --sidebar-w: 280px; }
+  .content { max-width: 2200px; }
+  table, .btn, .tab, .sb-link, .dept-name, .appt-name, .alert-text { font-size: 15px; }
+  th { font-size: 12px; }
+  .stat-card .vl, .sc .vl, .kpi .value { font-size: 30px; }
+}
+
+/* ---------- Small laptops and landscape tablets ---------- */
+@media (max-width: 1100px) {
+  .stat-grid, .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mid-grid, .bottom-grid { grid-template-columns: minmax(0, 1fr); }
+  .kpi-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .chart-grid-3, .summary-grid, .export-grid, .ward-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- Tablets, and short laptop screens: the whole page scrolls ---------- */
+@media (max-width: 900px), (max-height: 700px) {
+  html, body { height: auto; }
+  .app { height: auto; min-height: 100vh; min-height: 100dvh; }
+  .main { height: auto; overflow: visible; }
+  .content { overflow: visible; }
+  .content > .section.on { flex: none; }
+  .scroll-area { flex: none; overflow-y: visible; overflow-x: auto; padding-right: 0; }
+}
+
+@media (max-width: 900px) {
+  .topbar { flex-wrap: wrap; padding: 10px 16px; }
+  .content { padding: 16px; }
+  .cal-layout, .chart-grid-2, .pf-cols { grid-template-columns: minmax(0, 1fr); }
+  .cal-legend, .av-key, .legend-note, .pick-summary { margin-left: 0; }
+  .alert-bar { flex-wrap: wrap; padding: 8px 16px; }
+
+  /* sidebar icon rail keeps the logout button */
+  .sb-user { flex-direction: column; }
+  .sb-logout { display: flex; margin-left: 0; }
+
+  .schedule-grid { grid-template-columns: 120px repeat(7, minmax(76px, 1fr)); overflow-x: auto; }
+
+  /* settings: side menu becomes a swipeable strip */
+  .layout { flex-direction: column; overflow: visible; }
+  .settings-nav {
+    display: flex; gap: 4px; width: 100%; min-width: 0; padding: 8px 12px;
+    overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--border);
+  }
+  .settings-nav h3 { display: none; }
+  .sni { flex-shrink: 0; white-space: nowrap; margin: 0; }
+  .sni .dot { margin-left: 4px; }
+  .settings-content { overflow: visible; padding: 16px; }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 600px) {
+  /* sidebar becomes a bottom navigation bar */
+  .app { flex-direction: column; padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px)); }
+  #mc-sidebar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 100;
+    width: 100%; flex: none; background: var(--sidebar-bg);
+    border-top: 1px solid var(--border); padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .sidebar { position: static; height: 61px; flex-direction: row; align-items: center; border-right: 0; }
+  .sb-brand { display: none; }
+  .sb-nav { display: flex; align-items: center; gap: 2px; min-width: 0; padding: 6px; overflow-x: auto; overflow-y: hidden; }
+  .sb-nav > div:not(.sb-group) { display: contents; }
+  .sb-link { flex: 0 0 48px; height: 46px; margin: 0; }
+  .sb-link i { font-size: 21px; }
+  .sb-user { border-top: 0; border-left: 1px solid var(--border); padding: 6px; }
+  .sb-user-av { display: none; }
+  .sb-logout { width: 40px; height: 40px; }
+  #mc-toasts { bottom: 76px; }
+
+  /* header */
+  .topbar { position: static; gap: 8px; padding: 10px 12px; }
+  .topbar h2, .topbar-left { flex: 1 0 100%; }
+  .topbar-date { display: none; }
+  .content, .settings-content { padding: 12px; }
+
+  /* cards and grids */
+  .stat-grid, .stats, .stats.six { gap: 8px; }
+  .stat-card, .sc { padding: 12px; }
+  .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .chart-grid-3, .summary-grid, .export-grid, .ward-summary,
+  .doc-grid, .staff-grid, .theme-grid { grid-template-columns: minmax(0, 1fr); }
+  .lang-grid, .info-grid, .vitals-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wk-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .info-list { grid-template-columns: minmax(90px, 35%) minmax(0, 1fr); }
+
+  /* forms: one column, and 16px text so iPhones don't zoom on focus */
+  .form-grid, .form-grid.three, .form-row, .form-row.three { grid-template-columns: minmax(0, 1fr); }
+  .form-grid > [style*="span 2"] { grid-column: auto !important; }
+  .fg input, .fg select, .fg textarea, .srch input, .combo-input, select.filter { font-size: 16px; }
+  #bkDate { max-width: 100% !important; }
+  .action-row .btn { flex: 1 1 auto; justify-content: center; min-height: 42px; }
+
+  /* toolbars */
+  .toolbar .srch { flex: 1 0 100%; }
+  .toolbar .filter, .toolbar .combo { flex: 1 1 140px; min-width: 0; }
+
+  /* tables swipe sideways instead of squashing */
+  th, td { white-space: nowrap; padding: 8px 10px; }
+  #lineItems { font-size: 12px; }
+  table:has(#lineItems) { min-width: 520px; }
+  .pager { flex-wrap: wrap; }
+  .pager-btns { margin-left: 0; flex-wrap: wrap; }
+
+  /* calendar: appointments become colour bars, tap a day for details */
+  .cal-days-header, .cal-days { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .cal-dh { padding: 8px 0; font-size: 9px; letter-spacing: 0; }
+  .cal-day { min-height: 54px; padding: 3px; }
+  .day-num { width: 22px; height: 22px; font-size: 11px; }
+  .day-appt { height: 4px; padding: 0; font-size: 0; }
+  .day-off, .day-free { display: none; }
+  .day-more { font-size: 9px; }
+
+  /* rows that need to stack */
+  .result-header, .rx-header, .card-hd, .avatar-section, .sec-item,
+  .int-card, .backup-item, .profile-hd, .inv-header { flex-wrap: wrap; gap: 10px; }
+  .sec-action, .int-action { margin-left: 0; }
+  .int-info, .sec-info { flex: 1 1 180px; }
+  .toggle-row { gap: 12px; }
+  .log-item { flex-wrap: wrap; }
+  .danger-zone div[style*="space-between"],
+  #panel-audit .card > div[style*="display: flex"],
+  #panel-appearance .card div[style*="display: flex"],
+  .invoice-preview > div[style*="flex-end"] { flex-wrap: wrap; gap: 10px; }
+
+  /* invoice */
+  .invoice-preview { padding: 16px; }
+  .inv-meta { text-align: left; }
+  .inv-parties { grid-template-columns: minmax(0, 1fr); }
+  .inv-totals-box { width: 100%; }
+
+  .mc-modal-bg { padding: 8px; }
+}
