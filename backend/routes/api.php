@@ -178,12 +178,18 @@ Route::middleware('api.auth')->group(function () {
         Route::get('invoices/{invoice}', [BillingController::class, 'showInvoice']);
         Route::get('payments', [BillingController::class, 'payments']);
         Route::get('claims', [BillingController::class, 'claims']);
+        Route::get('insurers', [BillingController::class, 'insurers']);
+        Route::get('patients', [BillingController::class, 'patients']);
         Route::post('invoices', [BillingController::class, 'storeInvoice'])->middleware('access:billing,create');
         Route::post('invoices/{invoice}/payments', [BillingController::class, 'pay'])->middleware('access:billing,create');
         Route::post('claims', [BillingController::class, 'storeClaim'])->middleware('access:billing,create');
         Route::put('invoices/{invoice}', [BillingController::class, 'updateInvoice'])->middleware('access:billing,edit');
+        Route::post('invoices/{invoice}/status', [BillingController::class, 'setStatus'])->middleware('access:billing,edit');
+        Route::put('payments/{payment}', [BillingController::class, 'updatePayment'])->middleware('access:billing,edit');
         Route::put('claims/{claim}', [BillingController::class, 'updateClaim'])->middleware('access:billing,edit');
         Route::delete('invoices/{invoice}', [BillingController::class, 'destroyInvoice'])->middleware('access:billing,delete');
+        Route::delete('payments/{payment}', [BillingController::class, 'destroyPayment'])->middleware('access:billing,delete');
+        Route::delete('claims/{claim}', [BillingController::class, 'destroyClaim'])->middleware('access:billing,delete');
     });
 
     // ===== Reports =====
