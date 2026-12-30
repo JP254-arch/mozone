@@ -193,8 +193,18 @@ Route::middleware('api.auth')->group(function () {
     });
 
     // ===== Reports =====
-    Route::get('reports', [ReportController::class, 'index'])->middleware('access:reports,view');
-
+    Route::prefix('reports')->middleware('access:reports,view')->group(function () {
+        Route::get('meta', [ReportController::class, 'meta']);
+        Route::get('analytics', [ReportController::class, 'analytics']);
+        Route::get('datasets', [ReportController::class, 'datasets']);
+        Route::get('dataset/{name}', [ReportController::class, 'dataset']);
+        Route::get('saved', [ReportController::class, 'saved']);
+        Route::get('saved/{report}', [ReportController::class, 'showSaved']);
+        Route::post('saved', [ReportController::class, 'storeSaved'])->middleware('access:reports,create');
+        Route::put('saved/{report}', [ReportController::class, 'updateSaved']);
+        Route::delete('saved/{report}', [ReportController::class, 'destroySaved']);
+    });
+    
     // ===== Settings & administration (Super Admin by default) =====
     Route::prefix('settings')->middleware('access:settings,view')->group(function () {
         Route::get('/', [SettingsController::class, 'show']);

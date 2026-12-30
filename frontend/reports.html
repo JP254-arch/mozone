@@ -26,386 +26,137 @@
       <div class="main">
         <div class="topbar">
           <h2>Reports & Analytics</h2>
-          <button class="btn"><i class="ti ti-calendar"></i> May 2026</button>
-          <button class="btn" onclick="switchTab('export')">
+          <span class="btn period-badge" id="periodBadge"
+            ><i class="ti ti-calendar"></i>
+            <span id="periodBadgeText">…</span></span
+          >
+          <button class="btn" onclick="openTab('export')">
             <i class="ti ti-download"></i> Export reports
           </button>
-          <button class="btn primary">
+          <button class="btn primary" onclick="refreshReports()">
             <i class="ti ti-refresh"></i> Refresh data
           </button>
           <div id="mc-topbar-controls"></div>
         </div>
         <div class="content">
-          <div class="kpi-strip">
-            <div class="kpi">
-              <div class="label">Total patients</div>
-              <div class="value">4,821</div>
-              <div class="delta delta-up">↑ 8.2% MoM</div>
-            </div>
-            <div class="kpi">
-              <div class="label">Revenue (MTD)</div>
-              <div class="value">€412K</div>
-              <div class="delta delta-up">↑ 12.4% MoM</div>
-            </div>
-            <div class="kpi">
-              <div class="label">Bed occupancy</div>
-              <div class="value">78%</div>
-              <div class="delta delta-nt">→ stable</div>
-            </div>
-            <div class="kpi">
-              <div class="label">Lab tests done</div>
-              <div class="value">1,204</div>
-              <div class="delta delta-up">↑ 5.1% MoM</div>
-            </div>
-            <div class="kpi">
-              <div class="label">Avg stay (days)</div>
-              <div class="value">3.4</div>
-              <div class="delta delta-dn">↓ 0.2 days</div>
-            </div>
-          </div>
-          <div class="tabs">
-            <div
-              class="tab on"
-              id="tab-overview"
-              onclick="switchTab('overview')"
-            >
-              Overview
-            </div>
-            <div class="tab" id="tab-patients" onclick="switchTab('patients')">
-              Patients
-            </div>
-            <div class="tab" id="tab-finance" onclick="switchTab('finance')">
-              Finance
-            </div>
-            <div class="tab" id="tab-clinical" onclick="switchTab('clinical')">
-              Clinical
-            </div>
-            <div class="tab" id="tab-export" onclick="switchTab('export')">
-              Export
-            </div>
+          <div class="scope-note" id="scopeNote"></div>
+
+          <!-- Filters: apply to the analytics tabs and to the exports -->
+          <div class="date-bar" id="filterBar">
+            <span class="bar-label">Period:</span>
+            <button class="period-btn" data-p="today">Today</button>
+            <button class="period-btn" data-p="week">This week</button>
+            <button class="period-btn on" data-p="month">This month</button>
+            <button class="period-btn" data-p="quarter">Last 3 months</button>
+            <button class="period-btn" data-p="year">This year</button>
+            <button class="period-btn" data-p="custom">Custom range</button>
+            <span class="custom-range" id="customRange" hidden>
+              <input type="date" id="fFrom" /> <span>to</span>
+              <input type="date" id="fTo" />
+            </span>
+            <span class="bar-label" style="margin-left: 10px">Area:</span>
+            <select class="filter" id="fDept">
+              <option value="">All departments</option>
+            </select>
           </div>
 
-          <!-- OVERVIEW -->
-          <div class="section on" id="sec-overview">
-            <div class="date-bar">
-              <span
-                style="font-size: 12px; color: var(--muted); font-weight: 600"
-                >Period:</span
+          <div class="tabs" id="repTabs"></div>
+
+          <!-- ANALYTICS (any section) -->
+          <div class="section on" id="sec-analytics">
+            <div class="an-toolbar">
+              <div class="an-title" id="anTitle"></div>
+              <div class="an-actions" id="anActions">
+                <button class="btn" onclick="printCurrent()">
+                  <i class="ti ti-printer"></i> Print / PDF
+                </button>
+                <button class="btn" onclick="downloadCurrent('csv')">
+                  <i class="ti ti-file-text"></i> CSV
+                </button>
+                <button class="btn" onclick="downloadCurrent('json')">
+                  <i class="ti ti-braces"></i> JSON
+                </button>
+                <button
+                  class="btn primary"
+                  id="saveSnapBtn"
+                  onclick="saveSnapshot()"
+                >
+                  <i class="ti ti-device-floppy"></i> Save as report
+                </button>
+              </div>
+            </div>
+            <div id="anBody"></div>
+          </div>
+
+          <!-- SAVED AND WRITTEN REPORTS -->
+          <div class="section" id="sec-saved">
+            <div class="toolbar">
+              <div class="srch">
+                <i class="ti ti-search"></i>
+                <input
+                  type="text"
+                  id="svSearch"
+                  placeholder="Search title, report ID or author..."
+                  oninput="filterSaved()"
+                />
+              </div>
+              <select class="filter" id="svKind" onchange="filterSaved(true)">
+                <option value="">All kinds</option>
+                <option value="snapshot">Saved analytics</option>
+                <option value="written">Written reports</option>
+              </select>
+              <select
+                class="filter"
+                id="svSection"
+                onchange="filterSaved(true)"
               >
-              <button class="period-btn">Today</button>
-              <button class="period-btn">This week</button>
-              <button class="period-btn on">This month</button>
-              <button class="period-btn">Last 3 months</button>
-              <button class="period-btn">This year</button>
-              <button class="period-btn">Custom range</button>
+                <option value="">All sections</option>
+              </select>
+              <select class="filter" id="svStatus" onchange="filterSaved(true)">
+                <option value="">All statuses</option>
+                <option>Draft</option>
+                <option>Submitted</option>
+                <option>Reviewed</option>
+              </select>
+              <label class="mine-lab" id="svMineWrap"
+                ><input
+                  type="checkbox"
+                  id="svMine"
+                  onchange="filterSaved(true)"
+                />
+                Only mine</label
+              >
+              <button
+                class="btn primary"
+                id="newReportBtn"
+                onclick="reportModal(null)"
+              >
+                <i class="ti ti-plus"></i> Write a report
+              </button>
             </div>
-            <div class="chart-grid-2">
-              <div class="chart-card">
-                <h4>Monthly revenue</h4>
-                <p>Total revenue collected — May 2026 (daily)</p>
-                <div class="chart-wrap" style="height: 180px">
-                  <canvas id="revenueChart"></canvas>
-                </div>
-              </div>
-              <div class="chart-card">
-                <h4>Patient admissions vs discharges</h4>
-                <p>Daily comparison — May 2026</p>
-                <div class="chart-wrap" style="height: 180px">
-                  <canvas id="admitChart"></canvas>
-                </div>
-              </div>
+            <div class="tbl-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Report</th>
+                    <th>Title</th>
+                    <th>Kind</th>
+                    <th>Period</th>
+                    <th>Author</th>
+                    <th>Created</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="svTable"></tbody>
+              </table>
             </div>
-            <div class="chart-grid-3">
-              <div class="chart-card">
-                <h4>Department distribution</h4>
-                <p>Patient volume by department</p>
-                <div class="chart-wrap" style="height: 160px">
-                  <canvas id="deptChart"></canvas>
-                </div>
-              </div>
-              <div class="chart-card">
-                <h4>Appointment status</h4>
-                <p>Breakdown for this month</p>
-                <div class="chart-wrap" style="height: 160px">
-                  <canvas id="apptChart"></canvas>
-                </div>
-              </div>
-              <div class="chart-card">
-                <h4>Bed occupancy trend</h4>
-                <p>Weekly occupancy rate (%)</p>
-                <div class="chart-wrap" style="height: 160px">
-                  <canvas id="bedChart"></canvas>
-                </div>
-              </div>
-            </div>
+            <div class="pager" id="svPager"></div>
           </div>
 
-          <!-- PATIENTS -->
-          <div class="section" id="sec-patients">
-            <div class="summary-grid">
-              <div class="sum-card">
-                <h4>Patient summary</h4>
-                <div class="sum-row">
-                  <span class="k">Total registered</span
-                  ><span class="v">4,821</span>
-                </div>
-                <div class="sum-row">
-                  <span class="k">New this month</span
-                  ><span class="v">142</span>
-                </div>
-                <div class="sum-row">
-                  <span class="k">Currently admitted</span
-                  ><span class="v">187</span>
-                </div>
-                <div class="sum-row">
-                  <span class="k">Discharged this month</span
-                  ><span class="v">318</span>
-                </div>
-                <div class="sum-row">
-                  <span class="k">Outpatients today</span
-                  ><span class="v">97</span>
-                </div>
-              </div>
-              <div class="sum-card">
-                <h4>Demographics</h4>
-                <div class="sum-row">
-                  <span class="k">Male patients</span
-                  ><span class="v">2,241 (46%)</span>
-                </div>
-                <div class="sum-row">
-                  <span class="k">Female patients</span
-                  ><span class="v">2,580 (54%)</span>
-                </div>
-                <div class="sum-row">
-                  <span class="k">Under 18</span
-                  ><span class="v">482 (10%)</span>
-                </div>
-                <div class="sum-row">
-                  <span class="k">18–60 yrs</span
-                  ><span class="v">3,133 (65%)</span>
-                </div>
-                <div class="sum-row">
-                  <span class="k">Over 60 yrs</span
-                  ><span class="v">1,206 (25%)</span>
-                </div>
-              </div>
-              <div class="sum-card">
-                <h4>Outcomes</h4>
-                <div class="sum-row">
-                  <span class="k">Recovery rate</span
-                  ><span class="v" style="color: var(--green)">94.2%</span>
-                </div>
-                <div class="sum-row">
-                  <span class="k">Readmission rate</span
-                  ><span class="v">4.8%</span>
-                </div>
-                <div class="sum-row">
-                  <span class="k">Avg length of stay</span
-                  ><span class="v">3.4 days</span>
-                </div>
-                <div class="sum-row">
-                  <span class="k">Emergency cases</span
-                  ><span class="v">241</span>
-                </div>
-                <div class="sum-row">
-                  <span class="k">Mortality rate</span
-                  ><span class="v" style="color: var(--red)">0.8%</span>
-                </div>
-              </div>
-            </div>
-            <div class="chart-grid-2">
-              <div class="chart-card">
-                <h4>New patient registrations</h4>
-                <p>Monthly trend — Jan to May 2026</p>
-                <div class="chart-wrap" style="height: 180px">
-                  <canvas id="regChart"></canvas>
-                </div>
-              </div>
-              <div class="chart-card">
-                <h4>Top diagnosis categories</h4>
-                <p>Most common diagnoses this month</p>
-                <div id="diagList" style="padding-top: 4px"></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- FINANCE -->
-          <div class="section" id="sec-finance">
-            <div class="summary-grid">
-              <div class="sum-card">
-                <h4>Revenue summary</h4>
-                <div class="sum-row">
-                  <span class="k">Total revenue (MTD)</span
-                  ><span class="v" style="color: var(--green)">€412,840</span>
-                </div>
-                <div class="sum-row">
-                  <span class="k">Consultations</span
-                  ><span class="v">€84,200</span>
-                </div>
-                <div class="sum-row">
-                  <span class="k">Admissions / Inpatient</span
-                  ><span class="v">€218,500</span>
-                </div>
-                <div class="sum-row">
-                  <span class="k">Laboratory</span
-                  ><span class="v">€62,140</span>
-                </div>
-                <div class="sum-row">
-                  <span class="k">Pharmacy</span><span class="v">€48,000</span>
-                </div>
-              </div>
-              <div class="sum-card">
-                <h4>Collection status</h4>
-                <div class="sum-row">
-                  <span class="k">Paid invoices</span
-                  ><span class="v" style="color: var(--green)">€381,200</span>
-                </div>
-                <div class="sum-row">
-                  <span class="k">Pending payment</span
-                  ><span class="v" style="color: var(--amber)">€24,630</span>
-                </div>
-                <div class="sum-row">
-                  <span class="k">Overdue (&gt;30 days)</span
-                  ><span class="v" style="color: var(--red)">€7,010</span>
-                </div>
-                <div class="sum-row">
-                  <span class="k">Insurance claims</span
-                  ><span class="v">€196,400</span>
-                </div>
-                <div class="sum-row">
-                  <span class="k">Collection rate</span
-                  ><span class="v" style="color: var(--green)">92.4%</span>
-                </div>
-              </div>
-              <div class="sum-card">
-                <h4>Expenses (MTD)</h4>
-                <div class="sum-row">
-                  <span class="k">Salaries & HR</span
-                  ><span class="v">€142,000</span>
-                </div>
-                <div class="sum-row">
-                  <span class="k">Medicines & consumables</span
-                  ><span class="v">€58,400</span>
-                </div>
-                <div class="sum-row">
-                  <span class="k">Equipment & maintenance</span
-                  ><span class="v">€22,100</span>
-                </div>
-                <div class="sum-row">
-                  <span class="k">Utilities & overhead</span
-                  ><span class="v">€18,300</span>
-                </div>
-                <div class="sum-row">
-                  <span class="k">Net profit (MTD)</span
-                  ><span class="v" style="color: var(--green)">€172,040</span>
-                </div>
-              </div>
-            </div>
-            <div class="chart-grid-2">
-              <div class="chart-card">
-                <h4>Revenue by category</h4>
-                <p>Breakdown of revenue sources this month</p>
-                <div class="chart-wrap" style="height: 180px">
-                  <canvas id="revCatChart"></canvas>
-                </div>
-              </div>
-              <div class="chart-card">
-                <h4>Monthly revenue trend</h4>
-                <p>Jan – May 2026</p>
-                <div class="chart-wrap" style="height: 180px">
-                  <canvas id="revTrendChart"></canvas>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- CLINICAL -->
-          <div class="section" id="sec-clinical">
-            <div class="summary-grid">
-              <div class="sum-card">
-                <h4>Laboratory</h4>
-                <div class="sum-row">
-                  <span class="k">Tests ordered (MTD)</span
-                  ><span class="v">1,204</span>
-                </div>
-                <div class="sum-row">
-                  <span class="k">Results delivered</span
-                  ><span class="v">1,186</span>
-                </div>
-                <div class="sum-row">
-                  <span class="k">Critical flags</span
-                  ><span class="v" style="color: var(--red)">38</span>
-                </div>
-                <div class="sum-row">
-                  <span class="k">Avg turnaround</span
-                  ><span class="v">3.8 hrs</span>
-                </div>
-                <div class="sum-row">
-                  <span class="k">Top test</span
-                  ><span class="v">FBC (22%)</span>
-                </div>
-              </div>
-              <div class="sum-card">
-                <h4>Pharmacy</h4>
-                <div class="sum-row">
-                  <span class="k">Prescriptions filled</span
-                  ><span class="v">2,841</span>
-                </div>
-                <div class="sum-row">
-                  <span class="k">Items dispensed</span
-                  ><span class="v">8,104</span>
-                </div>
-                <div class="sum-row">
-                  <span class="k">Low stock alerts</span
-                  ><span class="v" style="color: var(--amber)">3</span>
-                </div>
-                <div class="sum-row">
-                  <span class="k">Expiring (30 days)</span
-                  ><span class="v" style="color: var(--red)">11</span>
-                </div>
-                <div class="sum-row">
-                  <span class="k">Top medicine</span
-                  ><span class="v">Paracetamol</span>
-                </div>
-              </div>
-              <div class="sum-card">
-                <h4>Appointments</h4>
-                <div class="sum-row">
-                  <span class="k">Total booked</span
-                  ><span class="v">1,840</span>
-                </div>
-                <div class="sum-row">
-                  <span class="k">Completed</span><span class="v">1,612</span>
-                </div>
-                <div class="sum-row">
-                  <span class="k">Cancelled</span
-                  ><span class="v" style="color: var(--red)">148</span>
-                </div>
-                <div class="sum-row">
-                  <span class="k">No-show rate</span><span class="v">4.4%</span>
-                </div>
-                <div class="sum-row">
-                  <span class="k">Completion rate</span
-                  ><span class="v" style="color: var(--green)">87.6%</span>
-                </div>
-              </div>
-            </div>
-            <div class="chart-grid-2">
-              <div class="chart-card">
-                <h4>Lab tests by category</h4>
-                <p>Volume breakdown by test type</p>
-                <div class="chart-wrap" style="height: 180px">
-                  <canvas id="labCatChart"></canvas>
-                </div>
-              </div>
-              <div class="chart-card">
-                <h4>Doctor performance</h4>
-                <p>Patients seen this month per doctor</p>
-                <div class="chart-wrap" style="height: 180px">
-                  <canvas id="docChart"></canvas>
-                </div>
-              </div>
-            </div>
+          <!-- VIEWER for one saved report -->
+          <div class="section" id="sec-viewer">
+            <div id="viewerBody"></div>
           </div>
 
           <!-- EXPORT -->
@@ -415,184 +166,13 @@
                 Export reports
               </h3>
               <p style="font-size: 13px; color: var(--muted)">
-                Download detailed reports for any module as PDF, CSV or JSON.
+                Detailed records for the period and area chosen above. View them
+                here, download CSV (opens in Excel) or JSON, or print / save as
+                PDF.
               </p>
+              <p class="export-period" id="exportPeriod"></p>
             </div>
-            <div class="export-grid">
-              <div class="export-card">
-                <div class="export-icon" style="background: var(--accent-lt)">
-                  <i class="ti ti-users" style="color: var(--accent)"></i>
-                </div>
-                <h4>Patient report</h4>
-                <p>
-                  Full patient registry, demographics, admission history, and
-                  outcomes.
-                </p>
-                <div style="display: flex; gap: 8px; margin-top: 4px">
-                  <button
-                    class="btn"
-                    style="font-size: 11px; padding: 5px 12px"
-                    onclick="alert('Exporting CSV...')"
-                  >
-                    <i class="ti ti-file-text"></i> CSV</button
-                  ><button
-                    class="btn"
-                    style="font-size: 11px; padding: 5px 12px"
-                    onclick="alert('Exporting PDF...')"
-                  >
-                    <i class="ti ti-file"></i> PDF</button
-                  ><button
-                    class="btn"
-                    style="font-size: 11px; padding: 5px 12px"
-                    onclick="alert('Exporting JSON...')"
-                  >
-                    <i class="ti ti-braces"></i> JSON
-                  </button>
-                </div>
-              </div>
-              <div class="export-card">
-                <div class="export-icon" style="background: var(--green-lt)">
-                  <i class="ti ti-receipt" style="color: var(--green)"></i>
-                </div>
-                <h4>Financial report</h4>
-                <p>
-                  Revenue, invoices, payment collection, insurance claims
-                  summary.
-                </p>
-                <div style="display: flex; gap: 8px; margin-top: 4px">
-                  <button
-                    class="btn"
-                    style="font-size: 11px; padding: 5px 12px"
-                    onclick="alert('Exporting CSV...')"
-                  >
-                    <i class="ti ti-file-text"></i> CSV</button
-                  ><button
-                    class="btn"
-                    style="font-size: 11px; padding: 5px 12px"
-                    onclick="alert('Exporting PDF...')"
-                  >
-                    <i class="ti ti-file"></i> PDF</button
-                  ><button
-                    class="btn"
-                    style="font-size: 11px; padding: 5px 12px"
-                    onclick="alert('Exporting JSON...')"
-                  >
-                    <i class="ti ti-braces"></i> JSON
-                  </button>
-                </div>
-              </div>
-              <div class="export-card">
-                <div class="export-icon" style="background: var(--teal-lt)">
-                  <i class="ti ti-microscope" style="color: var(--teal)"></i>
-                </div>
-                <h4>Laboratory report</h4>
-                <p>
-                  Test orders, results, turnaround times, and critical flags
-                  log.
-                </p>
-                <div style="display: flex; gap: 8px; margin-top: 4px">
-                  <button
-                    class="btn"
-                    style="font-size: 11px; padding: 5px 12px"
-                    onclick="alert('Exporting CSV...')"
-                  >
-                    <i class="ti ti-file-text"></i> CSV</button
-                  ><button
-                    class="btn"
-                    style="font-size: 11px; padding: 5px 12px"
-                    onclick="alert('Exporting PDF...')"
-                  >
-                    <i class="ti ti-file"></i> PDF</button
-                  ><button
-                    class="btn"
-                    style="font-size: 11px; padding: 5px 12px"
-                    onclick="alert('Exporting JSON...')"
-                  >
-                    <i class="ti ti-braces"></i> JSON
-                  </button>
-                </div>
-              </div>
-              <div class="export-card">
-                <div class="export-icon" style="background: var(--amber-lt)">
-                  <i class="ti ti-pill" style="color: var(--amber)"></i>
-                </div>
-                <h4>Pharmacy report</h4>
-                <p>
-                  Inventory levels, dispensing log, expiry alerts, and supplier
-                  data.
-                </p>
-                <div style="display: flex; gap: 8px; margin-top: 4px">
-                  <button
-                    class="btn"
-                    style="font-size: 11px; padding: 5px 12px"
-                    onclick="alert('Exporting CSV...')"
-                  >
-                    <i class="ti ti-file-text"></i> CSV</button
-                  ><button
-                    class="btn"
-                    style="font-size: 11px; padding: 5px 12px"
-                    onclick="alert('Exporting PDF...')"
-                  >
-                    <i class="ti ti-file"></i> PDF</button
-                  ><button
-                    class="btn"
-                    style="font-size: 11px; padding: 5px 12px"
-                    onclick="alert('Exporting JSON...')"
-                  >
-                    <i class="ti ti-braces"></i> JSON
-                  </button>
-                </div>
-              </div>
-              <div class="export-card">
-                <div class="export-icon" style="background: var(--red-lt)">
-                  <i class="ti ti-calendar" style="color: var(--red)"></i>
-                </div>
-                <h4>Appointments report</h4>
-                <p>
-                  Scheduling data, completion rates, cancellations, and doctor
-                  workload.
-                </p>
-                <div style="display: flex; gap: 8px; margin-top: 4px">
-                  <button
-                    class="btn"
-                    style="font-size: 11px; padding: 5px 12px"
-                    onclick="alert('Exporting CSV...')"
-                  >
-                    <i class="ti ti-file-text"></i> CSV</button
-                  ><button
-                    class="btn"
-                    style="font-size: 11px; padding: 5px 12px"
-                    onclick="alert('Exporting PDF...')"
-                  >
-                    <i class="ti ti-file"></i> PDF</button
-                  ><button
-                    class="btn"
-                    style="font-size: 11px; padding: 5px 12px"
-                    onclick="alert('Exporting JSON...')"
-                  >
-                    <i class="ti ti-braces"></i> JSON
-                  </button>
-                </div>
-              </div>
-              <div class="export-card">
-                <div class="export-icon" style="background: var(--accent-lt)">
-                  <i class="ti ti-chart-bar" style="color: var(--accent)"></i>
-                </div>
-                <h4>Full analytics bundle</h4>
-                <p>
-                  All reports combined into one comprehensive export package.
-                </p>
-                <div style="display: flex; gap: 8px; margin-top: 4px">
-                  <button
-                    class="btn primary"
-                    style="font-size: 11px; padding: 5px 12px"
-                    onclick="alert('Generating full bundle...')"
-                  >
-                    <i class="ti ti-download"></i> Download all
-                  </button>
-                </div>
-              </div>
-            </div>
+            <div class="export-grid" id="exportGrid"></div>
           </div>
         </div>
       </div>
