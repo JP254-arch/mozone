@@ -38,7 +38,7 @@ Route::post('auth/login', [AuthController::class, 'login'])->middleware('throttl
 Route::post('auth/register', [AuthController::class, 'register'])->middleware('throttle:5,1');
 
 // ---------------------------------------------------------------- authenticated
-Route::middleware('api.auth')->group(function () {
+Route::middleware(['api.auth', \App\Http\Middleware\MaintenanceMode::class])->group(function () {
 
     // ===== Account — any signed-in user =====
     Route::prefix('auth')->group(function () {
@@ -204,28 +204,56 @@ Route::middleware('api.auth')->group(function () {
         Route::put('saved/{report}', [ReportController::class, 'updateSaved']);
         Route::delete('saved/{report}', [ReportController::class, 'destroySaved']);
     });
-    
-    // ===== Settings & administration (Super Admin by default) =====
+
+        // ===== My account (every signed-in person, only their own data) =====
+    Route::prefix('account')->group(function () {
+        Route::get('/', [AccountController::class, 'show']);
+        Route::put('profile', [AccountController::class, 'updateProfile']);
+        Route::post('avatar', [AccountController::class, 'setAvatar']);
+        Route::delete('avatar', [AccountController::class, 'removeAvatar']);
+        Route::put('preferences', [AccountController::class, 'savePrefs']);
+        Route::delete('preferences', [AccountController::class, 'resetPrefs']);
+        Route::get('sessions', [AccountController::class, 'sessions']);
+        Route::delete('sessions/{id}', [AccountController::class, 'revokeSession']);
+        Route::post('test-notification', [AccountController::class, 'testNotification']);
+    });
+    Route::prefix('notifications')->group(function () {
+        Route::get('/', [NotificationController::class, 'index']);
+        Route::post('read', [NotificationController::class, 'read']);
+        Route::delete('/', [NotificationController::class, 'clear']);
+    });
+
+    // ===== Settings (each person's access is checked again inside the controller) =====
     Route::prefix('settings')->middleware('access:settings,view')->group(function () {
         Route::get('/', [SettingsController::class, 'show']);
-        Route::put('/', [SettingsController::class, 'update'])->middleware('access:settings,edit');
-        Route::get('export', [SettingsController::class, 'export'])->middleware('access:settings,manage');
-        Route::get('audit', [SettingsController::class, 'audit']);
+        Route::put('/', [SettingsController::class, 'update']);
+        Route::get('stats', [SettingsController::class, 'stats']);
+        Route::post('hospital/logo', [SettingsController::class, 'setLogo']);
+        Route::delete('hospital/logo', [SettingsController::class, 'removeLogo']);
 
         Route::get('departments', [SettingsController::class, 'departments']);
-        Route::post('departments', [SettingsController::class, 'storeDepartment'])->middleware('access:settings,create');
-        Route::put('departments/{department}', [SettingsController::class, 'updateDepartment'])->middleware('access:settings,edit');
-        Route::delete('departments/{department}', [SettingsController::class, 'destroyDepartment'])->middleware('access:settings,delete');
+        Route::post('departments', [SettingsController::class, 'storeDepartment']);
+        Route::put('departments/{department}', [SettingsController::class, 'updateDepartment']);
+        Route::delete('departments/{department}', [SettingsController::class, 'destroyDepartment']);
 
         Route::get('roles', [SettingsController::class, 'roles']);
-        Route::post('roles', [SettingsController::class, 'storeRole'])->middleware('access:settings,create');
-        Route::put('roles/{role}', [SettingsController::class, 'updateRole'])->middleware('access:settings,edit');
-        Route::delete('roles/{role}', [SettingsController::class, 'destroyRole'])->middleware('access:settings,delete');
+
+        Route::post('roles', [SettingsController::class, 'storeRole']);
+        Route::put('roles/{role}', [SettingsController::class, 'updateRole']);
+        Route::delete('roles/{role}', [SettingsController::class, 'destroyRole']);
 
         Route::get('users', [SettingsController::class, 'users']);
-        Route::post('users', [SettingsController::class, 'storeUser'])->middleware('access:settings,create');
-        Route::put('users/{user}', [SettingsController::class, 'updateUser'])->middleware('access:settings,edit');
-        Route::post('users/{user}/reset-password', [SettingsController::class, 'resetPassword'])->middleware('access:settings,edit');
-        Route::delete('users/{user}', [SettingsController::class, 'destroyUser'])->middleware('access:settings,delete');
+        Route::post('users', [SettingsController::class, 'storeUser']);
+        Route::put('users/{user}', [SettingsController::class, 'updateUser']);
+        Route::post('users/{user}/approve', [SettingsController::class, 'approveUser']);
+        Route::post('users/{user}/reset-password', [SettingsController::class, 'resetPassword']);
+        Route::delete('users/{user}', [SettingsController::class, 'destroyUser']);
+
+        Route::get('audit', [SettingsController::class, 'audit']);
+        Route::get('backup', [SettingsController::class, 'backup']);
+        Route::get('export', [SettingsController::class, 'export']);
+        Route::get('integrations', [SettingsController::class, 'integrations']);
+        Route::post('integrations/test-email', [SettingsController::class, 'testEmail']);
+        Route::post('danger', [SettingsController::class, 'danger']);
     });
 });

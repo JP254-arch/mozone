@@ -1,3 +1,4 @@
+
 (function () {
   "use strict";
 
@@ -2244,10 +2245,7 @@
     if (el.dataset.sys) {
       await mcRun(null, async function () {
         await api.put("/settings", {
-          system:
-            nest(el.dataset.sys, el.checked).constructor === Object
-              ? { [el.dataset.sys]: el.checked }
-              : {},
+          system: { [el.dataset.sys]: el.checked },
         });
         mcToast(
           el.dataset.sys === "maintenance"
