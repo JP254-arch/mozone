@@ -8,6 +8,7 @@ use MongoDB\Laravel\Eloquent\Model;
 class UserNotification extends Model
 {
     protected $guarded = [];
+
     protected $casts = ['read_at' => 'datetime', 'emailed_at' => 'datetime'];
 
     public function view(): array
